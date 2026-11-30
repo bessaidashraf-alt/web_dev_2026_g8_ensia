@@ -1,33 +1,14 @@
 /* ==========================================================
    Unipedia - Skills Exchange styles (one file for all 6 pages)
-<<<<<<< HEAD
-   Sections: 1 Variables | 2 Base | 3 Header & menus | 4 Content
-             5 Forms & buttons | 6 Table | 7 Status & messages
-             8 Footer | 9 Small screens
-=======
    Palette: Navy #0C2C47 | Green #2D5652 | Yellow #E2A54D
             Aqua #97D3CD | Pink #EFEAE6 | Mint #E4F2EA
    Sections: 1 Variables | 2 Base | 3 Header & menus | 4 Content
              5 Forms & buttons | 6 Table | 7 Status & messages
              8 Footer | 9 Small screens | 10 Requests page extras
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
    ========================================================== */
 
 /* 1. Variables: change a color here and it changes everywhere */
 :root {
-<<<<<<< HEAD
-  --ink: #1f2933;
-  --muted: #52606d;
-  --page: #f4f6f3;
-  --surface: #ffffff;
-  --line: #d3d9d0;
-  --brand: #1d5c63;
-  --brand-dark: #14464c;
-  --accent: #e9b44c;
-  --danger: #a63d2f;
-  --ok: #2f6b3f;
-  --radius: 8px;
-=======
   /* The six palette colors */
   --navy: #0C2C47;
   --green-dark: #2D5652;
@@ -57,7 +38,6 @@
   --orange: var(--yellow);
   --orange-soft: var(--pink);
   --danger: var(--red);
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
 }
 
 /* 2. Base */
@@ -74,47 +54,16 @@ body {
 }
 
 main {
-<<<<<<< HEAD
-  max-width: 56rem;
-  margin: 0 auto;
-  padding: 1.5rem 1rem 3rem;
-=======
   max-width: 70rem;
   margin: 0 0 0 var(--sidebar-width);
   padding: 2rem clamp(1rem, 4vw, 3rem) 3rem;
   min-height: calc(100vh - 8rem);
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
 }
 
 h1 { font-size: 1.9rem; margin: 0 0 0.5rem; }
 h2 { font-size: 1.35rem; margin: 2rem 0 0.75rem; }
 h3 { font-size: 1.1rem; margin: 0 0 0.25rem; }
 
-<<<<<<< HEAD
-a { color: var(--brand); }
-a:hover { color: var(--brand-dark); }
-
-:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* 3. Header and menus */
-header {
-  background: var(--brand);
-  padding: 0.75rem 1rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.5rem;
-}
-
-header > a {
-  color: #fff;
-  font-weight: 700;
-  font-size: 1.3rem;
-  text-decoration: none;
-=======
 a { color: var(--green-dark); }
 a:hover { color: var(--navy); }
 
@@ -151,7 +100,6 @@ header > a {
   text-decoration: none;
   padding: 0.25rem 0.5rem 1rem;
   border-bottom: 1px solid rgb(151 211 205 / 35%);
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
 }
 
 nav ul {
@@ -160,21 +108,6 @@ nav ul {
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-<<<<<<< HEAD
-  gap: 0.25rem 1rem;
-}
-
-header nav a {
-  color: #e6f0f1;
-  text-decoration: none;
-  padding: 0.25rem 0;
-}
-
-header nav a:hover,
-header nav a[aria-current="page"] {
-  color: #fff;
-  border-bottom: 2px solid var(--accent);
-=======
   gap: 0.35rem;
 }
 
@@ -202,22 +135,15 @@ header nav a[aria-current="page"] {
   color: var(--navy);
   background: var(--aqua);
   font-weight: 700;
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
 }
 
 /* Second menu (Browse / My skills / Requests) */
 header + nav {
-<<<<<<< HEAD
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-  padding: 0.5rem 1rem;
-=======
   margin-left: var(--sidebar-width);
   background: var(--surface);
   border-bottom: 1px solid var(--line);
   padding: 0.85rem clamp(1rem, 4vw, 3rem);
   box-shadow: 0 2px 8px rgb(12 44 71 / 5%);
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
 }
 
 header + nav a {
@@ -227,32 +153,17 @@ header + nav a {
   border-radius: var(--radius);
 }
 
-<<<<<<< HEAD
-header + nav a:hover { background: var(--page); }
-
-header + nav a[aria-current="page"] {
-  background: var(--brand);
-  color: #fff;
-=======
 header + nav a:hover { background: var(--pink); }
 
 header + nav a[aria-current="page"] {
   background: var(--aqua);
   color: var(--navy);
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
 }
 
 /* 4. Content: cards, sections, lists */
 article {
   background: var(--surface);
   border: 1px solid var(--line);
-<<<<<<< HEAD
-  border-radius: var(--radius);
-  padding: 1rem 1.25rem;
-  margin: 0 0 1rem;
-}
-
-=======
   border-radius: 14px;
   padding: 1.15rem 1.35rem;
   margin: 0 0 1rem;
@@ -261,7 +172,6 @@ article {
 
 article:hover { border-color: var(--aqua); }
 
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
 article p { margin: 0.25rem 0; }
 article h2, article h3 { margin-top: 0; }
 article h2 a { text-decoration: none; }
@@ -270,11 +180,7 @@ section[aria-label="No results"],
 section[aria-label="No listings yet"],
 section[aria-label="No requests"] {
   background: var(--surface);
-<<<<<<< HEAD
-  border: 2px dashed var(--line);
-=======
   border: 2px dashed var(--aqua);
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
   border-radius: var(--radius);
   padding: 1rem 1.25rem;
   margin: 1.5rem 0;
@@ -306,11 +212,7 @@ details {
 summary {
   cursor: pointer;
   font-weight: 600;
-<<<<<<< HEAD
-  color: var(--brand);
-=======
   color: var(--green-dark);
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
 }
 
 nav[aria-label="Pagination"],
@@ -338,14 +240,6 @@ textarea {
   width: 100%;
   font: inherit;
   padding: 0.55rem 0.7rem;
-<<<<<<< HEAD
-  border: 1px solid #9aa5a0;
-  border-radius: var(--radius);
-  background: #fff;
-  color: var(--ink);
-}
-
-=======
   border: 1px solid var(--aqua);
   border-radius: var(--radius);
   background: var(--field);
@@ -359,7 +253,6 @@ textarea:focus {
   background: var(--mint);
 }
 
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
 fieldset {
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -375,31 +268,12 @@ fieldset label {
   margin: 0 1rem 0 0.25rem;
 }
 
-<<<<<<< HEAD
-input[type="radio"] { accent-color: var(--brand); }
-=======
 input[type="radio"] { accent-color: var(--green-dark); }
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
 
 form p { color: var(--muted); font-size: 0.9rem; margin: 0.4rem 0 0; }
 
 small { display: block; color: var(--muted); text-align: right; }
 
-<<<<<<< HEAD
-button {
-  font: inherit;
-  font-weight: 600;
-  margin: 1rem 0.75rem 0 0;
-  padding: 0.55rem 1.1rem;
-  background: var(--brand);
-  color: #fff;
-  border: 0;
-  border-radius: var(--radius);
-  cursor: pointer;
-}
-
-button:hover { background: var(--brand-dark); }
-=======
 /* Main buttons are yellow with navy text */
 button {
   font: inherit;
@@ -415,29 +289,18 @@ button {
 }
 
 button:hover { background: var(--green-dark); color: var(--mint); }
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
 
 button[value="reject"],
 button[value="cancel"],
 button[value="deactivate"] {
-<<<<<<< HEAD
-  background: #fff;
-  color: var(--danger);
-  border: 1px solid var(--danger);
-=======
   background: var(--mint);
   color: var(--red);
   border: 1px solid var(--red);
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
 }
 
 button[value="reject"]:hover,
 button[value="cancel"]:hover,
-<<<<<<< HEAD
-button[value="deactivate"]:hover { background: #fbeceb; }
-=======
 button[value="deactivate"]:hover { background: var(--red-soft); color: var(--red); }
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
 
 /* 6. Table (My skills) */
 table {
@@ -457,11 +320,7 @@ th, td {
   vertical-align: middle;
 }
 
-<<<<<<< HEAD
-thead th { background: #e9eee8; }
-=======
 thead th { background: var(--pink); }
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
 
 td form { display: inline; }
 td button { margin: 0 0 0 0.5rem; padding: 0.3rem 0.7rem; }
@@ -476,16 +335,6 @@ td button { margin: 0 0 0 0.5rem; padding: 0.3rem 0.7rem; }
   font-weight: 600;
 }
 
-<<<<<<< HEAD
-[data-status="pending"]   { color: #8a5a00; background: #fff5dc; }
-[data-status="accepted"],
-[data-status="scheduled"],
-[data-status="active"]    { color: var(--ok); background: #e8f3ea; }
-[data-status="rejected"],
-[data-status="cancelled"] { color: var(--danger); background: #fbeceb; }
-[data-status="inactive"],
-[data-status="completed"] { color: var(--muted); background: #eef0ee; }
-=======
 /* Small dot before each status word */
 [data-status]::before {
   content: "";
@@ -505,23 +354,11 @@ td button { margin: 0 0 0 0.5rem; padding: 0.3rem 0.7rem; }
 [data-status="cancelled"] { color: var(--navy); background: var(--red-soft); }
 [data-status="inactive"],
 [data-status="completed"] { color: var(--muted); background: var(--pink); }
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
 
 .message {
   max-width: 34rem;
   margin: 1rem 0 0;
   padding: 0.6rem 0.9rem;
-<<<<<<< HEAD
-  border-left: 4px solid var(--brand);
-  background: #e6f0f1;
-  border-radius: 0 var(--radius) var(--radius) 0;
-}
-
-.message[data-type="error"] {
-  border-left-color: var(--danger);
-  background: #fbeceb;
-  color: #6f241b;
-=======
   border-left: 4px solid var(--green-dark);
   background: var(--mint);
   border-radius: 0 var(--radius) var(--radius) 0;
@@ -533,32 +370,22 @@ td button { margin: 0 0 0 0.5rem; padding: 0.3rem 0.7rem; }
   border-left-color: var(--red);
   background: var(--red-soft);
   color: var(--navy);
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
 }
 
 /* 8. Footer */
 footer {
-<<<<<<< HEAD
-=======
   margin-left: var(--sidebar-width);
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
   border-top: 1px solid var(--line);
   padding: 1.25rem 1rem;
   text-align: center;
   color: var(--muted);
   font-size: 0.9rem;
-<<<<<<< HEAD
-=======
   background: var(--mint);
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
 }
 
 footer a { margin: 0 0.5rem; }
 
 /* 9. Small screens */
-<<<<<<< HEAD
-@media (max-width: 640px) {
-=======
 @media (max-width: 760px) {
   header {
     position: static;
@@ -599,15 +426,11 @@ footer a { margin: 0 0.5rem; }
     margin-left: 0;
   }
 
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
   h1 { font-size: 1.5rem; }
   dl { grid-template-columns: 1fr; }
   table { display: block; overflow-x: auto; }
   button { width: 100%; margin-right: 0; }
   td button { width: auto; }
-<<<<<<< HEAD
-}
-=======
 }
 
 /* 10. Requests page extras */
@@ -676,4 +499,3 @@ article:has([data-status]) > a {
 }
 
 article:has([data-status]) > a:hover { background: var(--aqua); }
->>>>>>> 7b1bef097c90464fca749b5c9104d6d3e38e532a
