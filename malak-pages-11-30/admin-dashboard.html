@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Unipedia</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="admin">
+
+  <div class="layout">
+
+    <!-- Fixed sidebar -->
+    <aside class="sidebar">
+
+      <h1 class="brand">Unipedia</h1>
+      <p class="brand-sub">Platform administration</p>
+
+      <nav>
+        <ul>
+          <li><a href="#" >Fix It</a></li>
+          <li><a href="#">Money Request</a></li>
+          <li><a href="#">Skills Exchange</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <nav>
+          <ul>
+            <li><a href="#">Profile</a></li>
+            <li><a href="login.html">Log out</a></li>
+          </ul>
+        </nav>
+      </div>
+
+    </aside>
+
+
+    <!-- Main content -->
+    <div class="content">
+
+      <!-- Topbar -->
+      <header class="topbar">
+
+        <!-- Admin navigation -->
+        <nav class="page-nav">
+          <a href="admin-dashboard.html" class="active">Dashboard</a>
+          <a href="admin-users.html">Users</a>
+        </nav>
+
+        <form class="search" id="search-form">
+          <input type="search" name="q" placeholder="Search..." aria-label="Search">
+        </form>
+
+        <a href="#" class="notif" aria-label="Notifications">
+          <svg width="22" height="22" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0-3.4 0"/>
+          </svg>
+          <span class="notif-dot"></span>
+        </a>
+
+        <div class="user">
+          <span class="avatar">AU</span>
+          <div class="user-info">
+            <strong>Admin Unipedia</strong>
+            <span>Platform admin</span>
+          </div>
+        </div>
+
+      </header>
+
+
+      <!-- Page -->
+      <main>
+
+        <div class="page-title">
+          <div>
+            <h2>Admin dashboard</h2>
+            <p>
+              Platform overview. The admin does not read students'
+              money requests or private exchanges.
+            </p>
+          </div>
+
+          <a href="admin-users.html" class="btn">
+            Create staff account
+          </a>
+        </div>
+
+
+        <!-- Summary -->
+        <section class="card">
+
+          <h3>Summary</h3>
+
+          <ul class="stats">
+            <li class="stat">
+              Student accounts:
+              <strong id="count-students">412</strong>
+            </li>
+
+            <li class="stat">
+              Maintenance staff:
+              <strong id="count-staff">6</strong>
+            </li>
+
+            <li class="stat">
+              Open Fix It reports:
+              <strong id="count-reports">23</strong>
+            </li>
+
+            <li class="stat">
+              Accounts waiting for review:
+              <strong id="count-pending">3</strong>
+            </li>
+          </ul>
+
+        </section>
+
+
+        <!-- Newest accounts -->
+        <section class="card">
+
+          <h3>Newest accounts</h3>
+
+          <table class="data-table">
+
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Joined</th>
+              </tr>
+            </thead>
+
+            <tbody id="newest-accounts">
+
+              <tr>
+                <td>Meriem Saadi</td>
+                <td>meriem.saadi@univ.dz</td>
+                <td>Student</td>
+                <td><span class="badge badge-active">Active</span></td>
+                <td>Today</td>
+              </tr>
+
+              <tr>
+                <td>Rafik Bouzid</td>
+                <td>rafik.b@univ.dz</td>
+                <td>Student</td>
+                <td><span class="badge badge-active">Active</span></td>
+                <td>Yesterday</td>
+              </tr>
+
+              <tr>
+                <td>Nadia Cherif</td>
+                <td>n.cherif@residence.dz</td>
+                <td>Staff</td>
+                <td><span class="badge badge-active">Active</span></td>
+                <td>Oct 20</td>
+              </tr>
+
+              <tr>
+                <td>Hamza Larbi</td>
+                <td>h.larbi@univ.dz</td>
+                <td>Student</td>
+                <td><span class="badge badge-disabled">Disabled</span></td>
+                <td>Oct 18</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <p>
+            <a href="admin-users.html" class="link">See all users</a>
+          </p>
+
+        </section>
+
+      </main>
+
+
+      <footer>
+        <p>&copy; 2026 Unipedia</p>
+      </footer>
+
+    </div>
+
+  </div>
+  <script src="js/admin.js"></script>
+</body>
+</html>

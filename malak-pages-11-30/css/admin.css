@@ -1,0 +1,60 @@
+/* ===== admin.css : only for admin-dashboard.html and admin-users.html ===== */
+
+
+/* ----- admin profile colors ----- */
+/* Same colors as your original file */
+
+body.admin {
+  --side: #071b2e;
+  --acc: var(--aqua);
+  --onacc: var(--navy);
+}
+
+
+/* ----- summary cards on dashboard ----- */
+
+.stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--mint);
+  font-size: 14px;
+}
+
+.stat strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 32px;
+}
+
+
+/* ----- action buttons in users table ----- */
+
+.actions {
+  white-space: nowrap;
+}
+
+.actions a {
+  margin-right: 4px;
+}
+
+
+/* ----- responsive summary cards ----- */
+
+@media (max-width: 800px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
