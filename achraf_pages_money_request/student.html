@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body data-page="student">
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <a class="brand brand-sidebar" href="index.html">
+            UNIPEDIA
+        </a>
+
+        <p class="side-label">STUDENT MENU</p>
+
+        <a class="side-link active" href="#available">
+            Available Trips
+        </a>
+
+        <a class="side-link" href="#my-requests">
+            My Requests
+        </a>
+
+<a class="side-link"  href="fix-it.html" class="sidebar-link">
+    Fix It
+</a>
+
+<a class="side-link" href="skill-exchange.html" class="sidebar-link">
+    Skill Exchange
+</a>
+        <button class="side-link logout" data-logout>
+            Logout
+        </button>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="muted small">Dashboard / Student</span>
+                <h2>Student Dashboard</h2>
+            </div>
+
+            <span class="user-pill">Student</span>
+        </header>
+
+        <section class="page-heading">
+            <div>
+                <p class="eyebrow">MONEY REQUEST</p>
+                <h1>Find an ATM Trip</h1>
+                <p class="muted">
+                    Browse available trips and send a request.
+                </p>
+            </div>
+        </section>
+
+        <section id="available" class="section-block">
+
+            <div class="section-title">
+                <h2>Available Trips</h2>
+            </div>
+
+            <div id="availableTrips" class="trip-grid"></div>
+
+        </section>
+
+        <section id="my-requests" class="section-block">
+
+            <div class="section-title">
+                <h2>My Requests</h2>
+            </div>
+
+            <div id="studentRequests" class="stack"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
+
