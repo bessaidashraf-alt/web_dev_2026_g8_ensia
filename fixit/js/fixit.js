@@ -48,8 +48,8 @@ function notifs(admin){
 function shell(){
   const admin=document.body.dataset.role==='admin',page=document.body.dataset.page,U=admin?FX.ADMIN:FX.ME;
   const seenKey='fx_seen_'+(admin?'a':'s'),unseen=notifs(admin).filter(n=>n.at>(localStorage.getItem(seenKey)||'')).length;
-  const items=(admin?[['Dashboard',NAV.adminHome],['Fix It','admin-queue.html',1],['Notifications',NAV.notifications,0,1],['Profile',NAV.profile]]
-    :[['Dashboard',NAV.home],['Fix It','student-reports.html',1],['Money Request',NAV.money],['Skills Exchange',NAV.skills],['Notifications',NAV.notifications,0,1],['Profile',NAV.profile]]);
+  const items=(admin?[['Dashboard',NAV.adminHome],['Fix It','admin-queue.html',1]]
+    :[['Dashboard',NAV.home],['Fix It','student-reports.html',1],['Money Request',NAV.money],['Skills Exchange',NAV.skills]]);
   const cur=(...p)=>p.includes(page)?' aria-current="page"':'';
   const tabs=admin?`<a href="admin-queue.html"${cur('queue','admin')}>Maintenance queue</a>`
     :`<a href="student-reports.html"${cur('list','detail')}>My reports</a><a href="create-report.html"${cur('create')}>New report</a>`;
@@ -57,14 +57,13 @@ function shell(){
   <aside class="side" id="side"><a class="brand" href="${admin?NAV.adminHome:NAV.home}">Unipedia</a>
   <nav aria-label="Main">${items.map(i=>`<a href="${i[1]}"${i[2]?' aria-current="page"':''}${i[3]?' data-notif':''}>${i[0]}${i[3]&&unseen?`<span class="cnt">${unseen}</span>`:''}</a>`).join('')}
    <button data-logout>Sign out</button></nav>
-  <div class="foot"><a href="${NAV.help}">Help and FAQ</a><a href="${admin?'student-reports.html':'admin-queue.html'}">Demo: ${admin?'student':'staff'} view</a>
+  <div class="foot"><a href="${admin?'student-reports.html':'admin-queue.html'}">Demo: ${admin?'student':'staff'} view</a>
    <div class="who"><b>${esc(U.name)}</b>${admin?'Residence administrator':'Student'}</div></div></aside>
   <dialog id="lo"><form method="dialog"><h2>Sign out?</h2><p>You will need to sign in again to see your reports.</p>
    <div class="bar"><button class="btn ghost" value="no">Stay signed in</button><button class="btn" value="yes">Sign out</button></div></form></dialog><div id="toast"></div>`);
   const m=$('main'),w=document.createElement('div');w.className='content';m.before(w);
   w.insertAdjacentHTML('afterbegin',`<div class="tabs">${tabs}</div>`);w.append(m);
   const b=$('.burger');b.onclick=()=>b.setAttribute('aria-expanded',$('#side').classList.toggle('open'));
-  $('[data-notif]').onclick=()=>localStorage.setItem(seenKey,new Date().toISOString());
   $('[data-logout]').onclick=()=>$('#lo').showModal();
   $('#lo').onclose=()=>{if($('#lo').returnValue==='yes'){sessionStorage.clear();location.href=NAV.login}}; /* real app: call the sign-out endpoint first */
 }
