@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="../shared/base.css">
   <link rel="stylesheet" href="abdullah-dashboard.css">
   <script src="../shared/base.js" defer></script>
+  <script src="../shared/data.js" defer></script>
+  <script src="abdullah-dashboard.js" defer></script>
 </head>
 <body>
   <!-- Icon sprite -->
@@ -44,21 +46,25 @@
       </a>
 
       <nav class="sidebar__nav" aria-label="Main modules">
-        <a class="sidebar__link" href="fixit-reports.html">
+        <a class="sidebar__link" href="../../fixit/create-report.html">
           <svg class="icon"><use href="#i-wrench"/></svg>
           Fix It
         </a>
-        <a class="sidebar__link" href="money-requests.html">
+        <a class="sidebar__link" href="../../money%20request/index.html">
           <svg class="icon"><use href="#i-wallet"/></svg>
           Money Request
         </a>
-        <a class="sidebar__link" href="skills.html">
+        <a class="sidebar__link" href="../../skills-exchange/html/browse-skills.html">
           <svg class="icon"><use href="#i-repeat"/></svg>
           Skills Exchange
         </a>
       </nav>
 
       <nav class="sidebar__bottom" aria-label="User settings">
+        <a class="sidebar__link" href="../adminsignin/adminsignin.html">
+  <svg class="icon"><use href="#i-lock"/></svg>
+  Admin sign in
+</a>
         <a class="sidebar__link" href="../signIn/signin.html">
           <svg class="icon"><use href="#i-logout"/></svg>
           Log out
@@ -76,20 +82,19 @@
             <svg class="icon icon-close"><use href="#i-close"/></svg>
           </button>
           
-          <!-- Semantic form for search -->
           <form class="search-box" role="search" action="#" method="GET">
             <svg class="icon"><use href="#i-search"/></svg>
             <input type="search" placeholder="Search reports, ATM trips, or skills..." aria-label="Search Unipedia">
           </form>
         </div>
 
-        <a class="user-pill" href="#profile" aria-label="Ahmed Benali profile">
-          <span class="avatar">AB</span>
+        <div class="user-pill" aria-label="Student profile">
+          <span class="avatar" id="user-avatar">AB</span>
           <span class="user-pill__info">
-            <span class="user-pill__name">Ahmed Benali</span>
-            <span class="user-pill__role">Student &middot; Block B</span>
+            <span class="user-pill__name" id="user-fullname">Ahmed Benali</span>
+            <span class="user-pill__role" id="user-role">Student &middot; Block B</span>
           </span>
-        </a>
+        </div>
       </header>
 
       <!-- Dashboard Content -->
@@ -97,20 +102,20 @@
         <!-- Welcome & Quick Actions -->
         <section class="dash-welcome" aria-label="Welcome">
           <header>
-            <span class="badge badge--aqua">Block B &middot; Room 204</span>
-            <h1>Welcome to Unipedia, <span>Ahmed</span></h1>
-            <p>Your dashboard is currently clear. Choose an action to get started.</p>
+            <span class="badge badge--aqua" id="user-location">Block B &middot; Room 204</span>
+            <h1>Welcome to Unipedia, <span id="user-firstname">Ahmed</span></h1>
+            <p>Your dashboard overview is synced below. Choose an action to get started.</p>
           </header>
           <nav class="quick-actions" aria-label="Quick actions">
-            <a class="btn btn-primary" href="fixit-new.html">
+            <a class="btn btn-primary" href="../../fixit/create-report.html">
               <svg class="icon"><use href="#i-plus"/></svg>
               Report issue
             </a>
-            <a class="btn btn-outline" href="money-new.html">
+            <a class="btn btn-outline" href="../../money%20request/index.html">
               <svg class="icon"><use href="#i-wallet"/></svg>
               Announce ATM trip
             </a>
-            <a class="btn btn-outline" href="skill-new.html">
+            <a class="btn btn-outline" href="../../skills-exchange/html/my-skills.html">
               <svg class="icon"><use href="#i-repeat"/></svg>
               Post a skill
             </a>
@@ -123,9 +128,9 @@
             <span class="service__icon"><svg class="icon"><use href="#i-wrench"/></svg></span>
             <div class="stat-card__body">
               <p class="stat-card__label">Fix It Reports</p>
-              <p class="stat-card__value">0 Active</p>
+              <p class="stat-card__value" id="stat-fixit-value">0 Active</p>
               <div class="stat-card__meta">
-                <span class="badge badge--mint">All clear</span>
+                <span class="badge badge--mint" id="stat-fixit-meta">All clear</span>
               </div>
             </div>
           </article>
@@ -134,9 +139,9 @@
             <span class="service__icon"><svg class="icon"><use href="#i-wallet"/></svg></span>
             <div class="stat-card__body">
               <p class="stat-card__label">Money Requests</p>
-              <p class="stat-card__value">0 DA</p>
+              <p class="stat-card__value" id="stat-money-value">0 DA</p>
               <div class="stat-card__meta">
-                <span>No pending requests</span>
+                <span id="stat-money-meta">No pending requests</span>
               </div>
             </div>
           </article>
@@ -145,18 +150,18 @@
             <span class="service__icon"><svg class="icon"><use href="#i-repeat"/></svg></span>
             <div class="stat-card__body">
               <p class="stat-card__label">Skills Exchange</p>
-              <p class="stat-card__value">0 Sessions</p>
+              <p class="stat-card__value" id="stat-skills-value">0 Sessions</p>
               <div class="stat-card__meta">
-                <span>No upcoming exchanges</span>
+                <span id="stat-skills-meta">No upcoming exchanges</span>
               </div>
             </div>
           </article>
         </section>
 
-        <!-- Two-Column Workspace (Structural Grid) -->
+        <!-- Two-Column Workspace -->
         <div class="dash-columns">
           <div class="dash-stack">
-            <!-- Empty Fix It Card -->
+            <!-- Fix It Card -->
             <article class="card">
               <header class="card__row">
                 <hgroup>
@@ -164,13 +169,15 @@
                   <p class="card__sub">Track maintenance problems in your room.</p>
                 </hgroup>
               </header>
-              <div class="empty-state">
-                <svg class="icon"><use href="#i-wrench"/></svg>
-                <p>You haven't reported any maintenance issues yet.</p>
+              <div id="fixit-list">
+                <div class="empty-state">
+                  <svg class="icon"><use href="#i-wrench"/></svg>
+                  <p>You haven't reported any maintenance issues yet.</p>
+                </div>
               </div>
             </article>
 
-            <!-- Empty Skills Exchange Card -->
+            <!-- Skills Exchange Card -->
             <article class="card">
               <header class="card__row">
                 <hgroup>
@@ -178,15 +185,17 @@
                   <p class="card__sub">Your active Teach &amp; Learn sessions.</p>
                 </hgroup>
               </header>
-              <div class="empty-state">
-                <svg class="icon"><use href="#i-repeat"/></svg>
-                <p>You aren't participating in any skill exchanges right now.</p>
+              <div id="skills-list">
+                <div class="empty-state">
+                  <svg class="icon"><use href="#i-repeat"/></svg>
+                  <p>You aren't participating in any skill exchanges right now.</p>
+                </div>
               </div>
             </article>
           </div>
 
           <div class="dash-stack">
-            <!-- Empty Money Request Card -->
+            <!-- Money Request Card -->
             <article class="card">
               <header class="card__row">
                 <hgroup>
@@ -194,9 +203,11 @@
                   <p class="card__sub">Manage your ATM trips and cash requests.</p>
                 </hgroup>
               </header>
-              <div class="empty-state">
-                <svg class="icon"><use href="#i-wallet"/></svg>
-                <p>No active ATM trips or money requests found.</p>
+              <div id="money-list">
+                <div class="empty-state">
+                  <svg class="icon"><use href="#i-wallet"/></svg>
+                  <p>No active ATM trips or money requests found.</p>
+                </div>
               </div>
             </article>
           </div>
