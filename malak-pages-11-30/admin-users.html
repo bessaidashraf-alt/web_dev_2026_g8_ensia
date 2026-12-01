@@ -4,7 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Users - Unipedia</title>
+
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/admin.css">
 </head>
@@ -21,17 +23,42 @@
 
       <nav>
         <ul>
-          <li><a href="#">Fix It</a></li>
-          <li><a href="#">Money Request</a></li>
-          <li><a href="#">Skills Exchange</a></li>
+
+          <li>
+            <a href="#">
+              <i data-lucide="wrench"></i>
+              Fix It
+            </a>
+          </li>
+
+          <li>
+            <a href="#">
+              <i data-lucide="wallet"></i>
+              Money Request
+            </a>
+          </li>
+
+          <li>
+            <a href="#">
+              <i data-lucide="repeat"></i>
+              Skills Exchange
+            </a>
+          </li>
+
         </ul>
       </nav>
 
       <div class="sidebar-bottom">
         <nav>
           <ul>
-            <li><a href="#">Profile</a></li>
-            <li><a href="../hoome/signup/signup.html">Sign out</a></li>
+
+            <li>
+              <a href="../hoome/signup/signup.html">
+                <i data-lucide="log-out"></i>
+                Sign out
+              </a>
+            </li>
+
           </ul>
         </nav>
       </div>
@@ -47,29 +74,55 @@
 
         <!-- Admin navigation -->
         <nav class="page-nav">
-          <a href="admin-dashboard.html">Dashboard</a>
-          <a href="admin-users.html" class="active">Users</a>
+
+          <a href="admin-dashboard.html">
+            <i data-lucide="layout-dashboard"></i>
+            Dashboard
+          </a>
+
+          <a href="admin-users.html" class="active">
+            <i data-lucide="users"></i>
+            Users
+          </a>
+
         </nav>
 
         <form class="search" id="search-form">
-          <input type="search" name="q" placeholder="Search..." aria-label="Search">
+          <input
+            type="search"
+            name="q"
+            placeholder="Search..."
+            aria-label="Search">
         </form>
 
         <a href="#" class="notif" aria-label="Notifications">
-          <svg width="22" height="22" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="1.8"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0-3.4 0"/>
+
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>
+
           </svg>
+
           <span class="notif-dot"></span>
         </a>
 
         <div class="user">
+
           <span class="avatar">AU</span>
+
           <div class="user-info">
             <strong>Admin Unipedia</strong>
             <span>Platform admin</span>
           </div>
+
         </div>
 
       </header>
@@ -79,19 +132,26 @@
       <main>
 
         <div class="page-title">
+
           <div>
             <h2>Users</h2>
             <p>Manage accounts, roles and access.</p>
           </div>
 
-          <a href="#" class="btn">Create staff account</a>
+          <a href="#" class="btn">
+            Create staff account
+          </a>
+
         </div>
 
 
         <!-- Filters -->
         <form class="filters" id="users-filter">
 
-          <input type="search" name="q" placeholder="Search by name or email...">
+          <input
+            type="search"
+            name="q"
+            placeholder="Search by name or email...">
 
           <select name="role">
             <option>Role: All</option>
@@ -112,113 +172,28 @@
 
 
         <!-- Users table -->
+       <!-- Users table -->
         <section class="card">
 
           <table class="data-table">
 
             <thead>
               <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Role</th>
-                <th>Status</th>
-                <th>Joined</th>
-                <th>Actions</th>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Role</th>
+                <th scope="col">Status</th>
+                <th scope="col">Joined</th>
+                <th scope="col">Actions</th>
               </tr>
             </thead>
 
-            <tbody id="users-list">
-
-              <tr>
-                <td>Meriem Saadi</td>
-                <td>meriem.saadi@univ.dz</td>
-                <td>Student</td>
-                <td><span class="badge badge-active">Active</span></td>
-                <td>Oct 25</td>
-                <td class="actions">
-                  <a href="#" class="btn-secondary">Edit</a>
-                  <a href="#" class="btn-secondary">Disable</a>
-                </td>
-              </tr>
-
-              <tr>
-                <td>Rafik Bouzid</td>
-                <td>rafik.b@univ.dz</td>
-                <td>Student</td>
-                <td><span class="badge badge-active">Active</span></td>
-                <td>Oct 24</td>
-                <td class="actions">
-                  <a href="#" class="btn-secondary">Edit</a>
-                  <a href="#" class="btn-secondary">Disable</a>
-                </td>
-              </tr>
-
-              <tr>
-                <td>Nadia Cherif</td>
-                <td>n.cherif@residence.dz</td>
-                <td>Staff</td>
-                <td><span class="badge badge-active">Active</span></td>
-                <td>Oct 20</td>
-                <td class="actions">
-                  <a href="#" class="btn-secondary">Edit</a>
-                  <a href="#" class="btn-secondary">Disable</a>
-                </td>
-              </tr>
-
-              <tr>
-                <td>Karim Haddad</td>
-                <td>k.haddad@residence.dz</td>
-                <td>Staff</td>
-                <td><span class="badge badge-active">Active</span></td>
-                <td>Oct 12</td>
-                <td class="actions">
-                  <a href="#" class="btn-secondary">Edit</a>
-                  <a href="#" class="btn-secondary">Disable</a>
-                </td>
-              </tr>
-
-              <tr>
-                <td>Hamza Larbi</td>
-                <td>h.larbi@univ.dz</td>
-                <td>Student</td>
-                <td><span class="badge badge-disabled">Disabled</span></td>
-                <td>Oct 18</td>
-                <td class="actions">
-                  <a href="#" class="btn-secondary">Edit</a>
-                  <a href="#" class="btn-secondary">Enable</a>
-                </td>
-              </tr>
-
-              <tr>
-                <td>Ahmed Benali</td>
-                <td>ahmed.benali@univ.dz</td>
-                <td>Student</td>
-                <td><span class="badge badge-active">Active</span></td>
-                <td>Sep 30</td>
-                <td class="actions">
-                  <a href="#" class="btn-secondary">Edit</a>
-                  <a href="#" class="btn-secondary">Disable</a>
-                </td>
-              </tr>
-
-              <tr>
-                <td>Admin Unipedia</td>
-                <td>admin@unipedia.dz</td>
-                <td>Admin</td>
-                <td><span class="badge badge-active">Active</span></td>
-                <td>Sep 01</td>
-                <td class="actions">
-                  <a href="#" class="btn-secondary">Edit</a>
-                  <a href="#" class="btn-secondary">Disable</a>
-                </td>
-              </tr>
-
-            </tbody>
+            <tbody id="users-list"></tbody>
 
           </table>
 
           <p class="table-footer">
-            Showing <span id="count-users">7</span> of 421 users | Page 1 of 61
+            Showing <span id="count-users">0</span> of 421 users | Page 1 of 61
           </p>
 
         </section>
@@ -233,6 +208,18 @@
     </div>
 
   </div>
-<script src="js/admin.js"></script>
+
+
+  <!-- Existing JavaScript -->
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    lucide.createIcons();
+  </script>
+
 </body>
 </html>

@@ -75,7 +75,7 @@ a {
   font-size: 24px;
   padding: 0 10px 22px;
   color: var(--white);
-  border-bottom: 1px solid rgba(255,255,255,0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .brand-sub {
@@ -89,7 +89,7 @@ a {
 }
 
 .sidebar nav {
-  color:var(--navy);
+  color: var(--navy);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -103,31 +103,31 @@ a {
   margin-bottom: 0;
   border-radius: var(--radius-sm);
   text-decoration: none;
-  color: rgba(255,255,255,0.78);
+  color: rgba(255, 255, 255, 0.78);
   font-size: 14px;
   transition: background 0.15s, color 0.15s;
 }
 
 .sidebar nav a:hover {
-  background: rgba(255,255,255,0.08);
+  background: rgba(255, 255, 255, 0.08);
   color: var(--yellow);
 }
 
 .sidebar nav a.active {
-  background: rgba(255,255,255,0.14);
+  background: rgba(255, 255, 255, 0.14);
   color: var(--white);
   font-weight: 600;
   box-shadow: inset 3px 0 0 var(--yellow);
 }
 
 .sidebar nav a.active:hover {
-  background: rgba(255,255,255,0.18);
+  background: rgba(255, 255, 255, 0.18);
 }
 
 .sidebar-bottom {
   margin-top: auto;
   padding-top: 16px;
-  border-top: 1px solid rgba(255,255,255,0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -142,13 +142,13 @@ a {
   background: var(--cream);
 }
 
-.content > main {
+.content>main {
   width: min(1160px, 100%);
   margin-inline: auto;
   padding: 32px;
 }
 
-.content > footer {
+.content>footer {
   width: min(1160px, 100%);
   margin-inline: auto;
   padding: 0 32px 24px;
@@ -167,7 +167,7 @@ a {
   min-height: 72px;
   padding: 12px 32px;
 
-  background: rgba(250,248,245,0.92);
+  background: rgba(250, 248, 245, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
@@ -221,10 +221,10 @@ a {
 .search input:focus {
   outline: none;
   border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(45,86,82,0.12);
+  box-shadow: 0 0 0 3px rgba(45, 86, 82, 0.12);
 }
 
-.topbar .search + .notif {
+.topbar .search+.notif {
   margin-left: auto;
 }
 
@@ -278,8 +278,8 @@ a {
 
 /* ----- page spacing ----- */
 
-main > section,
-main > .page-title {
+main>section,
+main>.page-title {
   margin-bottom: 24px;
 }
 
@@ -362,7 +362,7 @@ footer {
   border-radius: var(--radius-md);
   padding: 22px;
   overflow-x: auto;
-  box-shadow: 0 2px 8px rgba(12,44,71,0.025);
+  box-shadow: 0 2px 8px rgba(12, 44, 71, 0.025);
 }
 
 .card h3 {
@@ -371,7 +371,7 @@ footer {
   font-weight: 700;
 }
 
-.card > p {
+.card>p {
   margin-top: 12px;
 }
 
@@ -518,7 +518,7 @@ footer {
 .filters select:focus {
   outline: none;
   border-color: var(--green);
-  box-shadow: 0 0 0 3px rgba(45,86,82,0.10);
+  box-shadow: 0 0 0 3px rgba(45, 86, 82, 0.10);
 }
 
 .filters input {
@@ -571,11 +571,11 @@ footer {
     min-width: 150px;
   }
 
-  .content > main {
+  .content>main {
     padding: 24px 20px;
   }
 
-  .content > footer {
+  .content>footer {
     padding: 0 20px 24px;
   }
 
@@ -592,4 +592,29 @@ footer {
   .user-info {
     display: none;
   }
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sidebar .brand,
+.sidebar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }

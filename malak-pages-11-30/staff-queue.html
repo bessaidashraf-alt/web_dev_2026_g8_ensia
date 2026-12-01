@@ -10,12 +10,17 @@
 </head>
 
 <body class="staff">
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+        <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></symbol>
+    </svg>
+
     <div class="layout">
 
         <header class="sidebar">
-            <h1 class="brand">Unipedia</h1>
+            <h1 class="brand"><svg class="icon"><use href="#i-home"/></svg> Unipedia</h1>
             <p class="brand-sub">Fix It administration</p>
-            <a href="fixit-entry.html">Go back</a>
+            <a href="fixit-entry.html"><svg class="icon"><use href="#i-logout"/></svg> Go back</a>
         </header>
 
         <div class="content">
@@ -91,87 +96,20 @@
                     <table class="data-table">
                         <thead>
                             <tr>
-                                <th>No.</th>
-                                <th>Title</th>
-                                <th>Location</th>
-                                <th>Category</th>
-                                <th>Urgency</th>
-                                <th>Submitted</th>
-                                <th>Status</th>
-                                <th>Last update</th>
-                                <th></th>
+                                <th scope="col">No.</th>
+                                <th scope="col">Title</th>
+                                <th scope="col">Location</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">Urgency</th>
+                                <th scope="col">Submitted</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Last update</th>
+                                <th scope="col"><span class="sr-only">Actions</span></th>
                             </tr>
                         </thead>
-                        <tbody id="reports-list">
-                            <tr>
-                                <td>R-1044</td>
-                                <td>Water heater makes noise</td>
-                                <td>B - 214</td>
-                                <td>Appliances</td>
-                                <td><span class="badge badge-low">Low</span></td>
-                                <td>Oct 25</td>
-                                <td><span class="badge badge-new">New</span></td>
-                                <td>-</td>
-                                <td><a href="staff-report-details.html" class="btn-secondary">Open</a></td>
-                            </tr>
-                            <tr class="urgent">
-                                <td>R-1043</td>
-                                <td>No hot water on 3rd floor</td>
-                                <td>A - 3rd fl.</td>
-                                <td>Plumbing</td>
-                                <td><span class="badge badge-high">High</span></td>
-                                <td>Oct 25</td>
-                                <td><span class="badge badge-new">New</span></td>
-                                <td>-</td>
-                                <td><a href="staff-report-details.html" class="btn-secondary">Open</a></td>
-                            </tr>
-                            <tr class="urgent">
-                                <td>R-1042</td>
-                                <td>Leaking tap in bathroom</td>
-                                <td>B - 214</td>
-                                <td>Plumbing</td>
-                                <td><span class="badge badge-high">High</span></td>
-                                <td>Oct 23</td>
-                                <td><span class="badge badge-progress">In progress</span></td>
-                                <td>Oct 24</td>
-                                <td><a href="staff-report-details.html" class="btn-secondary">Open</a></td>
-                            </tr>
-                            <tr>
-                                <td>R-1040</td>
-                                <td>Corridor light flickering</td>
-                                <td>C - 1st fl.</td>
-                                <td>Electrical</td>
-                                <td><span class="badge badge-medium">Medium</span></td>
-                                <td>Oct 22</td>
-                                <td><span class="badge badge-review">Under review</span></td>
-                                <td>Oct 23</td>
-                                <td><a href="staff-report-details.html" class="btn-secondary">Open</a></td>
-                            </tr>
-                            <tr>
-                                <td>R-1038</td>
-                                <td>Broken desk lamp</td>
-                                <td>B - 214</td>
-                                <td>Electrical</td>
-                                <td><span class="badge badge-low">Low</span></td>
-                                <td>Oct 20</td>
-                                <td><span class="badge badge-review">Under review</span></td>
-                                <td>Oct 21</td>
-                                <td><a href="staff-report-details.html" class="btn-secondary">Open</a></td>
-                            </tr>
-                            <tr>
-                                <td>R-1031</td>
-                                <td>Window will not close</td>
-                                <td>B - 214</td>
-                                <td>Room &amp; Building</td>
-                                <td><span class="badge badge-medium">Medium</span></td>
-                                <td>Oct 14</td>
-                                <td><span class="badge badge-resolved">Resolved</span></td>
-                                <td>Oct 18</td>
-                                <td><a href="staff-report-details.html" class="btn-secondary">Open</a></td>
-                            </tr>
-                        </tbody>
+                        <tbody id="reports-list"></tbody>
                     </table>
-                    <p class="table-footer">Showing <span id="count-reports">6</span> reports</p>
+                    <p class="table-footer">Showing <span id="count-reports">0</span> reports</p>
                 </section>
             </main>
 
@@ -181,6 +119,7 @@
         </div>
 
     </div>
+    <script src="js/data.js"></script>
     <script src="js/staff.js" defer></script>
 </body>
 
