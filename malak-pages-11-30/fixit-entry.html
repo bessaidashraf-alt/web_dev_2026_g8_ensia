@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fix It - Unipedia</title>
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/staff.css">
+
+  <style>
+    .fixit-entry {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--beige);
+      padding: 30px;
+    }
+
+    .fixit-entry h1 {
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .fixit-entry > p {
+      color: var(--green);
+      margin-bottom: 35px;
+    }
+
+    .role-options {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .role-card {
+      width: 280px;
+      padding: 35px 25px;
+      text-align: center;
+      background: white;
+      border-radius: 16px;
+      border: 2px solid transparent;
+      box-shadow: 0 5px 20px rgba(12, 44, 71, 0.08);
+      transition: 0.25s;
+    }
+
+    .role-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--aqua);
+    }
+
+    .role-card h2 {
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .role-card p {
+      color: var(--green);
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .role-card a {
+      display: block;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 9px;
+      background: var(--green);
+      color: white;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .role-card a:hover {
+      background: var(--navy);
+    }
+
+    .role-icon {
+      font-size: 45px;
+      margin-bottom: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .role-card {
+        width: 100%;
+        max-width: 320px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="fixit-entry">
+    <h1>Unipedia — Fix It</h1>
+    <p>How would you like to access the service?</p>
+
+    <div class="role-options">
+
+      <!-- Student option -->
+      <section class="role-card">
+        <div class="role-icon">🎓</div>
+        <h2>Student</h2>
+        <p>Submit maintenance reports, track their progress, and manage your requests.</p>
+        <a href="../fixit/student-reports.html">Continue as Student</a>
+      </section>
+
+      <!-- Staff option -->
+      <section class="role-card">
+        <div class="role-icon">🛠️</div>
+        <h2>Staff</h2>
+        <p>Review maintenance reports, schedule visits, and update their status.</p>
+        <a href="staff-queue.html">Continue as Staff</a>
+      </section>
+
+    </div>
+  </main>
+</body>
+</html>

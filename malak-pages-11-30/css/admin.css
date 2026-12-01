@@ -1,60 +1,65 @@
-/* ===== admin.css : only for admin-dashboard.html and admin-users.html ===== */
-
+/* ===== admin.css : admin pages ===== */
 
 /* ----- admin profile colors ----- */
-/* Same colors as your original file */
 
 body.admin {
-  --side: #071b2e;
-  --acc: var(--aqua);
+  --side: var(--navy);
+  --acc: var(--yellow);
   --onacc: var(--navy);
 }
 
+/* ----- dashboard statistics ----- */
 
-/* ----- summary cards on dashboard ----- */
-
-.stats {
+.admin .stats {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  gap: 20px;
 }
 
-.stat {
-  padding: 16px;
-  border-radius: 12px;
-  background: var(--mint);
+.admin .stat {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--text-muted);
   font-size: 14px;
+  transition: transform 0.15s, box-shadow 0.15s;
 }
 
-.stat strong {
+.admin .stat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 16px rgba(12,44,71,0.06);
+}
+
+.admin .stat strong {
   display: block;
-  margin-top: 6px;
-  font-size: 32px;
+  margin-top: 8px;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--navy);
 }
 
+/* ----- users table actions ----- */
 
-/* ----- action buttons in users table ----- */
-
-.actions {
+.admin .actions {
   white-space: nowrap;
 }
 
-.actions a {
+.admin .actions a {
   margin-right: 4px;
 }
 
-
-/* ----- responsive summary cards ----- */
+/* ----- responsive ----- */
 
 @media (max-width: 800px) {
-  .stats {
+  .admin .stats {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 500px) {
-  .stats {
+  .admin .stats {
     grid-template-columns: 1fr;
   }
 }

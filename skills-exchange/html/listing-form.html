@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create or edit listing | Unipedia</title>
+  <link rel="stylesheet" href="../css/skills-exchange.css">
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></symbol>
+  </svg>
+
+  <header>
+    <a href="../../hoome/abdullah-Dashboard/abdullah-dashboard.html"><svg class="icon"><use href="#i-home"/></svg> Unipedia</a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="../../fixit/create-report.html"><svg class="icon"><use href="#i-wrench"/></svg> Fix It</a></li>
+        <li><a href="../../money request/Index.html"><svg class="icon"><use href="#i-wallet"/></svg> Money Request</a></li>
+        <li><a href="browse-skills.html" aria-current="page"><svg class="icon"><use href="#i-repeat"/></svg> Skills Exchange</a></li>
+        <li><a href="../../hoome/signup/signup.html"><svg class="icon"><use href="#i-logout"/></svg> Sign out</a></li>
+      </ul>
+    </nav>
+  </header>
+  <nav aria-label="Skills Exchange sections">
+    <ul>
+      <li><a href="browse-skills.html">Browse skills</a></li>
+      <li><a href="my-skills.html">My skills</a></li>
+      <li><a href="exchange-requests.html">Requests</a></li>
+    </ul>
+  </nav>
+  <main>
+    <h1>Create a listing</h1>
+    <!-- When editing, change the heading to "Edit listing" and pre-fill the fields -->
+
+    <form action="my-skills.html" method="post">
+      <fieldset>
+        <legend>Listing type (required)</legend>
+        <input type="radio" id="type-teach" name="type" value="teach" required>
+        <label for="type-teach">Teach: I can help others</label>
+        <input type="radio" id="type-learn" name="type" value="learn">
+        <label for="type-learn">Learn: I want to be taught</label>
+      </fieldset>
+
+      <label for="skill-name">Skill name (required)</label>
+      <input type="text" id="skill-name" name="skill_name" maxlength="80" required placeholder="e.g. Python for beginners">
+
+      <label for="category">Category</label>
+      <select id="category" name="category">
+        <option value="">Choose a category</option>
+        <option>Academic</option>
+        <option>Languages</option>
+        <option>Music</option>
+        <option>Technology</option>
+        <option>Sports</option>
+        <option>Life skills</option>
+        <option>Other</option>
+      </select>
+
+      <label for="level">Level</label>
+      <select id="level" name="level">
+        <option value="">Any level</option>
+        <option>Beginner</option>
+        <option>Intermediate</option>
+        <option>Advanced</option>
+      </select>
+
+      <label for="description">Description (recommended)</label>
+      <textarea id="description" name="description" rows="5" maxlength="600"
+        placeholder="What will you teach or learn? What should the other student know?"></textarea>
+
+      <label for="availability">General availability</label>
+      <input type="text" id="availability" name="availability" placeholder="e.g. Evenings, weekends">
+      <p>Do not include your room number, phone number or email here. This listing is public.</p>
+
+      <button type="submit">Publish listing</button>
+      <a href="my-skills.html">Cancel</a>
+    </form>
+  </main>
+  <footer>
+    <p>Unipedia records requests and sessions. Share only what you are comfortable sharing, and meet in public places.</p>
+
+  </footer>
+  <script src="../js/data.js"></script>
+  <script src="../js/skills-exchange.js"></script>
+</body>
+</html>

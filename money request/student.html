@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="./data.js" defer></script>
+    <script src="./script.js" defer></script>
+</head>
+
+<body data-page="student">
+
+    <!-- DASHBOARD -->
+    <div class="dashboard">
+
+        <!-- SIDE BAR - LEFT -->
+        <aside class="sidebar">
+
+            <!-- BRAND -->
+            <a class="brand brand-sidebar"
+               href="../hoome/abdullah-Dashboard/abdullah-dashboard.html">
+                UNIPEDIA
+            </a>
+
+            <!-- MENU TITLE -->
+            <p class="side-label">STUDENT MENU</p>
+
+            <!-- FIX IT -->
+            <a class="side-link"
+               href="../malak-pages-11-30/fixit-entry.html">
+
+                <span class="icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4l-3 3-3-3z"/>
+
+                    </svg>
+                </span>
+
+                Fix It
+            </a>
+
+            <!-- MONEY REQUEST -->
+            <a class="side-link active"
+               href="#"
+               aria-current="page">
+
+                <span class="icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <rect x="3" y="5" width="18" height="14" rx="2"/>
+                        <path d="M3 10h18M7 15h3"/>
+
+                    </svg>
+                </span>
+
+                Money Request
+            </a>
+
+            <!-- SKILL EXCHANGE -->
+            <a class="side-link"
+               href="../skills-exchange/html/browse-skills.html">
+
+                <span class="icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <circle cx="9" cy="8" r="3"/>
+                        <circle cx="17" cy="9" r="2"/>
+
+                        <path d="M3 19c0-3 2.5-5 6-5s6 2 6 5M15 14c3 0 5 2 5 5"/>
+
+                    </svg>
+                </span>
+
+                Skill Exchange
+            </a>
+
+            <!-- LOGOUT -->
+            <a class="side-link logout"
+               href="../hoome/signup/signup.html">
+
+                <span class="icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M10 17l5-5-5-5M15 12H3"/>
+                        <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/>
+
+                    </svg>
+                </span>
+
+                Logout
+            </a>
+
+        </aside>
+
+
+        <!-- RIGHT CONTENT -->
+        <div class="content-area">
+
+            <!-- TOP SIDEBAR -->
+            <div class="top-sidebar">
+
+                <div class="top-sidebar-logo">
+                    <h2>UNIPEDIA</h2>
+                </div>
+
+                <div class="top-sidebar-links">
+
+                    <a href="#available">My Trips</a>
+                    <a href="#my-requests">Requests</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- MAIN CONTENT -->
+            <main class="main-content">
+
+                <!-- TOPBAR -->
+                <header class="topbar">
+
+                    <span class="user-pill">
+                        Student
+                    </span>
+
+                </header>
+
+
+                <!-- PAGE HEADING -->
+                <section class="page-heading">
+
+                    <div>
+                        <p class="eyebrow">MONEY REQUEST</p>
+
+                        <h1>Find an ATM Trip</h1>
+
+                        <p class="muted">
+                            Browse available trips and send a request.
+                        </p>
+                    </div>
+
+                </section>
+
+
+                <!-- AVAILABLE TRIPS -->
+                <section id="available" class="section-block">
+
+                    <div class="section-title">
+                        <h2>Available Trips</h2>
+                    </div>
+
+                    <div id="availableTrips" class="trip-grid"></div>
+
+                </section>
+
+
+                <!-- MY REQUESTS -->
+                <section id="my-requests" class="section-block">
+
+                    <div class="section-title">
+                        <h2>My Requests</h2>
+                    </div>
+
+                    <div id="studentRequests" class="stack"></div>
+
+                </section>
+
+
+            </main>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
+
