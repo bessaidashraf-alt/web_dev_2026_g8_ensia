@@ -4,7 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Admin Dashboard - Unipedia</title>
+
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/admin.css">
 </head>
@@ -21,18 +23,44 @@
 
       <nav>
         <ul>
-          <li><a href="../malak-pages-11-30/fixit-entry.html" >Fix It</a></li>
-          <li><a href="../money request/index.html">Money Request</a></li>
-          <li><a href="../skills-exchange/html/browse-skills.html">Skills Exchange</a></li>
+
+          <li>
+            <a href="../malak-pages-11-30/fixit-entry.html">
+              <i data-lucide="wrench"></i>
+              Fix It
+            </a>
+          </li>
+
+          <li>
+            <a href="../money request/index.html">
+              <i data-lucide="wallet"></i>
+              Money Request
+            </a>
+          </li>
+
+          <li>
+            <a href="../skills-exchange/html/browse-skills.html">
+              <i data-lucide="repeat"></i>
+              Skills Exchange
+            </a>
+          </li>
+
         </ul>
       </nav>
 
       <div class="sidebar-bottom">
+
         <nav>
           <ul>
-            <li><a href="../hoome/signup/signup.html">Log out</a></li>
+            <li>
+              <a href="../hoome/signup/signup.html">
+                <i data-lucide="log-out"></i>
+                Log out
+              </a>
+            </li>
           </ul>
         </nav>
+
       </div>
 
     </aside>
@@ -46,25 +74,45 @@
 
         <!-- Admin navigation -->
         <nav class="page-nav">
-          <a href="admin-dashboard.html" class="active">Dashboard</a>
-          <a href="admin-users.html">Users</a>
+          <a href="admin-dashboard.html" class="active">
+            <i data-lucide="layout-dashboard"></i>
+            Dashboard
+          </a>
+
+          <a href="admin-users.html">
+            <i data-lucide="users"></i>
+            Users
+          </a>
         </nav>
 
         <form class="search" id="search-form">
-          <input type="search" name="q" placeholder="Search..." aria-label="Search">
+          <input
+            type="search"
+            name="q"
+            placeholder="Search..."
+            aria-label="Search">
         </form>
 
         <a href="#" class="notif" aria-label="Notifications">
-          <svg width="22" height="22" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="1.8"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0-3.4 0"/>
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>
           </svg>
+
           <span class="notif-dot"></span>
         </a>
 
         <div class="user">
           <span class="avatar">AU</span>
+
           <div class="user-info">
             <strong>Admin Unipedia</strong>
             <span>Platform admin</span>
@@ -78,8 +126,10 @@
       <main>
 
         <div class="page-title">
+
           <div>
             <h2>Admin dashboard</h2>
+
             <p>
               Platform overview. The admin does not read students'
               money requests or private exchanges.
@@ -89,6 +139,7 @@
           <a href="admin-users.html" class="btn">
             Create staff account
           </a>
+
         </div>
 
 
@@ -98,6 +149,7 @@
           <h3>Summary</h3>
 
           <ul class="stats">
+
             <li class="stat">
               Student accounts:
               <strong id="count-students">412</strong>
@@ -117,12 +169,14 @@
               Accounts waiting for review:
               <strong id="count-pending">3</strong>
             </li>
+
           </ul>
 
         </section>
 
 
         <!-- Newest accounts -->
+      <!-- Newest accounts -->
         <section class="card">
 
           <h3>Newest accounts</h3>
@@ -131,49 +185,15 @@
 
             <thead>
               <tr>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Role</th>
-                <th>Status</th>
-                <th>Joined</th>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Role</th>
+                <th scope="col">Status</th>
+                <th scope="col">Joined</th>
               </tr>
             </thead>
 
-            <tbody id="newest-accounts">
-
-              <tr>
-                <td>Meriem Saadi</td>
-                <td>meriem.saadi@univ.dz</td>
-                <td>Student</td>
-                <td><span class="badge badge-active">Active</span></td>
-                <td>Today</td>
-              </tr>
-
-              <tr>
-                <td>Rafik Bouzid</td>
-                <td>rafik.b@univ.dz</td>
-                <td>Student</td>
-                <td><span class="badge badge-active">Active</span></td>
-                <td>Yesterday</td>
-              </tr>
-
-              <tr>
-                <td>Nadia Cherif</td>
-                <td>n.cherif@residence.dz</td>
-                <td>Staff</td>
-                <td><span class="badge badge-active">Active</span></td>
-                <td>Oct 20</td>
-              </tr>
-
-              <tr>
-                <td>Hamza Larbi</td>
-                <td>h.larbi@univ.dz</td>
-                <td>Student</td>
-                <td><span class="badge badge-disabled">Disabled</span></td>
-                <td>Oct 18</td>
-              </tr>
-
-            </tbody>
+            <tbody id="newest-accounts"></tbody>
 
           </table>
 
@@ -193,6 +213,16 @@
     </div>
 
   </div>
+
+  <!-- JavaScript -->
+   <script src="js/data.js"></script>
   <script src="js/admin.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+
 </body>
 </html>
