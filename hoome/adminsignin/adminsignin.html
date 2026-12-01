@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Administrator sign in for the Unipedia team.">
+  <title>Admin Sign In | Unipedia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/auth.css">
+  <style>[hidden] { display: none !important; }</style>
+  <!-- Order matters: data first, then auth validation, then admin check -->
+  <script src="../shared/base.js" defer></script>
+  <script src="../shared/data.js" defer></script>
+  <script src="../shared/auth.js" defer></script>
+  <script src="adminSignIn.js" defer></script>
+</head>
+<body>
+  <!-- Shared Icon Sprite -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="../abdullah-index/abdullah-index.html" aria-label="Unipedia home">
+        <svg class="icon logo__icon"><use href="#i-home"/></svg>
+        <span class="logo__text">
+          <span class="logo__name">Unipedia</span>
+          <span class="logo__tagline">Your Residence, All in One Place</span>
+        </span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <a href="../abdullah-index/abdullah-index.html#services">Services</a>
+        <a href="../abdullah-index/abdullah-index.html#how-it-works">How it works</a>
+        <a href="../abdullah-index/about/about.html">About</a>
+        <a class="main-nav__mobile-only" href="../signIn/signin.html">Student sign in</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost-light" href="../signIn/signin.html">Student sign in</a>
+      </div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+        <svg class="icon icon-open"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main" class="auth-main">
+    <div class="card auth-card">
+      <div class="auth-header">
+        <span class="badge badge--aqua">Admin access</span>
+        <h2 style="margin-top: 12px;">Admin sign in</h2>
+        <p>For the Unipedia team and residence administrators.</p>
+      </div>
+
+      <div class="banner banner--warning" id="admin-error" role="alert" hidden style="margin-bottom: 18px;">
+        <svg class="icon"><use href="#i-info"/></svg>
+        <p id="admin-error-text">Invalid admin email or password.</p>
+      </div>
+
+      <form id="admin-form" action="#" method="GET">
+        <div class="form-group">
+          <label class="form-label" for="email">Admin Email</label>
+          <input class="form-control" type="email" id="email" name="email" placeholder="admin@ensia.edu.dz" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="password-input-wrap">
+            <input class="form-control" type="password" id="password" name="password" placeholder="Enter your admin password" minlength="8" required>
+            <button type="button" class="password-toggle" aria-label="Show password">
+              <svg class="icon"><use href="#i-eye"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="auth-actions">
+          <button type="submit" class="btn btn-primary btn-lg">Sign in as admin</button>
+        </div>
+      </form>
+
+      <div class="auth-footer">
+        Not an admin? <a href="../signIn/signin.html">Student sign in</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
