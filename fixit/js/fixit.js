@@ -56,7 +56,7 @@ function toast(m) {
 
 const NAV = {
   home: '../hoome/abdullah-Dashboard/abdullah-dashboard.html',
-  adminQueue: '../Admin%20and%20stuff/admin-queue.html',
+ 
   money: '../money%20request/student.html',
   skills: '../skills-exchange/html/browse-skills.html',
   login: '../hoome/signIn/signin.html'
