@@ -1,9 +1,33 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>My reports · Unipedia Fix It</title><link rel="stylesheet" href="css/fixit.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap"></head>
-<body data-role="student" data-page="list"><main>
-<div class="head"><div><h1>My reports</h1><p>Track every maintenance problem you have reported.</p></div><a class="btn" href="create-report.html">Report a problem</a></div>
-<div class="grid g4" style="margin-bottom:1rem"><div class="card stat"><b id="open">0</b><span>Open</span></div><div class="card stat"><b id="wait">0</b><span>Waiting for your reply</span></div><div class="card stat"><b id="done">0</b><span>Resolved</span></div></div>
-<div class="bar"><input id="q" type="search" placeholder="Search by title, number or location" aria-label="Search reports"><select id="fs" aria-label="Filter by status"></select></div>
-<div class="rlist" id="list"></div>
-</main><script src="js/fixit.js"></script></body></html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>My reports · Unipedia Fix It</title>
+    <link rel="stylesheet" href="css/fixit.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+</head>
+
+<body data-role="student" data-page="list">
+    <main>
+        <div class="head">
+            <div>
+                <h1>My reports</h1>
+                <p>Track every maintenance problem you have reported.</p>
+            </div><a class="btn" href="create-report.html">Report a problem</a>
+        </div>
+        <div class="grid g4" style="margin-bottom:1rem">
+            <div class="card stat"><b id="open">0</b><span>Open</span></div>
+            <div class="card stat"><b id="wait">0</b><span>Waiting for your reply</span></div>
+            <div class="card stat"><b id="done">0</b><span>Resolved</span></div>
+        </div>
+        <div class="bar"><input id="q" type="search" placeholder="Search by title, number or location"
+                aria-label="Search reports"><select id="fs" aria-label="Filter by status"></select></div>
+        <div class="rlist" id="list"></div>
+    </main>
+    <script src="js/data.js"></script>
+    <script src="js/fixit.js"></script>
+</body>
+
+</html>
