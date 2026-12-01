@@ -32,9 +32,13 @@
 }
 
 /* ---------- 2. BASE ---------- */
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-[hidden] { display: none !important; }
+[hidden] {
+  display: none !important;
+}
 
 body {
   margin: 0;
@@ -42,11 +46,16 @@ body {
   font-size: 15px;
   line-height: 1.55;
   color: var(--text);
-  background: var(--mint);
+  background: #EFEAE6;
 }
 
-a { color: var(--green); }
-a:hover { color: var(--navy); }
+a {
+  color: var(--green);
+}
+
+a:hover {
+  color: var(--navy);
+}
 
 :focus-visible {
   outline: 3px solid var(--green);
@@ -68,7 +77,9 @@ header {
   z-index: 30;
 }
 
-header :focus-visible { outline-color: var(--aqua); }
+header :focus-visible {
+  outline-color: var(--aqua);
+}
 
 header > a {
   padding: 0 10px 22px;
@@ -117,11 +128,12 @@ header nav a:hover {
   color: var(--white);
 }
 
+/* Active sidebar item */
 header nav a[aria-current="page"] {
-  background: rgba(255, 255, 255, 0.14);
-  color: var(--white);
-  font-weight: 600;
-  box-shadow: inset 3px 0 0 var(--yellow);
+  background: var(--yellow);
+  color: var(--navy);
+  font-weight: 700;
+  box-shadow: none;
 }
 
 /* The last link (Sign out) sits at the bottom of the sidebar */
@@ -156,7 +168,9 @@ header + nav a {
   transition: background 0.15s;
 }
 
-header + nav a:hover { background: var(--white); }
+header + nav a:hover {
+  background: var(--white);
+}
 
 header + nav a[aria-current="page"] {
   background: var(--aqua);
@@ -179,8 +193,18 @@ h1 {
   line-height: 1.15;
 }
 
-h2 { margin: 28px 0 12px; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; }
-h3 { margin: 0 0 4px; font-size: 1.05rem; font-weight: 700; }
+h2 {
+  margin: 28px 0 12px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
 
 main > h1 + p {
   margin: 0 0 24px;
@@ -203,11 +227,28 @@ article:hover {
   box-shadow: 0 6px 18px rgba(12, 44, 71, 0.08);
 }
 
-article p { margin: 4px 0; font-size: 14px; }
-article h2, article h3 { margin-top: 0; }
-article h2 a { color: var(--navy); text-decoration: none; }
-article h2 a:hover { color: var(--green); }
-article strong { text-transform: capitalize; }
+article p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+article h2,
+article h3 {
+  margin-top: 0;
+}
+
+article h2 a {
+  color: var(--navy);
+  text-decoration: none;
+}
+
+article h2 a:hover {
+  color: var(--green);
+}
+
+article strong {
+  text-transform: capitalize;
+}
 
 /* Listings as a grid of cards */
 #skill-listings,
@@ -218,10 +259,14 @@ section[aria-label="Skill listings"] {
 }
 
 #skill-listings article,
-section[aria-label="Skill listings"] article { margin: 0; }
+section[aria-label="Skill listings"] article {
+  margin: 0;
+}
 
 /* Empty states */
-#no-results, #no-my-skills, #no-requests,
+#no-results,
+#no-my-skills,
+#no-requests,
 section[aria-label="No results"],
 section[aria-label="No listings yet"],
 section[aria-label="No requests"] {
@@ -236,12 +281,21 @@ section[aria-label="No requests"] {
   border-radius: var(--radius-md);
 }
 
-#no-results h2, #no-my-skills h2, #no-requests h2,
+#no-results h2,
+#no-my-skills h2,
+#no-requests h2,
 section[aria-label="No results"] h2,
 section[aria-label="No listings yet"] h2,
-section[aria-label="No requests"] h2 { margin-top: 0; }
+section[aria-label="No requests"] h2 {
+  margin-top: 0;
+}
 
-#no-results p, #no-my-skills p, #no-requests p { color: var(--text-muted); max-width: 40ch; }
+#no-results p,
+#no-my-skills p,
+#no-requests p {
+  color: var(--text-muted);
+  max-width: 40ch;
+}
 
 dl {
   display: grid;
@@ -254,8 +308,15 @@ dl {
   border-radius: var(--radius-md);
 }
 
-dt { font-weight: 600; color: var(--green); }
-dd { margin: 0; font-weight: 600; }
+dt {
+  font-weight: 600;
+  color: var(--green);
+}
+
+dd {
+  margin: 0;
+  font-weight: 600;
+}
 
 details {
   margin-top: 14px;
@@ -263,7 +324,11 @@ details {
   border-top: 1px solid var(--border);
 }
 
-summary { cursor: pointer; font-weight: 600; color: var(--green); }
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--green);
+}
 
 nav[aria-label="Pagination"],
 nav[aria-label="Request direction"] {
@@ -284,10 +349,14 @@ nav[aria-label="Request direction"] a {
   text-decoration: none;
 }
 
-nav[aria-label="Request direction"] a:hover { background: var(--aqua); }
+nav[aria-label="Request direction"] a:hover {
+  background: var(--aqua);
+}
 
 /* ---------- 7. FORMS ---------- */
-form { max-width: 560px; }
+form {
+  max-width: 560px;
+}
 
 label {
   display: block;
@@ -313,11 +382,19 @@ textarea {
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-input[type="search"] { border-radius: 999px; padding-left: 18px; }
+input[type="search"] {
+  border-radius: 999px;
+  padding-left: 18px;
+}
 
-input::placeholder, textarea::placeholder { color: var(--text-muted); }
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
 
-input:focus, select:focus, textarea:focus {
+input:focus,
+select:focus,
+textarea:focus {
   outline: none;
   border-color: var(--green);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 20%, transparent);
@@ -330,15 +407,31 @@ fieldset {
   border-radius: var(--radius-sm);
 }
 
-legend { padding: 0 6px; font-size: 13px; font-weight: 600; }
+legend {
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
 
-fieldset label { display: inline; margin: 0 16px 0 6px; font-weight: 400; font-size: 14px; }
+fieldset label {
+  display: inline;
+  margin: 0 16px 0 6px;
+  font-weight: 400;
+  font-size: 14px;
+}
 
-input[type="radio"] { accent-color: var(--green); }
+input[type="radio"] {
+  accent-color: var(--green);
+}
 
-form p { margin: 6px 0 0; font-size: 13px; color: var(--text-muted); }
+form p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
 
-.character-counter, small {
+.character-counter,
+small {
   display: block;
   margin-top: 4px;
   font-size: 12.5px;
@@ -366,8 +459,14 @@ button:hover {
   transform: translateY(-1px);
 }
 
-button[value="accept"] { background: var(--green); color: var(--white); }
-button[value="accept"]:hover { background: var(--navy); }
+button[value="accept"] {
+  background: var(--green);
+  color: var(--white);
+}
+
+button[value="accept"]:hover {
+  background: var(--navy);
+}
 
 button[value="reject"],
 button[value="cancel"],
@@ -379,7 +478,9 @@ button[value="deactivate"] {
 
 button[value="reject"]:hover,
 button[value="cancel"]:hover,
-button[value="deactivate"]:hover { background: var(--red-soft); }
+button[value="deactivate"]:hover {
+  background: var(--red-soft);
+}
 
 /* A link that follows a card action (for example "Schedule session") */
 article > a:last-child:not(:only-child) {
@@ -405,9 +506,14 @@ table {
   overflow: hidden;
 }
 
-caption { padding: 0 0 10px; text-align: left; font-weight: 600; }
+caption {
+  padding: 0 0 10px;
+  text-align: left;
+  font-weight: 600;
+}
 
-th, td {
+th,
+td {
   padding: 14px 16px;
   text-align: left;
   vertical-align: middle;
@@ -422,11 +528,24 @@ thead th {
   text-transform: uppercase;
 }
 
-tbody tr:last-child > * { border-bottom: 0; }
-tbody tr:hover { background: color-mix(in srgb, var(--cream) 45%, white); }
+tbody tr:last-child > * {
+  border-bottom: 0;
+}
 
-td form { display: inline; max-width: none; }
-td button { margin: 0 0 0 10px; padding: 6px 14px; font-size: 13px; }
+tbody tr:hover {
+  background: color-mix(in srgb, var(--cream) 45%, white);
+}
+
+td form {
+  display: inline;
+  max-width: none;
+}
+
+td button {
+  margin: 0 0 0 10px;
+  padding: 6px 14px;
+  font-size: 13px;
+}
 
 /* ---------- 10. STATUS AND MESSAGES ---------- */
 [data-status] {
@@ -448,21 +567,47 @@ td button { margin: 0 0 0 10px; padding: 6px 14px; font-size: 13px; }
   background: currentColor;
 }
 
-[data-status="pending"]   { color: #7a4f0a; background: #fbefd9; }
+[data-status="pending"] {
+  color: #7a4f0a;
+  background: #fbefd9;
+}
+
 [data-status="accepted"],
 [data-status="scheduled"],
-[data-status="active"]    { color: var(--green); background: var(--mint); }
-[data-status="rejected"],
-[data-status="cancelled"] { color: #a4231b; background: var(--red-soft); }
-[data-status="inactive"],
-[data-status="completed"] { color: var(--text-muted); background: var(--cream); }
+[data-status="active"] {
+  color: var(--green);
+  background: var(--mint);
+}
 
-article:has([data-status]) { border-left: 4px solid var(--border-strong); }
-article:has([data-status="pending"]) { border-left-color: var(--yellow); }
+[data-status="rejected"],
+[data-status="cancelled"] {
+  color: #a4231b;
+  background: var(--red-soft);
+}
+
+[data-status="inactive"],
+[data-status="completed"] {
+  color: var(--text-muted);
+  background: var(--cream);
+}
+
+article:has([data-status]) {
+  border-left: 4px solid var(--border-strong);
+}
+
+article:has([data-status="pending"]) {
+  border-left-color: var(--yellow);
+}
+
 article:has([data-status="accepted"]),
-article:has([data-status="scheduled"]) { border-left-color: var(--green); }
+article:has([data-status="scheduled"]) {
+  border-left-color: var(--green);
+}
+
 article:has([data-status="rejected"]),
-article:has([data-status="cancelled"]) { border-left-color: var(--red); }
+article:has([data-status="cancelled"]) {
+  border-left-color: var(--red);
+}
 
 /* Message box written by showMessage() in the JS */
 #js-message,
@@ -489,8 +634,13 @@ footer {
   text-align: center;
 }
 
-footer p { margin: 0 0 6px; }
-footer a { margin: 0 8px; }
+footer p {
+  margin: 0 0 6px;
+}
+
+footer a {
+  margin: 0 8px;
+}
 
 /* ---------- 12. RESPONSIVE ---------- */
 @media (max-width: 820px) {
@@ -501,19 +651,53 @@ footer a { margin: 0 8px; }
     padding: 16px 20px;
   }
 
-  header > a { padding-bottom: 14px; }
-  header nav { margin-top: 12px; }
-  header nav ul { flex-direction: row; flex-wrap: wrap; height: auto; }
-  header nav li:last-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  header > a {
+    padding-bottom: 14px;
+  }
 
-  header + nav { margin-left: 0; padding: 12px 20px; }
+  header nav {
+    margin-top: 12px;
+  }
 
-  main { margin-left: 0; padding: 24px 20px; }
-  footer { margin-left: 0; }
+  header nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  header nav li:last-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  header + nav {
+    margin-left: 0;
+    padding: 12px 20px;
+  }
+
+  main {
+    margin-left: 0;
+    padding: 24px 20px;
+  }
+
+  footer {
+    margin-left: 0;
+  }
 }
 
 @media (max-width: 520px) {
-  dl { grid-template-columns: 1fr; }
-  form button { width: 100%; margin-right: 0; }
-  table { display: block; overflow-x: auto; }
+  dl {
+    grid-template-columns: 1fr;
+  }
+
+  form button {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
 }
