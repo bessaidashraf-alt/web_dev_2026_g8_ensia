@@ -3,18 +3,18 @@ const FX = {
   STATUS: ['New', 'Under review', 'In progress', 'Waiting for student', 'Waiting for parts', 'Resolved', 'Closed', 'Rejected'],
   CATS: ['Plumbing', 'Electrical', 'Furniture', 'Heating/cooling', 'Cleaning', 'Internet', 'Other'],
   URG: ['Low', 'Normal', 'High'],
-  RES: ['Mahelma 1', 'Mahelma 2', 'Mahelma 3', 'Mahelma 4', 'Mahelma 5', 'Mahelma 6'],
+  RES: ['maelma 1', 'maelma 2', 'maelma 3', 'maelma 4', 'maelma 5', 'maelma 6'],
   ME: { id: 's1', name: 'Amine B.' },
   ADMIN: { id: 'a1', name: 'Residence staff' }
 };
 
-const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const $ = (s, r = document) => r.querySelector(s); const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = i => new Date(i).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
 const slug = s => s.toLowerCase().replace(/\s+/g, '-');
 const badge = s => `<span class="badge s-${slug(s)}">${esc(s)}</span>`;
 const params = () => new URLSearchParams(location.search);
+const ico = name => `<svg class="icon"><use href="#i-${name}"/></svg>`;
 
 const db = {
   get() {
@@ -30,42 +30,9 @@ const db = {
     } catch {}
   },
   seed() {
-    const h = n => new Date(Date.now() - n * 36e5).toISOString();
-    const mk = (n, owner, title, desc, res, loc, cat, urg, status, age, evs) => ({
-      id: 'r' + n,
-      no: 'FX-' + (1000 + n),
-      owner,
-      title,
-      desc,
-      res,
-      loc,
-      cat,
-      urg,
-      status,
-      photo: '',
-      created: h(age),
-      updated: h(age / 2),
-      events: [
-        { at: h(age), actor: 'Student', from: '', to: 'New', note: 'Report submitted', vis: 'student' },
-        ...evs.map(([t, a, f, to, note, vis = 'student']) => ({ at: h(t), actor: a, from: f, to, note, vis }))
-      ]
-    });
-    const v = [
-      mk(1, 's1', 'Shower drain blocked', 'Water pools for minutes after every shower and smells bad.', 'Mahelma 1', 'Room 214 bathroom', 'Plumbing', 'High', 'In progress', 50, [
-        [30, 'Residence staff', 'New', 'Under review', 'Assigned to plumber.'],
-        [20, 'Residence staff', 'Under review', 'In progress', 'Plumber visiting tomorrow morning.']
-      ]),
-      mk(2, 's1', 'Desk lamp flickers', 'Lamp in the study corner flickers when switched on.', 'Mahelma 1', 'Room 214', 'Electrical', 'Low', 'New', 5, []),
-      mk(3, 's1', 'Wi-Fi drops every evening', 'Connection fails between 8 and 10 pm on floor 2.', 'Mahelma 2', 'Floor 2 corridor', 'Internet', 'Normal', 'Waiting for student', 70, [
-        [40, 'Residence staff', 'Under review', 'Waiting for student', 'Which room and device are affected?']
-      ]),
-      mk(4, 's2', 'Broken window latch', 'Latch will not close; cold draft.', 'Mahelma 3', 'Room 105', 'Furniture', 'Normal', 'Under review', 26, [
-        [10, 'Residence staff', 'New', 'Under review', '']
-      ]),
-      mk(5, 's3', 'Heater makes loud noise', 'Rattling from the radiator at night.', 'Mahelma 4', 'Room 3B', 'Heating/cooling', 'High', 'Resolved', 120, [
-        [90, 'Residence staff', 'In progress', 'Resolved', 'Valve replaced.']
-      ])
-    ];
+    const v = typeof FIXIT_DATA !== 'undefined' && Array.isArray(FIXIT_DATA.reports)
+      ? JSON.parse(JSON.stringify(FIXIT_DATA.reports))
+      : [];
     db.set(v);
     return v;
   },
@@ -78,7 +45,8 @@ const db = {
 };
 
 function toast(m) {
-  let t = $('#toast');
+  const t = $('#toast');
+  if (!t) return;
   t.textContent = m;
   t.style.display = 'block';
   t.setAttribute('role', 'status');
@@ -86,10 +54,9 @@ function toast(m) {
   t._t = setTimeout(() => (t.style.display = 'none'), 2800);
 }
 
-/* Links to your teammates' pages. Check exact filenames in hoome/ and Admin and stuff/. */
 const NAV = {
   home: '../hoome/abdullah-Dashboard/abdullah-dashboard.html',
-  adminQueue: '../Admin and stuff/admin-queue.html',
+  adminQueue: '../Admin%20and%20stuff/admin-queue.html',
   money: '../money%20request/student.html',
   skills: '../skills-exchange/html/browse-skills.html',
   login: '../hoome/signIn/signin.html'
@@ -108,46 +75,36 @@ function notifs() {
 }
 
 function shell() {
-  const page = document.body.dataset.page, U = FX.ME;
   const unseen = notifs().filter(n => n.at > (localStorage.getItem('fx_seen_s') || '')).length;
-  const items = [
-    ['Dashboard', NAV.home],
-    ['Fix It', 'student-reports.html', 1],
-    ['Money Request', NAV.money],
-    ['Skills Exchange', NAV.skills]
-  ];
-  const cur = (...p) => (p.includes(page) ? ' aria-current="page"' : '');
-  const tabs = `<a href="student-reports.html"${cur('list', 'detail')}>My reports</a><a href="create-report.html"${cur('create')}>New report</a>`;
+  const badgeEl = $('#nav-unseen');
+  if (badgeEl) {
+    badgeEl.textContent = unseen;
+    badgeEl.hidden = !unseen;
+  }
 
-  document.body.insertAdjacentHTML(
-    'afterbegin',
-    `<button class="burger" aria-label="Menu" aria-expanded="false">☰</button>
-    <aside class="side" id="side"><a class="brand" href="${NAV.home}">Unipedia</a>
-    <nav aria-label="Main">${items
-      .map(i => `<a href="${i[1]}"${i[2] ? ' aria-current="page"' : ''}>${i[0]}${i[2] && unseen ? `<span class="cnt">${unseen}</span>` : ''}</a>`)
-      .join('')}
-     <button data-logout>Sign out</button></nav>
-    <div class="foot"><a href="${NAV.adminQueue}">Demo: staff view</a>
-     <div class="who"><b>${esc(U.name)}</b>Student</div></div></aside>
-    <dialog id="lo"><form method="dialog"><h2>Sign out?</h2><p>You will need to sign in again to see your reports.</p>
-     <div class="bar"><button class="btn ghost" value="no">Stay signed in</button><button class="btn" value="yes">Sign out</button></div></form></dialog><div id="toast"></div>`
-  );
+  const toggle = $('.menu-toggle');
+  const nav = $('#main-nav');
+  if (toggle && nav && !toggle.dataset.wired) {
+    toggle.dataset.wired = '1';
+    toggle.onclick = () => {
+      const open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open);
+    };
+  }
 
-  const m = $('main'), w = document.createElement('div');
-  w.className = 'content';
-  m.before(w);
-  w.insertAdjacentHTML('afterbegin', `<div class="tabs">${tabs}</div>`);
-  w.append(m);
-
-  const b = $('.burger');
-  b.onclick = () => b.setAttribute('aria-expanded', $('#side').classList.toggle('open'));
-  $('[data-logout]').onclick = () => $('#lo').showModal();
-  $('#lo').onclose = () => {
-    if ($('#lo').returnValue === 'yes') {
-      sessionStorage.clear();
-      location.href = NAV.login;
-    }
-  };
+  const logoutLink = $('[data-logout]');
+  if (logoutLink && $('#lo')) {
+    logoutLink.onclick = e => {
+      e.preventDefault();
+      $('#lo').showModal();
+    };
+    $('#lo').onclose = () => {
+      if ($('#lo').returnValue === 'yes') {
+        sessionStorage.clear();
+        location.href = NAV.login;
+      }
+    };
+  }
 }
 
 function stepper(r) {
@@ -157,7 +114,7 @@ function stepper(r) {
     i = w ? 2 : S.indexOf(r.status);
   return `<ol class="steps" aria-label="Report progress">${S.map(
     (s, k) =>
-      `<li class="${k < i ? 'done' : k === i ? 'now' : ''}"${k === i ? ' aria-current="step"' : ''}><span>${k < i ? '✓' : k + 1}</span>${s}${
+      `<li class="${k < i ? 'done' : k === i ? 'now' : ''}"${k === i ? ' aria-current="step"' : ''}><span>${k < i ? ico('check') : k + 1}</span>${s}${
         w && k === 2 ? `<small>${esc(r.status)}</small>` : ''
       }</li>`
   ).join('')}</ol>`;
@@ -169,7 +126,9 @@ function stateNote(r) {
     Resolved: 'Work is marked complete.',
     Rejected: 'This report was rejected. See the reason in the timeline.'
   };
-  return hints[r.status] ? `<div class="note" role="status"><strong>${esc(r.status)}.</strong> ${hints[r.status]}</div>` : '';
+  return hints[r.status]
+    ? `<div class="note" role="status">${ico('info')}<div><strong>${esc(r.status)}.</strong> ${hints[r.status]}</div></div>`
+    : '';
 }
 
 function timeline(r) {
@@ -224,7 +183,7 @@ const pages = {
       <small>${esc(r.res)} · ${esc(r.cat)} · <span class="u-${r.urg}">${r.urg} urgency</span></small><small>Updated ${fmt(r.updated)}</small></a>`
             )
             .join('')
-        : `<div class="card empty">${mine.length ? 'No reports match your filters.' : 'You have not reported anything yet.'}<br><br><a class="btn" href="create-report.html">Report a problem</a></div>`;
+        : `<div class="card empty">${mine.length ? 'No reports match your filters.' : 'You have not reported anything yet.'}<br><br><a class="btn" href="create-report.html">${ico('plus')}Report a problem</a></div>`;
     };
     $('#q').oninput = $('#fs').onchange = draw;
     draw();
@@ -243,8 +202,7 @@ const pages = {
       $('#prev').innerHTML = '';
       photo = '';
       if (!f) return;
-      if (!/^image\/(png|jpe?g|webp)$/.test(f.type)) {
-        $('#e-photo').textContent = 'Use a PNG, JPG or WebP image.';
+      if (!/^image\/(png|jpe?g|webp)$/.test(f.type)) {$('#e-photo').textContent = 'Use a PNG, JPG or WebP image.';
         e.target.value = '';
         return;
       }
@@ -306,12 +264,12 @@ const pages = {
     const r = db.find(params().get('id'));
     if (!r || r.owner !== FX.ME.id) return denied();
     const reply = r.status === 'Waiting for student';
-    $('main').innerHTML = `<a href="student-reports.html">← My reports</a>
+    $('main').innerHTML = `<a class="back-link" href="student-reports.html">${ico('arrow')}My reports</a>
     <div class="head" style="margin-top:.8rem"><div><h1>${esc(r.title)}</h1><p><span class="no">${r.no}</span></p></div>${badge(r.status)}</div>${stepper(r)}${stateNote(r)}
     <div class="grid g2"><div class="grid"><section class="card"><h2>Report</h2>${details(r)}</section>
     ${
       reply
-        ? `<form class="card" id="rf" novalidate><h2>Reply to staff</h2><div class="field"><label for="msg">Your reply</label><textarea id="msg" aria-describedby="e-msg"></textarea><div class="err" id="e-msg"></div></div><button class="btn">Send reply</button></form>`
+        ? `<form class="card" id="rf" novalidate><h2>Reply to staff</h2><div class="field"><label for="msg">Your reply</label><textarea id="msg" aria-describedby="e-msg"></textarea><div class="err" id="e-msg"></div></div><button class="btn">${ico('check')}Send reply</button></form>`
         : ''
     }</div>
     <section class="card"><h2>Timeline</h2>${timeline(r)}</section></div>`;
