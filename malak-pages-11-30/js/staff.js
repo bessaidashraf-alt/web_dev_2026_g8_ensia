@@ -1,80 +1,130 @@
+
 /* =========================================================
-   Unipedia - Admin JavaScript (js/admin.js)
+   Unipedia - Staff JavaScript (js/staff.js)
    Requires: js/data.js (UNIPEDIA_DATA)
    Handles:
-   - Dynamic profile & notifications rendering from data.js
-   - Dynamic Dashboard summary & newest accounts rendering
-   - Dynamic Users table rendering & localStorage persistence
-   - Live search & multi-criteria filtering (Dashboard & Users)
-   - HTML5 + JavaScript form validation (Modal, Filters, Search)
-   - Create staff account, Edit user, Enable / Disable account
+   - Dynamic profile, notifications, and filter options from data.js
+   - Maintenance queue rendering & localStorage persistence
+   - Multi-filter & live search (Queue + Topbar search)
+   - Dynamic Report Details rendering (?id=R-XXXX)
+   - HTML5 + JavaScript validation on Report Update, Queue Filter & Search forms
+   - Status updates, appointments, return-to-student, resolve & history
 ========================================================= */
 
-const ADMIN_USERS_STORAGE_KEY = "unipedia_admin_users";
+const STORAGE_KEY = "unipedia_staff_reports";
 
 /* =========================================
    1. Data Helpers (reads from UNIPEDIA_DATA)
 ========================================= */
 
-function getDefaultUsers() {
-  if (typeof UNIPEDIA_DATA !== "undefined" && Array.isArray(UNIPEDIA_DATA.users)) {
-    return JSON.parse(JSON.stringify(UNIPEDIA_DATA.users));
+function getDefaultReports() {
+  if (typeof UNIPEDIA_DATA !== "undefined" && Array.isArray(UNIPEDIA_DATA.reports)) {
+    return JSON.parse(JSON.stringify(UNIPEDIA_DATA.reports));
   }
   return [];
 }
 
-function getUsers() {
+function getReports() {
   try {
-    const saved = localStorage.getItem(ADMIN_USERS_STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
+    const savedReports = localStorage.getItem(STORAGE_KEY);
+    if (savedReports) {
+      const parsed = JSON.parse(savedReports);
       if (Array.isArray(parsed) && parsed.length > 0) {
         return parsed;
       }
     }
   } catch (error) {
-    console.warn("Could not read users from localStorage:", error);
+    console.warn("Could not read reports from localStorage:", error);
   }
 
-  const defaults = getDefaultUsers();
-  saveUsers(defaults);
+  const defaults = getDefaultReports();
+  saveReports(defaults);
   return defaults;
 }
 
-function saveUsers(users) {
+function saveReports(reports) {
   try {
-    localStorage.setItem(ADMIN_USERS_STORAGE_KEY, JSON.stringify(users));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(reports));
   } catch (error) {
-    console.warn("Could not save users to localStorage:", error);
+    console.warn("Could not save reports to localStorage:", error);
   }
 }
 
-function getTodayShort() {
+/* =========================================
+   2. General Helper Functions
+========================================= */
+
+function getToday() {
   return new Date().toLocaleDateString("en-US", {
     month: "short",
     day: "numeric"
   });
 }
 
+function getCurrentDateTime() {
+  return new Date().toLocaleString("en-US", {
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
+function formatAppointmentDisplay(isoValue) {
+  if (!isoValue) return "Not scheduled yet";
+  const parsed = new Date(isoValue);
+  if (Number.isNaN(parsed.getTime())) return isoValue;
+  return parsed.toLocaleString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
 function escapeHTML(value = "") {
-  return String(value).replace(/[&<>"']/g, function (char) {
-    const map = {
+  return String(value).replace(/[&<>"']/g, function (character) {
+    const entities = {
       "&": "&amp;",
       "<": "&lt;",
       ">": "&gt;",
       '"': "&quot;",
       "'": "&#39;"
     };
-    return map[char];
+    return entities[character];
   });
 }
 
-function getStatusBadgeClass(status) {
-  return status === "Active" ? "badge-active" : "badge-disabled";
+function getBadgeClass(value) {
+  const classes = {
+    "New": "badge-new",
+    "Under review": "badge-review",
+    "In progress": "badge-progress",
+    "Waiting for student": "badge-pending",
+    "Resolved": "badge-resolved",
+
+    "High": "badge-high",
+    "Medium": "badge-medium",
+    "Low": "badge-low"
+  };
+
+  return classes[value] || "";
+}
+
+function getCurrentStaffName() {
+  if (
+    typeof UNIPEDIA_DATA !== "undefined" &&
+    UNIPEDIA_DATA.currentUsers &&
+    UNIPEDIA_DATA.currentUsers.staff
+  ) {
+    return UNIPEDIA_DATA.currentUsers.staff.name;
+  }
+  return "Nadia Cherif";
 }
 
 /* =========================================
-   2. Validation Helpers (HTML5 + JS)
+   3. Validation Helpers (HTML5 + JS)
 ========================================= */
 
 function clearFieldError(input) {
@@ -116,143 +166,11 @@ function validateSearchInput(input) {
   }
 
   if (/[<>]/.test(value)) {
-    setFieldError(input, "Angle brackets (< or >) are not allowed in search.");
+    setFieldError(input, "Angle brackets (< or >) are not allowed.");
     return false;
   }
 
   return true;
-}
-
-/* =========================================
-   3. Shared UI: Profile, Navigation & Notifications
-========================================= */
-
-function renderAdminTopbar() {
-  if (typeof UNIPEDIA_DATA === "undefined" || !UNIPEDIA_DATA.currentUsers) return;
-
-  const adminUser = UNIPEDIA_DATA.currentUsers.admin;
-  if (!adminUser) return;
-
-  const avatarEl = document.querySelector(".topbar .user .avatar");
-  const nameEl = document.querySelector(".topbar .user-info strong");
-  const roleEl = document.querySelector(".topbar .user-info span");
-
-  if (avatarEl) avatarEl.textContent = adminUser.initials;
-  if (nameEl) nameEl.textContent = adminUser.name;
-  if (roleEl) roleEl.textContent = adminUser.roleLabel;
-}
-
-function fixSidebarNavigation() {
-  const sidebarLinks = document.querySelectorAll(".sidebar nav a");
-  sidebarLinks.forEach(function (link) {
-    const label = link.textContent.trim();
-    const href = link.getAttribute("href");
-
-    if (href === "#") {
-      if (label === "Fix It") {
-        link.setAttribute("href", "../malak-pages-11-30/fixit-entry.html");
-      } else if (label === "Money Request") {
-        link.setAttribute("href", "../money request/index.html");
-      } else if (label === "Skills Exchange") {
-        link.setAttribute("href", "../skills-exchange/html/browse-skills.html");
-      } else if (label === "Profile") {
-        link.addEventListener("click", function (event) {
-          event.preventDefault();
-          const adminUser =
-            typeof UNIPEDIA_DATA !== "undefined" && UNIPEDIA_DATA.currentUsers
-              ? UNIPEDIA_DATA.currentUsers.admin
-              : { name: "Admin Unipedia", email: "admin@unipedia.dz", roleLabel: "Platform admin" };
-          showToast(
-            `Signed in as ${adminUser.name} (${adminUser.email}) — ${adminUser.roleLabel}`
-          );
-        });
-      }
-    }
-  });
-}
-
-function initializeNotifications() {
-  const notifBtn = document.querySelector(".topbar .notif");
-  if (!notifBtn) return;
-
-  const notifications =
-    typeof UNIPEDIA_DATA !== "undefined" &&
-    UNIPEDIA_DATA.notifications &&
-    Array.isArray(UNIPEDIA_DATA.notifications.admin)
-      ? UNIPEDIA_DATA.notifications.admin
-      : [];
-
-  let dropdown = document.getElementById("notif-dropdown");
-  if (!dropdown) {
-    dropdown = document.createElement("div");
-    dropdown.id = "notif-dropdown";
-    dropdown.style.cssText =
-      "display:none; position:absolute; top:64px; right:32px; width:310px; " +
-      "background:#FFFFFF; border:1px solid #E8E5E0; border-radius:14px; " +
-      "box-shadow:0 10px 28px rgba(12,44,71,0.14); padding:16px; z-index:200;";
-    document.body.appendChild(dropdown);
-  }
-
-  function renderDropdown() {
-    if (notifications.length === 0) {
-      dropdown.innerHTML =
-        '<strong style="display:block;margin-bottom:8px;color:#0C2C47;">Notifications</strong>' +
-        '<p style="font-size:13px;color:#718096;">You have no new notifications.</p>';
-      return;
-    }
-
-    dropdown.innerHTML =
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">' +
-      '<strong style="color:#0C2C47;font-size:14px;">Notifications</strong>' +
-      '<button type="button" id="mark-notifs-read" style="background:none;border:none;color:#2D5652;font-size:12px;font-weight:600;cursor:pointer;">Mark all read</button>' +
-      "</div>" +
-      '<ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">' +
-      notifications
-        .map(function (item) {
-          return (
-            '<li style="padding:10px;border-radius:9px;background:' +
-            (item.unread ? "#FAF8F5" : "#FFFFFF") +
-            ';border:1px solid #E8E5E0;font-size:13px;line-height:1.4;">' +
-            '<div style="color:#0C2C47;font-weight:' +
-            (item.unread ? "600" : "400") +
-            ';">' +
-            escapeHTML(item.text) +
-            "</div>" +
-            '<span style="font-size:11px;color:#718096;">' +
-            escapeHTML(item.time) +
-            "</span>" +
-            "</li>"
-          );
-        })
-        .join("") +
-      "</ul>";
-
-    const markBtn = document.getElementById("mark-notifs-read");
-    if (markBtn) {
-      markBtn.addEventListener("click", function () {
-        notifications.forEach(function (n) {
-          n.unread = false;
-        });
-        const dot = notifBtn.querySelector(".notif-dot");
-        if (dot) dot.style.display = "none";
-        renderDropdown();
-      });
-    }
-  }
-
-  renderDropdown();
-
-  notifBtn.addEventListener("click", function (event) {
-    event.preventDefault();
-    event.stopPropagation();
-    dropdown.style.display = dropdown.style.display === "none" ? "block" : "none";
-  });
-
-  document.addEventListener("click", function (event) {
-    if (!dropdown.contains(event.target) && !notifBtn.contains(event.target)) {
-      dropdown.style.display = "none";
-    }
-  });
 }
 
 function showToast(message, isError = false) {
@@ -279,561 +197,613 @@ function showToast(message, isError = false) {
 }
 
 /* =========================================
-   4. Admin Dashboard Rendering
+   4. Shared Topbar (Profile, Notifications, Search)
 ========================================= */
 
-function renderDashboardPage() {
-  const newestTableBody = document.getElementById("newest-accounts");
-  const studentsEl = document.getElementById("count-students");
-  const staffEl = document.getElementById("count-staff");
-  const reportsEl = document.getElementById("count-reports");
-  const pendingEl = document.getElementById("count-pending");
-
-  if (!newestTableBody && !studentsEl) return;
-
-  const users = getUsers();
-  const baseUsers = getDefaultUsers();
-  const baseStats =
-    typeof UNIPEDIA_DATA !== "undefined" && UNIPEDIA_DATA.dashboardStats
-      ? UNIPEDIA_DATA.dashboardStats
-      : {
-          studentAccounts: 412,
-          maintenanceStaff: 6,
-          openFixItReports: 23,
-          pendingReviews: 3
-        };
-
-  // Calculate deltas if admin added/edited users in localStorage
-  const baseStudentsInList = baseUsers.filter((u) => u.role === "Student").length;
-  const currentStudentsInList = users.filter((u) => u.role === "Student").length;
-
-  const baseStaffInList = baseUsers.filter((u) => u.role === "Staff").length;
-  const currentStaffInList = users.filter((u) => u.role === "Staff").length;
-
-  const baseDisabledInList = baseUsers.filter((u) => u.status === "Disabled").length;
-  const currentDisabledInList = users.filter((u) => u.status === "Disabled").length;
-
-  let openReportsCount = baseStats.openFixItReports;
-  try {
-    const savedReports = localStorage.getItem("unipedia_staff_reports");
-    if (savedReports) {
-      const parsedReports = JSON.parse(savedReports);
-      if (Array.isArray(parsedReports)) {
-        const defaultResolved =
-          typeof UNIPEDIA_DATA !== "undefined" && Array.isArray(UNIPEDIA_DATA.reports)
-            ? UNIPEDIA_DATA.reports.filter((r) => r.status === "Resolved").length
-            : 1;
-        const currentResolved = parsedReports.filter((r) => r.status === "Resolved").length;
-        openReportsCount = Math.max(
-          0,
-          baseStats.openFixItReports - (currentResolved - defaultResolved)
-        );
-      }
-    }
-  } catch (e) {
-    // Keep baseStats.openFixItReports
-  }
-
-  if (studentsEl) {
-    studentsEl.textContent = baseStats.studentAccounts + (currentStudentsInList - baseStudentsInList);
-  }
-  if (staffEl) {
-    staffEl.textContent = baseStats.maintenanceStaff + (currentStaffInList - baseStaffInList);
-  }
-  if (reportsEl) {
-    reportsEl.textContent = openReportsCount;
-  }
-  if (pendingEl) {
-    pendingEl.textContent = Math.max(
-      0,
-      baseStats.pendingReviews + (currentDisabledInList - baseDisabledInList)
-    );
-  }
-
-  // Render newest accounts from data.js / localStorage
-  if (newestTableBody) {
-    const newestUsers = users.filter((u) => u.isNewest).slice(0, 5);
-    const listToRender = newestUsers.length > 0 ? newestUsers : users.slice(0, 4);
-
-    newestTableBody.innerHTML = listToRender
-      .map(function (user) {
-        return `
-          <tr>
-            <td>${escapeHTML(user.name)}</td>
-            <td>${escapeHTML(user.email)}</td>
-            <td>${escapeHTML(user.role)}</td>
-            <td><span class="badge ${getStatusBadgeClass(user.status)}">${escapeHTML(user.status)}</span></td>
-            <td>${escapeHTML(user.joinedRelative || user.joined)}</td>
-          </tr>
-        `;
-      })
-      .join("");
-  }
-}
-
-/* =========================================
-   5. Admin Users Page & Modal Form (HTML5 + JS Validation)
-========================================= */
-
-function ensureUserModal() {
-  let modal = document.getElementById("user-modal");
-  if (modal) return modal;
-
-  const roles =
+function initializeStaffTopbar() {
+  if (
     typeof UNIPEDIA_DATA !== "undefined" &&
-    UNIPEDIA_DATA.options &&
-    Array.isArray(UNIPEDIA_DATA.options.userRoles)
-      ? UNIPEDIA_DATA.options.userRoles
-      : ["Student", "Staff", "Admin"];
+    UNIPEDIA_DATA.currentUsers &&
+    UNIPEDIA_DATA.currentUsers.staff
+  ) {
+    const staffUser = UNIPEDIA_DATA.currentUsers.staff;
+    const avatarEl = document.querySelector(".topbar .user .avatar");
+    const nameEl = document.querySelector(".topbar .user-info strong");
+    const roleEl = document.querySelector(".topbar .user-info span");
 
-  modal = document.createElement("div");
-  modal.id = "user-modal";
-  modal.style.cssText =
-    "display:none; position:fixed; inset:0; background:rgba(12,44,71,0.45); " +
-    "z-index:500; align-items:center; justify-content:center; padding:20px;";
+    if (avatarEl) avatarEl.textContent = staffUser.initials;
+    if (nameEl) nameEl.textContent = staffUser.name;
+    if (roleEl) roleEl.textContent = staffUser.roleLabel;
+  }
 
-  modal.innerHTML = `
-    <div style="background:#FFFFFF; border:1px solid #E8E5E0; border-radius:18px; width:100%; max-width:440px; padding:26px; box-shadow:0 16px 40px rgba(12,44,71,0.2);">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-        <h3 id="user-modal-title" style="font-size:19px; color:#0C2C47; font-weight:800;">Create staff account</h3>
-        <button type="button" id="user-modal-close" aria-label="Close modal" style="background:none; border:none; font-size:22px; color:#718096; cursor:pointer;">&times;</button>
-      </div>
+  // Notifications dropdown
+  const notifBtn = document.querySelector(".topbar .notif");
+  if (notifBtn) {
+    const notifications =
+      typeof UNIPEDIA_DATA !== "undefined" &&
+      UNIPEDIA_DATA.notifications &&
+      Array.isArray(UNIPEDIA_DATA.notifications.staff)
+        ? UNIPEDIA_DATA.notifications.staff
+        : [];
 
-      <form id="user-modal-form" novalidate style="display:flex; flex-direction:column; gap:14px;">
-        <input type="hidden" id="modal-user-id" name="id">
-
-        <div>
-          <label for="modal-user-name" style="display:block; font-size:13px; font-weight:600; color:#0C2C47; margin-bottom:5px;">Full name *</label>
-          <input
-            type="text"
-            id="modal-user-name"
-            name="name"
-            required
-            minlength="3"
-            maxlength="60"
-            pattern="^[A-Za-zÀ-ÿ\\s'-]{3,60}$"
-            placeholder="e.g. Yasmine Mansouri"
-            style="width:100%; padding:10px 13px; border:1px solid #D8D4CE; border-radius:9px; font-size:14px; color:#0C2C47;"
-          >
-        </div>
-
-        <div>
-          <label for="modal-user-email" style="display:block; font-size:13px; font-weight:600; color:#0C2C47; margin-bottom:5px;">University / Residence email *</label>
-          <input
-            type="email"
-            id="modal-user-email"
-            name="email"
-            required
-            maxlength="80"
-            placeholder="e.g. y.mansouri@residence.dz"
-            style="width:100%; padding:10px 13px; border:1px solid #D8D4CE; border-radius:9px; font-size:14px; color:#0C2C47;"
-          >
-        </div>
-
-        <div>
-          <label for="modal-user-role" style="display:block; font-size:13px; font-weight:600; color:#0C2C47; margin-bottom:5px;">Role *</label>
-          <select
-            id="modal-user-role"
-            name="role"
-            required
-            style="width:100%; padding:10px 13px; border:1px solid #D8D4CE; border-radius:9px; font-size:14px; color:#0C2C47; background:#FFFFFF;"
-          >
-            ${roles
-              .map(function (role) {
-                return `<option value="${escapeHTML(role)}">${escapeHTML(role)}</option>`;
-              })
-              .join("")}
-          </select>
-        </div>
-
-        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
-          <button type="button" id="user-modal-cancel" class="btn-secondary" style="cursor:pointer;">Cancel</button>
-          <button type="submit" id="user-modal-submit" class="btn">Save account</button>
-        </div>
-      </form>
-    </div>
-  `;
-
-  document.body.appendChild(modal);
-
-  const closeModal = function () {
-    modal.style.display = "none";
-  };
-
-  modal.querySelector("#user-modal-close").addEventListener("click", closeModal);
-  modal.querySelector("#user-modal-cancel").addEventListener("click", closeModal);
-  modal.addEventListener("click", function (event) {
-    if (event.target === modal) {
-      closeModal();
+    let dropdown = document.getElementById("notif-dropdown");
+    if (!dropdown) {
+      dropdown = document.createElement("div");
+      dropdown.id = "notif-dropdown";
+      dropdown.style.cssText =
+        "display:none; position:absolute; top:64px; right:32px; width:310px; " +
+        "background:#FFFFFF; border:1px solid #E8E5E0; border-radius:14px; " +
+        "box-shadow:0 10px 28px rgba(12,44,71,0.14); padding:16px; z-index:200;";
+      document.body.appendChild(dropdown);
     }
-  });
 
-  return modal;
-}
+    function renderDropdown() {
+      if (notifications.length === 0) {
+        dropdown.innerHTML =
+          '<strong style="display:block;margin-bottom:8px;color:#0C2C47;">Notifications</strong>' +
+          '<p style="font-size:13px;color:#718096;">You have no new notifications.</p>';
+        return;
+      }
 
-function validateUserModalForm(form, editingUserId) {
-  const nameInput = form.querySelector("#modal-user-name");
-  const emailInput = form.querySelector("#modal-user-email");
-  const roleSelect = form.querySelector("#modal-user-role");
+      dropdown.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">' +
+        '<strong style="color:#0C2C47;font-size:14px;">Notifications</strong>' +
+        '<button type="button" id="mark-staff-notifs-read" style="background:none;border:none;color:#2D5652;font-size:12px;font-weight:600;cursor:pointer;">Mark all read</button>' +
+        "</div>" +
+        '<ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">' +
+        notifications
+          .map(function (item) {
+            return (
+              '<li style="padding:10px;border-radius:9px;background:' +
+              (item.unread ? "#FAF8F5" : "#FFFFFF") +
+              ';border:1px solid #E8E5E0;font-size:13px;line-height:1.4;">' +
+              '<div style="color:#0C2C47;font-weight:' +
+              (item.unread ? "600" : "400") +
+              ';">' +
+              escapeHTML(item.text) +
+              "</div>" +
+              '<span style="font-size:11px;color:#718096;">' +
+              escapeHTML(item.time) +
+              "</span>" +
+              "</li>"
+            );
+          })
+          .join("") +
+        "</ul>";
 
-  clearFieldError(nameInput);
-  clearFieldError(emailInput);
-  clearFieldError(roleSelect);
-
-  let isValid = true;
-  const nameVal = nameInput.value.trim();
-  const emailVal = emailInput.value.trim().toLowerCase();
-  const roleVal = roleSelect.value;
-
-  // 1. Name validation (HTML5 + JS)
-  if (!nameVal) {
-    setFieldError(nameInput, "Full name is required.");
-    isValid = false;
-  } else if (nameVal.length < 3 || nameVal.length > 60) {
-    setFieldError(nameInput, "Name must be between 3 and 60 characters.");
-    isValid = false;
-  } else if (!/^[A-Za-zÀ-ÿ\s'-]+$/.test(nameVal)) {
-    setFieldError(nameInput, "Name can only contain letters, spaces, hyphens, or apostrophes.");
-    isValid = false;
-  }
-
-  // 2. Email validation (HTML5 + JS)
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  if (!emailVal) {
-    setFieldError(emailInput, "Email address is required.");
-    isValid = false;
-  } else if (!emailInput.checkValidity() || !emailRegex.test(emailVal)) {
-    setFieldError(emailInput, "Please enter a valid email address (e.g. name@univ.dz).");
-    isValid = false;
-  } else {
-    const users = getUsers();
-    const duplicate = users.some(function (u) {
-      return u.email.toLowerCase() === emailVal && u.id !== editingUserId;
-    });
-    if (duplicate) {
-      setFieldError(emailInput, "An account with this email already exists.");
-      isValid = false;
-    }
-  }
-
-  // 3. Role validation
-  const allowedRoles = ["Student", "Staff", "Admin"];
-  if (!allowedRoles.includes(roleVal)) {
-    setFieldError(roleSelect, "Please select a valid role.");
-    isValid = false;
-  }
-
-  return isValid;
-}
-
-/* =========================================
-   6. Initialize Admin Pages
-========================================= */
-
-document.addEventListener("DOMContentLoaded", function () {
-  renderAdminTopbar();
-  fixSidebarNavigation();
-  initializeNotifications();
-  renderDashboardPage();
-
-  const topSearchForm = document.querySelector("#search-form");
-  const topSearch = document.querySelector("#search-form input");
-  const usersSearch = document.querySelector("#users-filter input");
-  const usersFilterForm = document.querySelector("#users-filter");
-  const usersTable = document.querySelector("#users-list");
-  const newestAccountsTable = document.querySelector("#newest-accounts");
-  const roleFilter = document.querySelector("#users-filter select[name='role']");
-  const statusFilter = document.querySelector("#users-filter select[name='status']");
-
-  // Configure HTML5 validation attributes on search & filter inputs
-  if (topSearch) {
-    topSearch.setAttribute("maxlength", "80");
-  }
-  if (usersSearch) {
-    usersSearch.setAttribute("maxlength", "80");
-  }
-
-  // Pre-fill search if ?q= is passed from dashboard
-  const urlParams = new URLSearchParams(window.location.search);
-  const initialQuery = urlParams.get("q");
-  if (initialQuery) {
-    if (usersSearch) usersSearch.value = initialQuery;
-    if (topSearch) topSearch.value = initialQuery;
-  }
-
-  function renderUsersTable() {
-    if (!usersTable) return;
-
-    const users = getUsers();
-    usersTable.innerHTML = users
-      .map(function (user) {
-        const toggleLabel = user.status === "Active" ? "Disable" : "Enable";
-        return `
-          <tr data-user-id="${escapeHTML(user.id)}">
-            <td>${escapeHTML(user.name)}</td>
-            <td>${escapeHTML(user.email)}</td>
-            <td>${escapeHTML(user.role)}</td>
-            <td><span class="badge ${getStatusBadgeClass(user.status)}">${escapeHTML(user.status)}</span></td>
-            <td>${escapeHTML(user.joined)}</td>
-            <td class="actions">
-              <a href="#" class="btn-secondary" data-action="edit">Edit</a>
-              <a href="#" class="btn-secondary" data-action="toggle">${toggleLabel}</a>
-            </td>
-          </tr>
-        `;
-      })
-      .join("");
-  }
-
-  function filterUsers() {
-    if (topSearch && !validateSearchInput(topSearch)) return;
-    if (usersSearch && !validateSearchInput(usersSearch)) return;
-
-    const topSearchValue = topSearch ? topSearch.value.toLowerCase().trim() : "";
-    const usersSearchValue = usersSearch ? usersSearch.value.toLowerCase().trim() : "";
-    const searchValue = usersSearchValue || topSearchValue;
-
-    const selectedRole = roleFilter ? roleFilter.value.toLowerCase() : "";
-    const selectedStatus = statusFilter ? statusFilter.value.toLowerCase() : "";
-
-    // Filter Users table on admin-users.html
-    if (usersTable) {
-      const users = getUsers();
-      const rows = usersTable.querySelectorAll("tr");
-      let visibleCount = 0;
-
-      rows.forEach(function (row) {
-        const rowText = row.textContent.toLowerCase();
-        const role = row.cells[2] ? row.cells[2].textContent.toLowerCase().trim() : "";
-        const status = row.cells[3] ? row.cells[3].textContent.toLowerCase().trim() : "";
-
-        const matchesSearch = searchValue === "" || rowText.includes(searchValue);
-        const matchesRole =
-          selectedRole === "role: all" ||
-          selectedRole === "all" ||
-          selectedRole === "" ||
-          role === selectedRole;
-        const matchesStatus =
-          selectedStatus === "status: all" ||
-          selectedStatus === "all" ||
-          selectedStatus === "" ||
-          status === selectedStatus;
-
-        if (matchesSearch && matchesRole && matchesStatus) {
-          row.style.display = "";
-          visibleCount++;
-        } else {
-          row.style.display = "none";
-        }
-      });
-
-      const baseTotal =
-        typeof UNIPEDIA_DATA !== "undefined" && UNIPEDIA_DATA.dashboardStats
-          ? UNIPEDIA_DATA.dashboardStats.totalUsersCount
-          : 421;
-      const defaultLength = getDefaultUsers().length;
-      const dynamicTotal = baseTotal + (users.length - defaultLength);
-
-      const tableFooter = document.querySelector(".table-footer");
-      if (tableFooter) {
-        tableFooter.innerHTML =
-          `Showing <span id="count-users">${visibleCount}</span> of ${dynamicTotal} users | Page 1 of 61`;
+      const markBtn = document.getElementById("mark-staff-notifs-read");
+      if (markBtn) {
+        markBtn.addEventListener("click", function () {
+          notifications.forEach(function (n) {
+            n.unread = false;
+          });
+          const dot = notifBtn.querySelector(".notif-dot");
+          if (dot) dot.style.display = "none";
+          renderDropdown();
+        });
       }
     }
 
-    // Filter Newest accounts on admin-dashboard.html
-    if (newestAccountsTable) {
-      const rows = newestAccountsTable.querySelectorAll("tr");
-      rows.forEach(function (row) {
-        const rowText = row.textContent.toLowerCase();
-        row.style.display = searchValue === "" || rowText.includes(searchValue) ? "" : "none";
-      });
+    renderDropdown();
+
+    notifBtn.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      dropdown.style.display = dropdown.style.display === "none" ? "block" : "none";
+    });
+
+    document.addEventListener("click", function (event) {
+      if (!dropdown.contains(event.target) && !notifBtn.contains(event.target)) {
+        dropdown.style.display = "none";
+      }
+    });
+  }
+}
+
+/* =========================================
+   5. Maintenance Queue (staff-queue.html)
+========================================= */
+
+function populateQueueFilterOptions(statusSelect, categorySelect, urgencySelect, buildingSelect) {
+  if (typeof UNIPEDIA_DATA === "undefined" || !UNIPEDIA_DATA.options) return;
+  const opts = UNIPEDIA_DATA.options;
+
+  function fillSelect(selectEl, labelPrefix, items) {
+    if (!selectEl || !Array.isArray(items)) return;
+    selectEl.innerHTML =
+      `<option>${escapeHTML(labelPrefix)}: All</option>` +
+      items
+        .map(function (item) {
+          return `<option value="${escapeHTML(item)}">${escapeHTML(item)}</option>`;
+        })
+        .join("");
+  }
+
+  fillSelect(statusSelect, "Status", opts.reportStatuses);
+  fillSelect(categorySelect, "Category", opts.reportCategories);
+  fillSelect(urgencySelect, "Urgency", opts.reportUrgencies);
+  fillSelect(buildingSelect, "Building", opts.buildings);
+}
+
+function initializeQueue() {
+  const reportsList = document.getElementById("reports-list");
+  if (!reportsList) return;
+
+  const topSearchForm = document.getElementById("search-form");
+  const topSearchInput = topSearchForm ? topSearchForm.querySelector('input[name="q"]') : null;
+
+  const searchInput = document.querySelector('#queue-filter input[name="q"]');
+  const statusSelect = document.querySelector('#queue-filter select[name="status"]');
+  const categorySelect = document.querySelector('#queue-filter select[name="category"]');
+  const urgencySelect = document.querySelector('#queue-filter select[name="urgency"]');
+  const buildingSelect = document.querySelector('#queue-filter select[name="building"]');
+  const filterForm = document.getElementById("queue-filter");
+
+  // Populate filter options dynamically from data.js
+  populateQueueFilterOptions(statusSelect, categorySelect, urgencySelect, buildingSelect);
+
+  // Set HTML5 validation attributes
+  if (topSearchInput) topSearchInput.setAttribute("maxlength", "80");
+  if (searchInput) searchInput.setAttribute("maxlength", "80");
+
+  // Support ?q= query parameter passed from report details page
+  const initialQuery = new URLSearchParams(window.location.search).get("q");
+  if (initialQuery) {
+    if (searchInput) searchInput.value = initialQuery;
+    if (topSearchInput) topSearchInput.value = initialQuery;
+  }
+
+  function updateCounters(reports) {
+    const newCount = reports.filter((r) => r.status === "New").length;
+    const reviewCount = reports.filter((r) => r.status === "Under review").length;
+    const progressCount = reports.filter((r) => r.status === "In progress").length;
+    const resolvedCount = reports.filter((r) => r.status === "Resolved").length;
+
+    const countNewEl = document.getElementById("count-new");
+    const countReviewEl = document.getElementById("count-review");
+    const countProgressEl = document.getElementById("count-progress");
+    const countResolvedEl = document.getElementById("count-resolved");
+
+    if (countNewEl) countNewEl.textContent = newCount;
+    if (countReviewEl) countReviewEl.textContent = reviewCount;
+    if (countProgressEl) countProgressEl.textContent = progressCount;
+    if (countResolvedEl) countResolvedEl.textContent = resolvedCount;
+  }
+
+  function renderReports(reports) {
+    if (reports.length === 0) {
+      reportsList.innerHTML = `
+        <tr>
+          <td colspan="9" style="text-align:center; color:#718096; padding:24px;">
+            No maintenance reports match your current filters.
+          </td>
+        </tr>
+      `;
+    } else {
+      reportsList.innerHTML = reports
+        .map(function (report) {
+          return `
+            <tr class="${report.urgency === "High" ? "urgent" : ""}">
+              <td>${escapeHTML(report.id)}</td>
+              <td>${escapeHTML(report.title)}</td>
+              <td>${escapeHTML(report.location)}</td>
+              <td>${escapeHTML(report.category)}</td>
+              <td>
+                <span class="badge ${getBadgeClass(report.urgency)}">
+                  ${escapeHTML(report.urgency)}
+                </span>
+              </td>
+              <td>${escapeHTML(report.submitted)}</td>
+              <td>
+                <span class="badge ${getBadgeClass(report.status)}">
+                  ${escapeHTML(report.status)}
+                </span>
+              </td>
+              <td>${escapeHTML(report.lastUpdate)}</td>
+              <td>
+                <a href="staff-report-details.html?id=${encodeURIComponent(report.id)}"
+                   class="btn-secondary">
+                  Open
+                </a>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    const countReportsEl = document.getElementById("count-reports");
+    if (countReportsEl) {
+      countReportsEl.textContent = reports.length;
     }
   }
 
-  // Search form validation & navigation
-  if (topSearchForm && topSearch) {
-    topSearch.addEventListener("input", function () {
-      if (usersSearch) usersSearch.value = topSearch.value;
-      filterUsers();
+  function applyFilters() {
+    if (searchInput && !validateSearchInput(searchInput)) return;
+    if (topSearchInput && !validateSearchInput(topSearchInput)) return;
+
+    const reports = getReports();
+    const searchValue = searchInput ? searchInput.value.trim().toLowerCase() : "";
+
+    const statusValue =
+      statusSelect && !statusSelect.value.startsWith("Status:") ? statusSelect.value : "";
+    const categoryValue =
+      categorySelect && !categorySelect.value.startsWith("Category:") ? categorySelect.value : "";
+    const urgencyValue =
+      urgencySelect && !urgencySelect.value.startsWith("Urgency:") ? urgencySelect.value : "";
+    const buildingValue =
+      buildingSelect && !buildingSelect.value.startsWith("Building:") ? buildingSelect.value : "";
+
+    const filteredReports = reports.filter(function (report) {
+      const matchesSearch =
+        searchValue === "" ||
+        report.id.toLowerCase().includes(searchValue) ||
+        report.title.toLowerCase().includes(searchValue) ||
+        report.location.toLowerCase().includes(searchValue) ||
+        (report.student && report.student.toLowerCase().includes(searchValue));
+
+      const matchesStatus = !statusValue || report.status === statusValue;
+      const matchesCategory = !categoryValue || report.category === categoryValue;
+      const matchesUrgency = !urgencyValue || report.urgency === urgencyValue;
+
+      // Matches both report.building ("Block B") and short prefix ("B - 214")
+      const shortBuildingCode = buildingValue.replace(/^Block\s+/i, "");
+      const matchesBuilding =
+        !buildingValue ||
+        report.building === buildingValue ||
+        report.location.startsWith(shortBuildingCode + " ");
+
+      return (
+        matchesSearch &&
+        matchesStatus &&
+        matchesCategory &&
+        matchesUrgency &&
+        matchesBuilding
+      );
+    });
+
+    renderReports(filteredReports);
+    updateCounters(reports);
+  }
+
+  // Filter form submit (with JS validation)
+  if (filterForm) {
+    filterForm.setAttribute("novalidate", "");
+    filterForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      applyFilters();
+    });
+  }
+
+  // Sync topbar search and queue filter search
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      if (topSearchInput) topSearchInput.value = searchInput.value;
+      applyFilters();
+    });
+  }
+
+  if (topSearchInput && topSearchForm) {
+    topSearchInput.addEventListener("input", function () {
+      if (searchInput) searchInput.value = topSearchInput.value;
+      applyFilters();
     });
 
     topSearchForm.addEventListener("submit", function (event) {
       event.preventDefault();
-      if (!validateSearchInput(topSearch)) return;
+      applyFilters();
+    });
+  }
 
-      // On dashboard, pressing Enter navigates to Users page with the query
-      if (!usersTable && topSearch.value.trim() !== "") {
-        window.location.href =
-          "admin-users.html?q=" + encodeURIComponent(topSearch.value.trim());
-      } else {
-        filterUsers();
+  if (statusSelect) statusSelect.addEventListener("change", applyFilters);
+  if (categorySelect) categorySelect.addEventListener("change", applyFilters);
+  if (urgencySelect) urgencySelect.addEventListener("change", applyFilters);
+  if (buildingSelect) buildingSelect.addEventListener("change", applyFilters);
+
+  // Initial display
+  applyFilters();
+}
+
+/* =========================================
+   6. Report Details Page (staff-report-details.html)
+========================================= */
+
+function initializeReportDetails() {
+  const updateForm = document.getElementById("report-update");
+  if (!updateForm) return;
+
+  // Wire topbar search on details page to redirect back to queue with query
+  const topSearchForm = document.getElementById("search-form");
+  const topSearchInput = topSearchForm ? topSearchForm.querySelector('input[name="q"]') : null;
+  if (topSearchForm && topSearchInput) {
+    topSearchInput.setAttribute("maxlength", "80");
+    topSearchForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!validateSearchInput(topSearchInput)) return;
+      const query = topSearchInput.value.trim();
+      window.location.href = query
+        ? "staff-queue.html?q=" + encodeURIComponent(query)
+        : "staff-queue.html";
+    });
+  }
+
+  const statusSelect = document.getElementById("status");
+  const appointmentInput = document.getElementById("slot");
+  const noteInput = document.getElementById("note");
+  const currentStatus = document.getElementById("current-status");
+  const historyList = document.getElementById("history");
+
+  // Populate status options dynamically from data.js
+  if (
+    statusSelect &&
+    typeof UNIPEDIA_DATA !== "undefined" &&
+    UNIPEDIA_DATA.options &&
+    Array.isArray(UNIPEDIA_DATA.options.reportStatuses)
+  ) {
+    statusSelect.innerHTML = UNIPEDIA_DATA.options.reportStatuses
+      .map(function (st) {
+        return `<option value="${escapeHTML(st)}">${escapeHTML(st)}</option>`;
+      })
+      .join("");
+  }
+
+  // Configure HTML5 validation attributes on update form
+  updateForm.setAttribute("novalidate", "");
+  if (statusSelect) statusSelect.setAttribute("required", "");
+  if (noteInput) {
+    noteInput.setAttribute("minlength", "5");
+    noteInput.setAttribute("maxlength", "500");
+  }
+
+  const reportId = new URLSearchParams(window.location.search).get("id") || "R-1042";
+  let reports = getReports();
+  let report = reports.find((item) => item.id === reportId);
+
+  if (!report) {
+    report = reports[0];
+  }
+  if (!report) return;
+
+  function renderReport() {
+    // Populate Report Information card dynamically from data.js / localStorage
+    const infoCard = document.querySelector(".report-info");
+    if (infoCard) {
+      const titleEl = infoCard.querySelector("h3:first-of-type");
+      const metaParagraphs = infoCard.querySelectorAll(":scope > p");
+      const detailValues = infoCard.querySelectorAll("dl dd");
+
+      if (titleEl) {
+        titleEl.textContent = report.title;
       }
-    });
-  }
 
-  if (usersSearch) {
-    usersSearch.addEventListener("input", function () {
-      if (topSearch) topSearch.value = usersSearch.value;
-      filterUsers();
-    });
-  }
+      if (metaParagraphs[0]) {
+        metaParagraphs[0].innerHTML =
+          `<strong>Report ${escapeHTML(report.id)}</strong> | ` +
+          `${escapeHTML(report.student || "Student")} | ` +
+          `${escapeHTML(report.fullLocation || report.location)}`;
+      }
 
-  if (usersFilterForm) {
-    usersFilterForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-      filterUsers();
-    });
-  }
+      if (metaParagraphs[1]) {
+        const urgencyBadge = metaParagraphs[1].querySelector(".badge:first-of-type");
+        if (urgencyBadge) {
+          urgencyBadge.textContent = report.urgency;
+          urgencyBadge.className = "badge " + getBadgeClass(report.urgency);
+        }
+      }
 
-  if (roleFilter) {
-    roleFilter.addEventListener("change", filterUsers);
-  }
-
-  if (statusFilter) {
-    statusFilter.addEventListener("change", filterUsers);
-  }
-
-  // Modal setup for Create Staff & Edit User
-  if (usersTable) {
-    renderUsersTable();
-
-    const modal = ensureUserModal();
-    const modalForm = modal.querySelector("#user-modal-form");
-    const modalTitle = modal.querySelector("#user-modal-title");
-    const modalIdInput = modal.querySelector("#modal-user-id");
-    const modalNameInput = modal.querySelector("#modal-user-name");
-    const modalEmailInput = modal.querySelector("#modal-user-email");
-    const modalRoleSelect = modal.querySelector("#modal-user-role");
-    const modalSubmitBtn = modal.querySelector("#user-modal-submit");
-
-    // Live field validation on input
-    modalNameInput.addEventListener("input", function () {
-      clearFieldError(modalNameInput);
-    });
-    modalEmailInput.addEventListener("input", function () {
-      clearFieldError(modalEmailInput);
-    });
-
-    function openCreateModal() {
-      modalTitle.textContent = "Create staff account";
-      modalSubmitBtn.textContent = "Create account";
-      modalIdInput.value = "";
-      modalNameInput.value = "";
-      modalEmailInput.value = "";
-      modalRoleSelect.value = "Staff";
-      clearFieldError(modalNameInput);
-      clearFieldError(modalEmailInput);
-      clearFieldError(modalRoleSelect);
-      modal.style.display = "flex";
-      modalNameInput.focus();
+      if (detailValues[0]) {
+        detailValues[0].textContent = report.category;
+      }
+      if (detailValues[1]) {
+        detailValues[1].textContent = report.description;
+      }
+      if (detailValues[2]) {
+        detailValues[2].textContent = report.appointment
+          ? formatAppointmentDisplay(report.appointment)
+          : report.appointmentNote || "Not scheduled yet";
+      }
     }
 
-    function openEditModal(user) {
-      modalTitle.textContent = "Edit user account";
-      modalSubmitBtn.textContent = "Save changes";
-      modalIdInput.value = user.id;
-      modalNameInput.value = user.name;
-      modalEmailInput.value = user.email;
-      modalRoleSelect.value = user.role;
-      clearFieldError(modalNameInput);
-      clearFieldError(modalEmailInput);
-      clearFieldError(modalRoleSelect);
-      modal.style.display = "flex";
-      modalNameInput.focus();
+    // Status badge & select
+    statusSelect.value = report.status;
+    currentStatus.textContent = report.status;
+    currentStatus.className = "badge " + getBadgeClass(report.status);
+
+    // Appointment input
+    appointmentInput.value = report.appointment || "";
+
+    // Report history timeline
+    historyList.innerHTML = report.history
+      .map(function (item) {
+        return `
+          <li>
+            <strong>${escapeHTML(item.status)}</strong>
+            ${item.note ? " - " + escapeHTML(item.note) : ""}
+            <br>
+            <small>
+              ${escapeHTML(item.date)}
+              ${item.author ? ", " + escapeHTML(item.author) : ""}
+            </small>
+          </li>
+        `;
+      })
+      .join("");
+  }
+
+  function saveReport() {
+    reports = getReports();
+    const index = reports.findIndex((item) => item.id === report.id);
+    if (index !== -1) {
+      reports[index] = report;
+      saveReports(reports);
+    }
+  }
+
+  function addHistory(status, note) {
+    report.history.unshift({
+      status: status,
+      note: note,
+      date: getCurrentDateTime(),
+      author: getCurrentStaffName()
+    });
+  }
+
+  // HTML5 + JavaScript Validation for Report Update Form
+  function validateReportUpdateForm(requireNoteReason) {
+    clearFieldError(statusSelect);
+    clearFieldError(appointmentInput);
+    clearFieldError(noteInput);
+
+    let isValid = true;
+    const newStatus = statusSelect.value;
+    const newAppointment = appointmentInput.value;
+    const newNote = noteInput.value.trim();
+
+    const allowedStatuses =
+      typeof UNIPEDIA_DATA !== "undefined" &&
+      UNIPEDIA_DATA.options &&
+      Array.isArray(UNIPEDIA_DATA.options.reportStatuses)
+        ? UNIPEDIA_DATA.options.reportStatuses
+        : ["New", "Under review", "In progress", "Waiting for student", "Resolved"];
+
+    if (!allowedStatuses.includes(newStatus)) {
+      setFieldError(statusSelect, "Please select a valid report status.");
+      isValid = false;
     }
 
-    modalForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-      const editingId = modalIdInput.value.trim();
+    if (newAppointment) {
+      const parsedDate = new Date(newAppointment);
+      if (Number.isNaN(parsedDate.getTime())) {
+        setFieldError(appointmentInput, "Please enter a valid appointment date and time.");
+        isValid = false;
+      }
+    }
 
-      if (!validateUserModalForm(modalForm, editingId)) {
+    const statusChanged = newStatus !== report.status;
+    if ((requireNoteReason || statusChanged) && newNote.length < 5) {
+      setFieldError(
+        noteInput,
+        "Please enter a note for the student (at least 5 characters) explaining this update."
+      );
+      isValid = false;
+    } else if (newNote.length > 500) {
+      setFieldError(noteInput, "Note cannot exceed 500 characters.");
+      isValid = false;
+    }
+
+    return isValid;
+  }
+
+  noteInput.addEventListener("input", function () {
+    clearFieldError(noteInput);
+  });
+  appointmentInput.addEventListener("change", function () {
+    clearFieldError(appointmentInput);
+  });
+  statusSelect.addEventListener("change", function () {
+    clearFieldError(statusSelect);
+  });
+
+  // Save update button
+  updateForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    if (!validateReportUpdateForm(false)) {
+      return;
+    }
+
+    const newStatus = statusSelect.value;
+    const newAppointment = appointmentInput.value;
+    const newNote = noteInput.value.trim();
+
+    const statusChanged = newStatus !== report.status;
+    const appointmentChanged = newAppointment !== (report.appointment || "");
+
+    if (!statusChanged && !appointmentChanged && !newNote) {
+      setFieldError(noteInput, "Make a status/appointment change or write a note before saving.");
+      return;
+    }
+
+    report.status = newStatus;
+    report.appointment = newAppointment;
+    if (newAppointment) {
+      report.appointmentNote = formatAppointmentDisplay(newAppointment);
+    }
+    report.notes = newNote;
+    report.lastUpdate = getToday();
+
+    let historyNote = newNote || "Report updated";
+    if (appointmentChanged && newAppointment) {
+      historyNote += " | Appointment: " + formatAppointmentDisplay(newAppointment);
+    }
+
+    addHistory(newStatus, historyNote);
+    saveReport();
+    renderReport();
+    noteInput.value = "";
+    showToast("Report updated successfully.");
+  });
+
+  // Mark as resolved button
+  const resolveButton = document.querySelector(".report-actions .btn-danger");
+  if (resolveButton) {
+    resolveButton.addEventListener("click", function () {
+      if (report.status === "Resolved") {
+        showToast("This report is already resolved.", true);
         return;
       }
 
-      const users = getUsers();
-      const cleanName = modalNameInput.value.trim();
-      const cleanEmail = modalEmailInput.value.trim();
-      const cleanRole = modalRoleSelect.value;
+      const confirmed = confirm("Are you sure you want to mark this report as resolved?");
+      if (!confirmed) return;
 
-      if (editingId) {
-        const index = users.findIndex((u) => u.id === editingId);
-        if (index !== -1) {
-          users[index].name = cleanName;
-          users[index].email = cleanEmail;
-          users[index].role = cleanRole;
-        }
-        saveUsers(users);
-        renderUsersTable();
-        filterUsers();
-        modal.style.display = "none";
-        showToast("User information updated.");
-      } else {
-        const newUser = {
-          id: "U-" + Date.now(),
-          name: cleanName,
-          email: cleanEmail,
-          role: cleanRole,
-          status: "Active",
-          joined: getTodayShort(),
-          joinedRelative: "Today",
-          isNewest: true
-        };
-        users.unshift(newUser);
-        saveUsers(users);
-        renderUsersTable();
-        filterUsers();
-        modal.style.display = "none";
-        showToast("Staff account created successfully.");
-      }
-    });
+      const customNote = noteInput.value.trim();
+      report.status = "Resolved";
+      report.lastUpdate = getToday();
 
-    // Event delegation for Edit, Disable/Enable, and Create staff account
-    document.addEventListener("click", function (event) {
-      const clickedLink = event.target.closest("a");
-      if (!clickedLink) return;
+      addHistory(
+        "Resolved",
+        customNote || "Report marked as resolved by staff."
+      );
 
-      // Create staff account button on Users page
-      if (clickedLink.textContent.trim() === "Create staff account") {
-        event.preventDefault();
-        openCreateModal();
-        return;
-      }
-
-      const row = clickedLink.closest("tr");
-      if (!row || !row.dataset.userId) return;
-
-      const userId = row.dataset.userId;
-      const action = clickedLink.dataset.action;
-
-      if (action === "edit") {
-        event.preventDefault();
-        const users = getUsers();
-        const targetUser = users.find((u) => u.id === userId);
-        if (targetUser) {
-          openEditModal(targetUser);
-        }
-      } else if (action === "toggle") {
-        event.preventDefault();
-        const users = getUsers();
-        const targetUser = users.find((u) => u.id === userId);
-        if (!targetUser) return;
-
-        const nextStatus = targetUser.status === "Active" ? "Disabled" : "Active";
-        const confirmed = confirm(
-          `Are you sure you want to ${nextStatus === "Disabled" ? "disable" : "enable"} ${targetUser.name}'s account?`
-        );
-        if (!confirmed) return;
-
-        targetUser.status = nextStatus;
-        saveUsers(users);
-        renderUsersTable();
-        filterUsers();
-        showToast(`Account ${nextStatus.toLowerCase()}.`);
-      }
+      saveReport();
+      renderReport();
+      noteInput.value = "";
+      showToast("Report marked as resolved.");
     });
   }
 
-  // Initial filter pass
-  filterUsers();
+  // Return to student button (sets status to "Waiting for student" with note validation)
+  const returnButton = document.querySelector(".report-actions .btn-secondary");
+  if (returnButton) {
+    returnButton.addEventListener("click", function () {
+      if (!validateReportUpdateForm(true)) {
+        return;
+      }
+
+      const noteText = noteInput.value.trim();
+      report.status = "Waiting for student";
+      report.notes = noteText;
+      report.lastUpdate = getToday();
+
+      addHistory("Waiting for student", noteText);
+      saveReport();
+      renderReport();
+      noteInput.value = "";
+      showToast("Report returned to student for more details.");
+    });
+  }
+
+  // Initial page load
+  renderReport();
+}
+
+/* =========================================
+   7. Initialize
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+  initializeStaffTopbar();
+  initializeQueue();
+  initializeReportDetails();
 });
+
