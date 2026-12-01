@@ -1,15 +1,63 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>New report · Unipedia Fix It</title><link rel="stylesheet" href="css/fixit.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap"></head>
-<body data-role="student" data-page="create"><main>
-<div class="head"><div><h1>Report a problem</h1><p>Give staff enough detail to fix it on the first visit. For emergencies (fire, flooding, gas) call residence security directly.</p></div></div>
-<form class="card" id="form" novalidate style="max-width:720px">
-<div class="field"><label for="title">Title</label><input id="title" maxlength="80" placeholder="Shower drain blocked" aria-describedby="e-title"><div class="err" id="e-title"></div></div>
-<div class="row2"><div class="field"><label for="res">Residence / building</label><select id="res" aria-describedby="e-res"></select><div class="err" id="e-res"></div></div>
-<div class="field"><label for="loc">Location</label><input id="loc" placeholder="Room 214, bathroom" aria-describedby="e-loc"><div class="hint">Use a room or area. Do not add phone numbers.</div><div class="err" id="e-loc"></div></div></div>
-<div class="row2"><div class="field"><label for="cat">Category</label><select id="cat" aria-describedby="e-cat"></select><div class="err" id="e-cat"></div></div>
-<div class="field"><label for="urg">Urgency</label><select id="urg"></select></div></div>
-<div class="field"><label for="desc">Description</label><textarea id="desc" maxlength="1000" aria-describedby="e-desc"></textarea><div class="hint" id="cnt">0/1000</div><div class="err" id="e-desc"></div></div>
-<div class="field"><label for="photo">Photo (optional)</label><input id="photo" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">PNG, JPG or WebP, up to 2 MB.</div><div class="err" id="e-photo"></div><div id="prev"></div></div>
-<button class="btn" id="go">Submit report</button> <a class="btn ghost" href="student-reports.html">Cancel</a></form>
-</main><script src="js/fixit.js"></script></body></html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>New report · Unipedia Fix It</title>
+    <link rel="stylesheet" href="css/fixit.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+</head>
+
+<body data-role="student" data-page="create">
+    <main>
+        <div class="head">
+            <div>
+                <h1>Report a problem</h1>
+                <p>Give staff enough detail to fix it on the first visit. For emergencies (fire, flooding, gas) call
+                    residence security directly.</p>
+            </div>
+        </div>
+        <form class="card" id="form" style="max-width:720px">
+            <div class="field"><label for="title">Title</label><input id="title" required minlength="5" maxlength="80"
+                    placeholder="Shower drain blocked" aria-describedby="e-title">
+                <div class="err" id="e-title"></div>
+            </div>
+            <div class="row2">
+                <div class="field"><label for="res">Residence / building</label><select id="res" required
+                        aria-describedby="e-res"></select>
+                    <div class="err" id="e-res"></div>
+                </div>
+                <div class="field"><label for="loc">Location</label><input id="loc" required maxlength="80"
+                        placeholder="Room 214, bathroom" aria-describedby="e-loc">
+                    <div class="hint">Use a room or area. Do not add phone numbers.</div>
+                    <div class="err" id="e-loc"></div>
+                </div>
+            </div>
+            <div class="row2">
+                <div class="field"><label for="cat">Category</label><select id="cat" required
+                        aria-describedby="e-cat"></select>
+                    <div class="err" id="e-cat"></div>
+                </div>
+                <div class="field"><label for="urg">Urgency</label><select id="urg"></select></div>
+            </div>
+            <div class="field"><label for="desc">Description</label><textarea id="desc" required minlength="15"
+                    maxlength="1000" aria-describedby="e-desc"></textarea>
+                <div class="hint" id="cnt">0/1000</div>
+                <div class="err" id="e-desc"></div>
+            </div>
+            <div class="field"><label for="photo">Photo (optional)</label><input id="photo" type="file"
+                    accept="image/png,image/jpeg,image/webp">
+                <div class="hint">PNG, JPG or WebP, up to 2 MB.</div>
+                <div class="err" id="e-photo"></div>
+                <div id="prev"></div>
+            </div>
+            <button class="btn" id="go">Submit report</button> <a class="btn ghost"
+                href="student-reports.html">Cancel</a>
+        </form>
+    </main>
+    <script src="js/data.js"></script>
+    <script src="js/fixit.js"></script>
+</body>
+
+</html>
