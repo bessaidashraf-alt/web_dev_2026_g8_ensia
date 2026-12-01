@@ -37,9 +37,9 @@
         </span>
       </a>
       <nav class="main-nav" id="main-nav" aria-label="Main">
-  <a href="../abdullah-index/abdullah-index.html#services">Services</a>
-  <a href="../abdullah-index/abdullah-index.html#how-it-works">How it works</a>
-  <a href="../abdullah-index/about/about.html">About</a>
+        <a href="../abdullah-index/abdullah-index.html#services">Services</a>
+        <a href="../abdullah-index/abdullah-index.html#how-it-works">How it works</a>
+        <a href="../abdullah-index/about/about.html">About</a>
         <a class="main-nav__mobile-only" href="../signup/signup.html">Sign up</a>
       </nav>
       <div class="header-actions">
@@ -61,8 +61,7 @@
         <p>Sign in to your Unipedia account.</p>
       </div>
       
-      <!-- Action points to the root dashboard.html based on your zip structure -->
-<form action="../abdullah-dashboard/abdullah-dashboard.html" method="GET">
+      <form action="../abdullah-dashboard/abdullah-dashboard.html" method="GET">
         <div class="form-group">
           <label class="form-label" for="email">University Email</label>
           <input class="form-control" type="email" id="email" name="email" placeholder="student@ensia.edu.dz" required>
@@ -71,7 +70,7 @@
         <div class="form-group">
           <label class="form-label" for="password">Password</label>
           <div class="password-input-wrap">
-            <input class="form-control" type="password" id="password" name="password" placeholder="Enter your password" required>
+            <input class="form-control" type="password" id="password" name="password" placeholder="Enter your password" minlength="8" required>
             <button type="button" class="password-toggle" aria-label="Show password">
               <svg class="icon"><use href="#i-eye"/></svg>
             </button>

@@ -38,9 +38,9 @@
         </span>
       </a>
       <nav class="main-nav" id="main-nav" aria-label="Main">
-        <a href="../abdullah-index/abdullah-index.html">Services</a>
-        <a href="../abdullah-index/abdullah-index.html">How it works</a>
-        <a href="../abdullah-index/abdullah-index.html">About</a>
+        <a href="../abdullah-index/abdullah-index.html#services">Services</a>
+        <a href="../abdullah-index/abdullah-index.html#how-it-works">How it works</a>
+        <a href="../abdullah-index/about/about.html">About</a>
         <a class="main-nav__mobile-only" href="../signIn/signin.html">Sign in</a>
       </nav>
       <div class="header-actions">
@@ -61,10 +61,10 @@
         <p>Join Unipedia with your university email.</p>
       </div>
       
-      <form action="../dashboard/dashboard.html" method="GET">
+      <form action="../abdullah-dashboard/abdullah-dashboard.html" method="GET">
         <div class="form-group">
           <label class="form-label" for="fullName">Full Name</label>
-          <input class="form-control" type="text" id="fullName" name="fullName" placeholder="e.g. Ahmed Benali" required>
+          <input class="form-control" type="text" id="fullName" name="fullName" placeholder="e.g. Ahmed Benali" minlength="3" required>
         </div>
         
         <div class="form-group">
@@ -75,7 +75,7 @@
         <div class="form-group">
           <label class="form-label" for="password">Password</label>
           <div class="password-input-wrap">
-            <input class="form-control" type="password" id="password" name="password" placeholder="Create a strong password" required>
+            <input class="form-control" type="password" id="password" name="password" placeholder="Create a strong password (min. 8 chars)" minlength="8" required>
             <button type="button" class="password-toggle" aria-label="Show password">
               <svg class="icon"><use href="#i-eye"/></svg>
             </button>
@@ -88,7 +88,7 @@
       </form>
       
       <div class="auth-footer">
-        Already have an account? <a href="../signIn/signIn.html">Sign in</a>
+        Already have an account? <a href="../signIn/signin.html">Sign in</a>
       </div>
     </div>
   </main>
