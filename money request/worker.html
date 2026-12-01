@@ -1,194 +1,308 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Worker Dashboard</title>
+
     <link rel="stylesheet" href="style.css">
+     <script src="data.js" defer></script>
     <script src="script.js" defer></script>
+    
 </head>
 
 <body data-page="worker">
 
-<div class="dashboard">
+    <!-- DASHBOARD -->
+    <div class="dashboard">
 
-    <aside class="sidebar">
+        <!-- SIDE BAR - LEFT -->
+        <aside class="sidebar">
 
-        <a class="brand brand-sidebar" href="../Home/indexPage/index.html">
-            UNIPEDIA
-        </a>
+            <a class="brand brand-sidebar"
+               href="../hoome/abdullah-Dashboard/abdullah-dashboard.html">
+                UNIPEDIA
+            </a>
 
-        <p class="side-label">WORKER MENU</p>
+            <p class="side-label">WORKER MENU</p>
 
-        <a class="side-link active" href="#my-trips">
-            My Trips
-        </a>
+            <a class="side-link" href="../fixit/create-report.html">
+                Fix It
+            </a>
 
+            <a class="side-link"
+               href="../skills-exchange/html/browse-skills.html">
+                Skill Exchange
+            </a>
 
-        <a class="side-link" href="#received-requests">
-            Received Requests
-        </a>
+            <a class="side-link"
+               href="../hoome/signup/signup.html">
+                logout
+            </a>
 
-<a class="side-link"  href="fix-it.html" class="sidebar-link">
-    Fix It
-</a>
-
-<a class="side-link" href="../skills-exchange/html/browse-skills.html" class="sidebar-link">
-    Skill Exchange
-</a>
-
-<a class="side-link" href="../Home/signup/signup.html" class="sidebar-link">
-    logout
-</a>
-
-        <button class="side-link logout" data-logout>
-            Back to Dashboard
-        </button>
-
-    </aside>
-
-    <main class="main-content">
-
-        <header class="topbar">
-            <div>
-                <span class="muted small">Dashboard / Worker</span>
-                <h2>Worker Dashboard</h2>
-            </div>
-
-            <span class="user-pill">Worker</span>
-        </header>
+            
+        </aside>
 
 
-    <h2>Worker Information</h2>
+        <!-- RIGHT CONTENT -->
+        <div class="content-area">
 
-    <form id="workerInfoForm" class="form-grid">
+            <!-- TOP SIDEBAR -->
+            <div class="top-sidebar">
 
-        <label>
-            Residence
-            <input
-                type="text"
-                id="workerResidence"
-                placeholder="Enter your residence"
-                required
-            >
-        </label>
-
-        <label>
-            Phone Number
-            <input
-                type="tel"
-                id="workerPhone"
-                placeholder="Enter phone number"
-                required
-            >
-        </label>
-
-        <label class="full">
-            ID Card Number (Demo Only)
-            <input
-                type="text"
-                id="workerId"
-                placeholder="Use a test number only"
-            >
-        </label>
-
-        <div class="full">
-            <button type="submit" class="primary-btn">
-                Save Information
-            </button>
-        </div>
-
-    </form>
-
-    <p id="workerInfoMessage"></p>
-
-</section>
-
-
-
-
-        <section class="page-heading">
-
-            <div>
-                <p class="eyebrow">MONEY REQUEST</p>
-                <h1>Manage Your ATM Trips</h1>
-                <p class="muted">
-                    Publish trips and manage requests.
-                </p>
-            </div>
-
-            <button id="openTripForm" class="primary-btn">
-                + Announce an ATM Trip
-            </button>
-
-        </section>
-
-        <section id="tripFormPanel" class="form-panel hidden">
-
-            <div class="section-title">
-                <h2>Announce a Trip</h2>
-                <button id="closeTripForm" class="icon-btn">×</button>
-            </div>
-
-            <form id="tripForm" class="form-grid">
-
-                <label>
-                     Location
-                    <input id="tripLocation" required>
-                </label>
-
-                <label>
-                    Date
-                    <input id="tripDate" type="date" required>
-                </label>
-
-                <label>
-                    Departure Time
-                    <input id="tripTime" type="time" required>
-                </label>
-
-                <label>
-                    Available Amount (DZD)
-                    <input id="tripAmount" type="number" min="1" required>
-                </label>
-
-                <label class="full">
-                    Notes
-                    <textarea id="tripNotes"></textarea>
-                </label>
-
-                <div class="full form-actions">
-                    <button class="primary-btn" type="submit">
-                        Publish Trip
-                    </button>
-
-                    <button class="secondary-btn" id="cancelTripForm" type="button">
-                        Cancel
-                    </button>
+                <div class="top-sidebar-logo">
+                    <h2>UNIPEDIA</h2>
                 </div>
 
-            </form>
+                <div class="top-sidebar-links">
+                  
+                    <a href="#my-trips">My Trips</a>
+                    <a href="#received-requests">Requests</a>
+                   
+                </div>
 
-        </section>
+            </div>
 
-        <section id="my-trips" class="section-block">
 
-            <h2>My Trips</h2>
-            <div id="workerTrips" class="trip-grid"></div>
+            <!-- MAIN CONTENT -->
+            <main class="main-content">
 
-        </section>
 
-        <section id="received-requests" class="section-block">
+                <!-- TOPBAR -->
+                <header class="topbar">
 
-            <h2>Received Requests</h2>
-            <div id="receivedRequests" class="stack"></div>
+                    <span class="user-pill">
+                        Worker
+                    </span>
 
-        </section>
+                </header>
 
-    </main>
 
-</div>
+                <!-- WORKER INFORMATION -->
+                <section class="section-block">
+
+                    <h2>Worker Information</h2>
+
+                    <form id="workerInfoForm" class="form-grid">
+
+                        <label>
+                            Residence
+
+                            <input
+                                type="text"
+                                id="workerResidence"
+                                placeholder="Enter your residence"
+                                required
+                            >
+                        </label>
+
+
+                        <label>
+                            Phone Number
+
+                            <input
+                                type="tel"
+                                id="workerPhone"
+                                placeholder="Enter phone number"
+                                required
+                            >
+                        </label>
+
+
+                        <label class="full">
+                            ID Card Number (Demo Only)
+
+                            <input
+                                type="text"
+                                id="workerId"
+                                placeholder="Use a test number only"
+                            >
+                        </label>
+
+
+                        <div class="full">
+
+                            <button
+                                type="submit"
+                                class="primary-btn">
+                                Save Information
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <p id="workerInfoMessage"></p>
+
+                </section>
+
+
+                <!-- PAGE HEADING -->
+                <section class="page-heading">
+
+                    <div>
+                        <p class="eyebrow">MONEY REQUEST</p>
+
+                        <h1>Manage Your ATM Trips</h1>
+
+                        <p class="muted">
+                            Publish trips and manage requests.
+                        </p>
+                    </div>
+
+
+                    <button
+                        id="openTripForm"
+                        class="primary-btn">
+
+                        + Announce an ATM Trip
+
+                    </button>
+
+                </section>
+
+
+                <!-- ANNOUNCE TRIP FORM -->
+                <section
+                    id="tripFormPanel"
+                    class="form-panel hidden">
+
+
+                    <div class="section-title">
+
+                        <h2>Announce a Trip</h2>
+
+                        <button
+                            id="closeTripForm"
+                            class="icon-btn">
+                            ×
+                        </button>
+
+                    </div>
+
+
+                    <form id="tripForm" class="form-grid">
+
+
+                        <label>
+                            Location
+
+                            <input
+                                id="tripLocation"
+                                required
+                            >
+                        </label>
+
+
+                        <label>
+                            Date
+
+                            <input
+                                id="tripDate"
+                                type="date"
+                                required
+                            >
+                        </label>
+
+
+                        <label>
+                            Departure Time
+
+                            <input
+                                id="tripTime"
+                                type="time"
+                                required
+                            >
+                        </label>
+
+
+                        <label>
+                            Available Amount (DZD)
+
+                            <input
+                                id="tripAmount"
+                                type="number"
+                                min="1"
+                                required
+                            >
+                        </label>
+
+
+                        <label class="full">
+                            Notes
+
+                            <textarea
+                                id="tripNotes">
+                            </textarea>
+                        </label>
+
+
+                        <div class="full form-actions">
+
+
+                            <button
+                                class="primary-btn"
+                                type="submit">
+
+                                Publish Trip
+
+                            </button>
+
+
+                            <button
+                                class="secondary-btn"
+                                id="cancelTripForm"
+                                type="button">
+
+                                Cancel
+
+                            </button>
+
+                        </div>
+
+
+                    </form>
+
+                </section>
+
+
+                <!-- MY TRIPS -->
+                <section
+                    id="my-trips"
+                    class="section-block">
+
+                    <h2>My Trips</h2>
+
+                    <div
+                        id="workerTrips"
+                        class="trip-grid">
+                    </div>
+
+                </section>
+
+
+                <!-- RECEIVED REQUESTS -->
+                <section
+                    id="received-requests"
+                    class="section-block">
+
+                    <h2>Received Requests</h2>
+
+                    <div
+                        id="receivedRequests"
+                        class="stack">
+                    </div>
+
+                </section>
+
+
+            </main>
+
+        </div>
+
+    </div>
 
 </body>
 </html>
-

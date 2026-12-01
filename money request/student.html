@@ -1,96 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Student Dashboard</title>
+
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+     <script src="./data.js" defer></script>
+    <script src="./script.js" defer></script>
+   
 </head>
 
 <body data-page="student">
 
-<div class="dashboard">
+    <!-- DASHBOARD -->
+    <div class="dashboard">
 
-    <aside class="sidebar">
+        <!-- SIDE BAR - LEFT -->
+        <aside class="sidebar">
 
-        <a class="brand brand-sidebar" href="../Home/indexPage/index.html">
-            UNIPEDIA
-        </a>
+            <a class="brand brand-sidebar"          
+               href= "../hoome/abdullah-Dashboard/abdullah-dashboard.html">
+                UNIPEDIA
+            </a>
 
-        <p class="side-label">STUDENT MENU</p>
+            <p class="side-label">STUDENT MENU</p>
 
-        <a class="side-link active" href="#available">
-            Available Trips
-        </a>
 
-        <a class="side-link" href="#my-requests">
-            My Requests
-        </a>
+            <a class="side-link" href="../fixit/create-report.html">
+                Fix It
+            </a>
 
-<a class="side-link"  href="fix-it.html" class="sidebar-link">
-    Fix It
-</a>
+            <a class="side-link"
+               href="../skills-exchange/html/browse-skills.html">
+                Skill Exchange
+            </a>
 
-<a class="side-link" href="../skills-exchange/html/browse-skills.html" class="sidebar-link">
-    Skill Exchange
-</a>
+            <a class="side-link"
+               href="../hoome/signup/signup.html">
+                logout
+            </a>
 
-<a class="side-link" href="../Home/signup/signup.html" class="sidebar-link">
-    logout
-</a>
+        </aside>
 
-        <button class="side-link logout" data-logout>
-            Back to Dashboard 
-        </button>
 
-    </aside>
+        <!-- RIGHT CONTENT -->
+        <div class="content-area">
 
-    <main class="main-content">
+            <!-- TOP SIDEBAR -->
+            <div class="top-sidebar">
 
-        <header class="topbar">
-            <div>
-                <span class="muted small">Dashboard / Student</span>
-                <h2>Student Dashboard</h2>
+                <div class="top-sidebar-logo">
+                    <h2>UNIPEDIA</h2>
+                </div>
+
+                <div class="top-sidebar-links">
+                   
+                    <a href="#available">My Trips</a>
+                    <a href="#my-requests">Requests</a>
+                    
+                </div>
+
             </div>
 
-            <span class="user-pill">Student</span>
-        </header>
 
-        <section class="page-heading">
-            <div>
-                <p class="eyebrow">MONEY REQUEST</p>
-                <h1>Find an ATM Trip</h1>
-                <p class="muted">
-                    Browse available trips and send a request.
-                </p>
-            </div>
-        </section>
+            <!-- MAIN CONTENT -->
+            <main class="main-content">
 
-        <section id="available" class="section-block">
+                <!-- TOPBAR -->
+                <header class="topbar">
 
-            <div class="section-title">
-                <h2>Available Trips</h2>
-            </div>
+              
+                    <span class="user-pill">
+                        Student
+                    </span>
 
-            <div id="availableTrips" class="trip-grid"></div>
+                </header>
 
-        </section>
 
-        <section id="my-requests" class="section-block">
+                <!-- PAGE HEADING -->
+                <section class="page-heading">
 
-            <div class="section-title">
-                <h2>My Requests</h2>
-            </div>
+                    <div>
+                        <p class="eyebrow">MONEY REQUEST</p>
 
-            <div id="studentRequests" class="stack"></div>
+                        <h1>Find an ATM Trip</h1>
 
-        </section>
+                        <p class="muted">
+                            Browse available trips and send a request.
+                        </p>
+                    </div>
 
-    </main>
+                </section>
 
-</div>
+
+                <!-- AVAILABLE TRIPS -->
+                <section id="available" class="section-block">
+
+                    <div class="section-title">
+                        <h2>Available Trips</h2>
+                    </div>
+
+                    <div id="availableTrips" class="trip-grid"></div>
+
+                </section>
+
+
+                <!-- MY REQUESTS -->
+                <section id="my-requests" class="section-block">
+
+                    <div class="section-title">
+                        <h2>My Requests</h2>
+                    </div>
+
+                    <div id="studentRequests" class="stack"></div>
+
+                </section>
+
+
+            </main>
+
+        </div>
+
+    </div>
 
 </body>
 </html>
-

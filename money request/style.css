@@ -4,12 +4,27 @@
     --light-green: #E4F2EA;
     --mint: #97D3CD;
     --muted-green: #829B90;
-    --background: #F4F8F5;
+
+    --background: white;
     --white: #FFFFFF;
     --text: #333333;
     --muted: #718078;
     --border: #DCE8E0;
+
+    /* New colors */
+    --blue: #0C2C47;
+    --blue-hover: #163D5D;
+    --blue-light: #EAF4FC;
+    --blue-border: #C6DDF0;
+
+    --orange: #E2A54D;
+    --orange-hover: #C98B32;
+    --top-gray: #F1F3F4;
 }
+
+/* =========================================
+   RESET
+========================================= */
 
 * {
     margin: 0;
@@ -23,7 +38,7 @@ body {
     color: var(--text);
 }
 
-button, input, textarea {
+button, input, textarea, select {
     font: inherit;
 }
 
@@ -36,6 +51,11 @@ a {
     color: inherit;
 }
 
+
+/* =========================================
+   BRAND
+========================================= */
+
 .brand {
     color: var(--green);
     font-weight: 800;
@@ -43,39 +63,89 @@ a {
     font-size: 22px;
 }
 
+
+/* =========================================
+   ROLE PAGE - HOME
+========================================= */
+
 .role-page {
     min-height: 100vh;
+    width: 100%;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 30px 18px;
+
+    padding: 45px 20px;
+
+    background:
+        radial-gradient(
+            circle at 5% 5%,
+            #D8ECFC 0,
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 95% 90%,
+            #DCEEFF 0,
+            transparent 30%
+        ),
+        #F5F9FD;
 }
 
 .role-page > .brand {
-    margin-bottom: 24px;
+    margin-bottom: 28px;
+
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: var(--blue);
 }
+
+
+/* ROLE CARD */
 
 .role-card {
-    width: min(760px, 100%);
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 42px;
+    width: min(850px, 100%);
+
+    background: var(--white);
+
+    padding: 45px;
+
+    border: 1px solid #D9E8F5;
+    border-radius: 24px;
+
+    box-shadow:
+        0 15px 45px rgba(12, 44, 71, 0.08);
 }
+
+
+/* EYEBROW */
 
 .eyebrow {
-    color: var(--muted-green);
+    display: inline-block;
+
+    color: var(--blue);
+    background: var(--blue-light);
+
+    padding: 9px 16px;
+    border-radius: 30px;
+
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 1.8px;
-    margin-bottom: 10px;
+    letter-spacing: 2px;
+
+    margin-bottom: 20px;
 }
 
+
+/* HEADINGS */
+
 h1 {
-    color: var(--dark-green);
-    font-size: 32px;
-    margin-bottom: 10px;
+    color: var(--blue);
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 12px;
 }
 
 h2 {
@@ -101,101 +171,353 @@ h2 {
     text-align: center;
 }
 
+
+/* ROLE OPTIONS */
+
 .role-options {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    margin-top: 32px;
+    gap: 22px;
+    margin-top: 38px;
 }
+
+
+/* ROLE BUTTON CARD */
 
 .role-option {
+    position: relative;
+    overflow: hidden;
+
+    min-height: 260px;
+
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-    gap: 12px;
-    padding: 25px;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    background: var(--background);
-    color: var(--dark-green);
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    gap: 14px;
+
+    padding: 28px 22px;
+
+    background: #FFFFFF;
+
+    border: 1.5px solid var(--blue-border);
+    border-radius: 20px;
+
+    color: var(--blue);
+
+    transition:
+        transform 0.3s,
+        box-shadow 0.3s,
+        border-color 0.3s,
+        background 0.3s;
 }
+
+
+/* DECORATIVE CIRCLE */
+
+.role-option::before {
+    content: "";
+
+    position: absolute;
+
+    width: 170px;
+    height: 170px;
+
+    background: #F0F7FD;
+    border-radius: 50%;
+
+    top: -85px;
+    left: -85px;
+
+    transition: transform 0.4s;
+}
+
+
+/* BOTTOM DECORATION */
+
+.role-option::after {
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 90px;
+
+    background: #E6F3FC;
+    border-radius: 50%;
+
+    bottom: -65px;
+    right: -65px;
+}
+
+
+/* ROLE CARD HOVER */
 
 .role-option:hover {
-    border-color: var(--mint);
+    transform: translateY(-7px);
+
+    border-color: #83BCE9;
+
+    box-shadow:
+        0 15px 30px rgba(12, 44, 71, 0.10);
+
+    background: #FCFEFF;
 }
+
+.role-option:hover::before {
+    transform: scale(1.2);
+}
+
+
+/* ROLE ICON */
 
 .role-icon {
-    font-size: 30px;
+    position: relative;
+    z-index: 1;
+
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--blue-light);
+    border-radius: 50%;
+
+    font-size: 36px;
 }
+
+
+/* ROLE TITLE */
 
 .role-option strong {
-    font-size: 20px;
+    position: relative;
+    z-index: 1;
+
+    color: var(--blue);
+
+    font-size: 22px;
+    font-weight: 800;
 }
+
+
+/* ROLE DESCRIPTION */
 
 .role-option small {
+    position: relative;
+    z-index: 1;
+
     color: var(--muted);
+
+    font-size: 14px;
 }
+
+
+/* ROLE LINK - ORANGE */
 
 .role-link {
-    color: var(--green);
-    font-weight: bold;
-    font-size: 13px;
+    position: relative;
+    z-index: 2;
+
+    display: inline-block;
+
+    margin-top: 8px;
+
+    background: var(--orange);
+    color: white;
+
+    padding: 13px 22px;
+
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition:
+        background 0.3s,
+        transform 0.3s;
 }
+
+.role-option:hover .role-link {
+    background: var(--orange-hover);
+    transform: scale(1.03);
+}
+
+
+/* FOOTER */
 
 .footer-note {
-    margin-top: 20px;
+    margin-top: 25px;
     color: var(--muted);
     font-size: 12px;
+    letter-spacing: 0.5px;
 }
 
-/* DASHBOARD */
+
+/* =========================================
+   DASHBOARD
+========================================= */
 
 .dashboard {
     display: flex;
     min-height: 100vh;
+    width: 100%;
 }
+
+
+/* =========================================
+   SIDEBAR - LEFT BLUE
+========================================= */
 
 .sidebar {
     width: 245px;
-    background: var(--dark-green);
+    min-width: 245px;
+    min-height: 100vh;
+
+    background: var(--blue);
     color: white;
+
     padding: 30px 20px;
+
     display: flex;
     flex-direction: column;
 }
+
+
+/* SIDEBAR BRAND */
 
 .brand-sidebar {
     color: white;
     margin: 0 10px 48px;
 }
 
+
+/* SIDEBAR LABEL */
+
 .side-label {
     color: #A9C4B8;
-    font-size: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
     margin: 0 10px 14px;
 }
 
+
+/* SIDEBAR LINKS */
+
 .side-link {
     color: #E6F0EA;
+
     padding: 13px 12px;
     border-radius: 9px;
     margin-bottom: 7px;
+
     display: block;
     background: transparent;
     border: 0;
+
     text-align: left;
     width: 100%;
+
+    font-size: 17px;
+    text-decoration: none;
+
+    transition: background 0.3s, color 0.3s;
 }
+
+
+/* SIDEBAR ACTIVE + HOVER */
 
 .side-link:hover,
 .side-link.active {
-    background: rgba(255,255,255,.13);
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
 }
+
+
+/* LOGOUT */
 
 .logout {
     margin-top: 16px;
 }
+
+
+/* =========================================
+   CONTENT AREA
+========================================= */
+
+.content-area {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--background);
+}
+
+
+/* =========================================
+   TOP SIDEBAR - GRAY
+========================================= */
+
+.top-sidebar {
+    width: 100%;
+    height: 70px;
+    min-height: 70px;
+
+    background: var(--top-gray);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 30px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* TOP LOGO */
+
+.top-sidebar-logo h2 {
+    margin: 0;
+    font-size: 22px;
+    color: var(--green);
+    letter-spacing: 2px;
+}
+
+
+/* TOP LINKS CONTAINER */
+
+.top-sidebar-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+
+/* TOP LINKS */
+
+.top-sidebar-links a {
+    text-decoration: none;
+    color: var(--dark-green);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.top-sidebar-links a:hover {
+    color: var(--muted-green);
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
 
 .main-content {
     flex: 1;
@@ -203,57 +525,104 @@ h2 {
     padding: 30px 40px;
 }
 
+
+/* =========================================
+   TOPBAR
+========================================= */
+
 .topbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     padding-bottom: 26px;
+    margin-bottom: 10px;
+
     border-bottom: 1px solid var(--border);
 }
+
+
+/* USER PILL */
 
 .user-pill {
     background: var(--light-green);
     color: var(--green);
+
     border-radius: 30px;
     padding: 9px 16px;
+
     font-size: 12px;
     font-weight: bold;
 }
+
+
+/* =========================================
+   PAGE HEADING
+========================================= */
 
 .page-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     gap: 20px;
+
     padding: 34px 0 28px;
 }
+
+
+/* =========================================
+   BUTTONS
+========================================= */
 
 .primary-btn,
 .secondary-btn {
     border: 0;
     border-radius: 9px;
+
     padding: 13px 18px;
+
     font-weight: bold;
     font-size: 13px;
+
+    transition: background 0.3s;
 }
 
+
+/* ORANGE PRIMARY BUTTON */
+
 .primary-btn {
-    background: var(--green);
+    background: var(--orange);
     color: white;
 }
 
 .primary-btn:hover {
-    background: var(--dark-green);
+    background: var(--orange-hover);
 }
+
+
+/* SECONDARY BUTTON */
 
 .secondary-btn {
     background: var(--light-green);
     color: var(--green);
 }
 
+.secondary-btn:hover {
+    background: #D2E7DC;
+}
+
+
+/* =========================================
+   SECTIONS
+========================================= */
+
 .section-block {
     margin: 12px 0 34px;
 }
+
+
+/* SECTION TITLE */
 
 .section-title {
     display: flex;
@@ -262,11 +631,19 @@ h2 {
     margin-bottom: 17px;
 }
 
+
+/* =========================================
+   TRIP GRID
+========================================= */
+
 .trip-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
     gap: 17px;
 }
+
+
+/* TRIP / REQUEST / PAYMENT / FORM CARDS */
 
 .trip-card,
 .request-card,
@@ -278,19 +655,30 @@ h2 {
     padding: 20px;
 }
 
+
+/* CARD TITLES */
+
 .trip-card h3,
 .request-card h3 {
     color: var(--dark-green);
     margin-bottom: 12px;
 }
 
+
+/* TRIP DETAILS */
+
 .trip-meta {
     display: grid;
     gap: 9px;
+
     color: var(--muted);
     font-size: 13px;
+
     margin: 14px 0;
 }
+
+
+/* AMOUNT */
 
 .amount {
     color: var(--green);
@@ -298,10 +686,18 @@ h2 {
     font-weight: 800;
 }
 
+
+/* =========================================
+   REQUESTS
+========================================= */
+
 .stack {
     display: grid;
     gap: 13px;
 }
+
+
+/* REQUEST TOP */
 
 .request-top {
     display: flex;
@@ -310,44 +706,73 @@ h2 {
     gap: 10px;
 }
 
+
+/* STATUS */
+
 .status {
     display: inline-block;
+
     border-radius: 30px;
     padding: 6px 10px;
+
     font-size: 11px;
     font-weight: bold;
+
     background: #F2EBD6;
     color: #80631C;
 }
+
+
+/* SUCCESS */
 
 .status.success {
     background: #E1F2E8;
     color: #286344;
 }
 
+
+/* DANGER */
+
 .status.danger {
     background: #F9E5E3;
     color: #9A3F37;
 }
 
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
 .empty-state {
     background: white;
+
     border: 1px dashed #B9CEC1;
     border-radius: 13px;
+
     padding: 25px;
+
     color: var(--muted);
     text-align: center;
 }
 
-/* FORMS */
+
+/* =========================================
+   FORMS
+========================================= */
 
 .form-panel {
     margin-bottom: 28px;
 }
 
+
+/* HIDDEN */
+
 .hidden {
     display: none !important;
 }
+
+
+/* FORM GRID */
 
 .form-grid {
     display: grid;
@@ -355,52 +780,91 @@ h2 {
     gap: 16px;
 }
 
+
+/* LABELS */
+
 .form-grid label {
     display: grid;
     gap: 8px;
+
     color: var(--dark-green);
     font-size: 13px;
     font-weight: bold;
 }
 
+
+/* INPUTS + TEXTAREA */
+
 .form-grid input,
 .form-grid textarea,
 .payment-input {
     width: 100%;
+
     padding: 12px;
+
     border: 1px solid var(--border);
     border-radius: 8px;
+
     outline: none;
     background: #FBFDFC;
+
+    color: var(--text);
 }
+
+
+/* FOCUS */
 
 .form-grid input:focus,
 .form-grid textarea:focus {
     border-color: var(--mint);
 }
 
+
+/* FULL WIDTH */
+
 .full {
     grid-column: 1 / -1;
 }
 
+
+/* FORM ACTIONS */
+
 .form-actions {
     display: flex;
     gap: 10px;
+    flex-wrap: wrap;
 }
+
+
+/* =========================================
+   ICON BUTTON
+========================================= */
 
 .icon-btn {
     border: 0;
+
     background: var(--light-green);
     color: var(--green);
+
     border-radius: 8px;
+
     width: 32px;
     height: 32px;
+
     font-size: 22px;
 }
+
+
+/* =========================================
+   PAYMENT CARD
+========================================= */
 
 .payment-card {
     max-width: 720px;
 }
+
+
+/* PAYMENT INFO */
 
 .payment-info {
     background: var(--light-green);
@@ -420,16 +884,25 @@ h2 {
     overflow-wrap: anywhere;
 }
 
+
+/* NOTICE */
+
 .notice {
     background: #FFF8E7;
     border: 1px solid #F0E2B8;
     color: #755C1C;
+
     border-radius: 9px;
     padding: 13px;
+
     font-size: 12px;
     line-height: 1.6;
+
     margin: 15px 0;
 }
+
+
+/* PAYMENT ACTIONS */
 
 .payment-actions {
     display: flex;
@@ -438,34 +911,90 @@ h2 {
     margin-top: 18px;
 }
 
+
+/* INLINE BUTTON */
+
 .inline-btn {
     display: inline-block;
     margin-top: 12px;
 }
 
+
+/* WORKER INFO */
+
+#workerInfoForm {
+    margin-top: 20px;
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
 @media (max-width: 800px) {
+
     .sidebar {
         width: 205px;
+        min-width: 205px;
     }
 
     .main-content {
         padding: 24px 18px;
     }
+
+    .top-sidebar {
+        padding: 0 18px;
+    }
+
+    .top-sidebar-links {
+        gap: 15px;
+    }
+
+    .role-card {
+        padding: 35px 25px;
+    }
+
+    .role-options {
+        gap: 15px;
+    }
+
+    .role-option {
+        padding: 22px 15px;
+    }
 }
 
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
 @media (max-width: 620px) {
+
+    /* DASHBOARD */
+
     .dashboard {
         display: block;
     }
 
+
+    /* LEFT SIDEBAR */
+
     .sidebar {
         width: 100%;
+        min-width: 0;
+        min-height: auto;
         padding: 15px;
     }
+
+
+    /* SIDEBAR BRAND */
 
     .brand-sidebar {
         margin: 0 8px 14px;
     }
+
+
+    /* SIDEBAR LINKS */
 
     .side-link {
         display: inline-block;
@@ -474,25 +1003,106 @@ h2 {
         font-size: 12px;
     }
 
-    .role-card {
-        padding: 25px 18px;
+
+    /* TOP SIDEBAR */
+
+    .top-sidebar {
+        height: auto;
+        min-height: 60px;
+
+        flex-wrap: wrap;
+        gap: 12px;
+
+        padding: 15px;
     }
+
+
+    /* TOP LINKS */
+
+    .top-sidebar-links {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+
+    /* MAIN CONTENT */
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+
+    /* ROLE PAGE */
+
+    .role-page {
+        padding: 25px 15px;
+    }
+
+    .role-page > .brand {
+        font-size: 25px;
+        margin-bottom: 20px;
+    }
+
+    .role-card {
+        padding: 28px 18px;
+        border-radius: 18px;
+    }
+
+    .role-card h1 {
+        font-size: 26px;
+    }
+
+
+    /* ROLE OPTIONS */
 
     .role-options {
         grid-template-columns: 1fr;
+        gap: 18px;
+        margin-top: 28px;
     }
+
+    .role-option {
+        min-height: 240px;
+    }
+
+
+    /* PAGE HEADING */
 
     .page-heading {
         align-items: flex-start;
         flex-direction: column;
     }
 
+
+    /* FORM GRID */
+
     .form-grid {
         grid-template-columns: 1fr;
     }
 
+
+    /* FULL RESET */
+
     .full {
         grid-column: auto;
     }
-}
 
+
+    /* FORM ACTIONS */
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+
+    /* FOOTER */
+
+    .footer-note {
+        margin-top: 20px;
+    }
+
+}
