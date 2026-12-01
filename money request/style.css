@@ -1,49 +1,67 @@
+/* =====================================================
+   UNIPEDIA - COMPLETE STYLESHEET
+   Home + Student + Worker + Dashboard
+===================================================== */
+
+
+/* =====================================================
+   1. DESIGN TOKENS
+===================================================== */
+
 :root {
+    --navy: #0C2C47;
     --green: #2D5652;
+    --yellow: #E2A54D;
+    --aqua: #97D3CD;
+    --cream: #EFEAE6;
+    --mint: #E4F2EA;
+    --white: #FFFFFF;
+
+    --background: var(--cream);
+    --text: var(--navy);
+    --muted: #506879;
+    --border: rgba(12, 44, 71, 0.12);
+
     --dark-green: #20433F;
-    --light-green: #E4F2EA;
-    --mint: #97D3CD;
+    --light-green: var(--mint);
     --muted-green: #829B90;
 
-    --background: white;
-    --white: #FFFFFF;
-    --text: #333333;
-    --muted: #718078;
-    --border: #DCE8E0;
+    --blue: var(--navy);
+    --dark-blue: #08243B;
 
-    /* New colors */
-    --blue: #0C2C47;
-    --blue-hover: #163D5D;
-    --blue-light: #EAF4FC;
-    --blue-border: #C6DDF0;
+    --radius-sm: 10px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
 
-    --orange: #E2A54D;
-    --orange-hover: #C98B32;
-    --top-gray: #F1F3F4;
+    --shadow-card: 0 1px 2px rgba(12, 44, 71, 0.05);
 }
 
-/* =========================================
-   RESET
-========================================= */
 
-* {
+/* =====================================================
+   2. GENERAL RESET
+===================================================== */
+
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, sans-serif;
+    font-family: "Inter", system-ui, -apple-system,
+                 "Segoe UI", Roboto, Arial, sans-serif;
+
     background: var(--background);
     color: var(--text);
-}
+    line-height: 1.55;
 
-button, input, textarea, select {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
+    -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -51,22 +69,48 @@ a {
     color: inherit;
 }
 
+button,
+input,
+textarea {
+    font-family: inherit;
+}
 
-/* =========================================
-   BRAND
-========================================= */
+button {
+    cursor: pointer;
+}
 
-.brand {
-    color: var(--green);
-    font-weight: 800;
-    letter-spacing: 2px;
-    font-size: 22px;
+h1, h2, h3, p {
+    margin: 0;
 }
 
 
-/* =========================================
-   ROLE PAGE - HOME
-========================================= */
+/* =====================================================
+   3. COMMON UTILITIES
+===================================================== */
+
+.hidden {
+    display: none !important;
+}
+
+.center {
+    text-align: center;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   4. HOME PAGE - ROLE SELECTION
+===================================================== */
+
+body[data-page="home"] {
+    background: var(--cream);
+    color: var(--navy);
+}
 
 .role-page {
     min-height: 100vh;
@@ -77,421 +121,355 @@ a {
     align-items: center;
     justify-content: center;
 
-    padding: 45px 20px;
+    padding: 45px 25px;
 
-    background:
-        radial-gradient(
-            circle at 5% 5%,
-            #D8ECFC 0,
-            transparent 28%
-        ),
-        radial-gradient(
-            circle at 95% 90%,
-            #DCEEFF 0,
-            transparent 30%
-        ),
-        #F5F9FD;
+    position: relative;
+    overflow: hidden;
 }
 
-.role-page > .brand {
-    margin-bottom: 28px;
+/* Decorative background */
+
+.role-page::before {
+    content: "";
+    position: absolute;
+
+    width: 380px;
+    height: 380px;
+
+    background: rgba(151, 211, 205, 0.22);
+    border-radius: 50%;
+
+    top: -180px;
+    right: -100px;
+
+    pointer-events: none;
+}
+
+.role-page::after {
+    content: "";
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    background: rgba(226, 165, 77, 0.12);
+    border-radius: 50%;
+
+    bottom: -160px;
+    left: -100px;
+
+    pointer-events: none;
+}
+
+/* Brand */
+
+.role-page .brand {
+    color: var(--navy);
 
     font-size: 30px;
     font-weight: 900;
-    letter-spacing: 4px;
-    color: var(--blue);
+    letter-spacing: 3px;
+
+    margin-bottom: 35px;
+
+    position: relative;
+    z-index: 1;
 }
 
-
-/* ROLE CARD */
+/* Role card */
 
 .role-card {
-    width: min(850px, 100%);
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 850px;
 
     background: var(--white);
 
-    padding: 45px;
+    padding: 55px 45px;
 
-    border: 1px solid #D9E8F5;
-    border-radius: 24px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
 
-    box-shadow:
-        0 15px 45px rgba(12, 44, 71, 0.08);
+    box-shadow: 0 15px 45px rgba(12, 44, 71, 0.08);
+
+    text-align: center;
 }
 
+/* Eyebrow */
 
-/* EYEBROW */
-
-.eyebrow {
+.role-card .eyebrow {
     display: inline-block;
 
-    color: var(--blue);
-    background: var(--blue-light);
+    color: var(--green);
+    background: var(--mint);
 
-    padding: 9px 16px;
+    padding: 7px 16px;
     border-radius: 30px;
 
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 2px;
 
-    margin-bottom: 20px;
+    margin-bottom: 22px;
 }
 
+/* Heading */
 
-/* HEADINGS */
+.role-card h1 {
+    color: var(--navy);
 
-h1 {
-    color: var(--blue);
-    font-size: 36px;
-    font-weight: 800;
-    margin-bottom: 12px;
+    font-size: clamp(30px, 5vw, 43px);
+    font-weight: 850;
+    letter-spacing: -1px;
+
+    margin-bottom: 14px;
 }
 
-h2 {
-    color: var(--dark-green);
-    font-size: 21px;
+/* Description */
+
+.role-card .muted {
+    color: #647887;
+    font-size: 16px;
+    line-height: 1.7;
 }
 
-.center {
-    text-align: center;
-}
-
-.muted {
-    color: var(--muted);
-    line-height: 1.6;
-}
-
-.small {
-    font-size: 12px;
-}
-
-.role-card > h1,
-.role-card > .muted {
-    text-align: center;
-}
-
-
-/* ROLE OPTIONS */
+/* Role options */
 
 .role-options {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
     gap: 22px;
-    margin-top: 38px;
+    margin-top: 42px;
 }
 
-
-/* ROLE BUTTON CARD */
+/* Role buttons */
 
 .role-option {
     position: relative;
-    overflow: hidden;
 
-    min-height: 260px;
+    min-height: 230px;
+    padding: 30px 22px;
 
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
 
-    text-align: center;
-    gap: 14px;
+    gap: 13px;
 
-    padding: 28px 22px;
+    background: var(--white);
+    color: var(--navy);
 
-    background: #FFFFFF;
+    border: 2px solid #E7ECEC;
+    border-radius: 17px;
 
-    border: 1.5px solid var(--blue-border);
-    border-radius: 20px;
+    cursor: pointer;
 
-    color: var(--blue);
-
-    transition:
-        transform 0.3s,
-        box-shadow 0.3s,
-        border-color 0.3s,
-        background 0.3s;
+    transition: transform 0.25s ease,
+                border-color 0.25s ease,
+                background 0.25s ease,
+                box-shadow 0.25s ease;
 }
-
-
-/* DECORATIVE CIRCLE */
-
-.role-option::before {
-    content: "";
-
-    position: absolute;
-
-    width: 170px;
-    height: 170px;
-
-    background: #F0F7FD;
-    border-radius: 50%;
-
-    top: -85px;
-    left: -85px;
-
-    transition: transform 0.4s;
-}
-
-
-/* BOTTOM DECORATION */
-
-.role-option::after {
-    content: "";
-
-    position: absolute;
-
-    width: 180px;
-    height: 90px;
-
-    background: #E6F3FC;
-    border-radius: 50%;
-
-    bottom: -65px;
-    right: -65px;
-}
-
-
-/* ROLE CARD HOVER */
 
 .role-option:hover {
-    transform: translateY(-7px);
+    transform: translateY(-6px);
 
-    border-color: #83BCE9;
+    border-color: var(--aqua);
+    background: #F7FCF9;
 
-    box-shadow:
-        0 15px 30px rgba(12, 44, 71, 0.10);
-
-    background: #FCFEFF;
+    box-shadow: 0 12px 25px rgba(12, 44, 71, 0.09);
 }
 
-.role-option:hover::before {
-    transform: scale(1.2);
-}
-
-
-/* ROLE ICON */
+/* Role icon */
 
 .role-icon {
-    position: relative;
-    z-index: 1;
-
-    width: 75px;
-    height: 75px;
+    width: 65px;
+    height: 65px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    background: var(--blue-light);
-    border-radius: 50%;
+    background: var(--mint);
+    border-radius: 18px;
 
-    font-size: 36px;
+    font-size: 32px;
+    margin-bottom: 5px;
 }
 
-
-/* ROLE TITLE */
+/* Role title */
 
 .role-option strong {
-    position: relative;
-    z-index: 1;
+    color: var(--navy);
 
-    color: var(--blue);
-
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 800;
 }
 
-
-/* ROLE DESCRIPTION */
+/* Role description */
 
 .role-option small {
-    position: relative;
-    z-index: 1;
-
-    color: var(--muted);
-
+    color: #647887;
     font-size: 14px;
 }
 
-
-/* ROLE LINK - ORANGE */
+/* Continue link */
 
 .role-link {
-    position: relative;
-    z-index: 2;
+    margin-top: 10px;
 
-    display: inline-block;
-
-    margin-top: 8px;
-
-    background: var(--orange);
-    color: white;
-
-    padding: 13px 22px;
-
-    border-radius: 30px;
+    color: var(--green);
 
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 750;
 
-    transition:
-        background 0.3s,
-        transform 0.3s;
+    transition: color 0.2s ease;
 }
 
 .role-option:hover .role-link {
-    background: var(--orange-hover);
-    transform: scale(1.03);
+    color: var(--navy);
+}
+
+.role-option:focus-visible {
+    outline: 3px solid var(--aqua);
+    outline-offset: 4px;
 }
 
 
-/* FOOTER */
-
-.footer-note {
-    margin-top: 25px;
-    color: var(--muted);
-    font-size: 12px;
-    letter-spacing: 0.5px;
-}
-
-
-/* =========================================
-   DASHBOARD
-========================================= */
+/* =====================================================
+   5. DASHBOARD LAYOUT
+===================================================== */
 
 .dashboard {
     display: flex;
     min-height: 100vh;
-    width: 100%;
 }
 
 
-/* =========================================
-   SIDEBAR - LEFT BLUE
-========================================= */
+/* =====================================================
+   6. LEFT SIDEBAR
+===================================================== */
 
 .sidebar {
     width: 245px;
     min-width: 245px;
     min-height: 100vh;
 
-    background: var(--blue);
-    color: white;
+    background: var(--navy);
+    color: var(--white);
 
-    padding: 30px 20px;
+    padding: 38px 20px;
 
     display: flex;
     flex-direction: column;
 }
 
-
-/* SIDEBAR BRAND */
+/* Sidebar brand */
 
 .brand-sidebar {
-    color: white;
-    margin: 0 10px 48px;
+    color: var(--white);
+
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    margin: 0 10px 65px;
 }
 
-
-/* SIDEBAR LABEL */
+/* Sidebar label */
 
 .side-label {
-    color: #A9C4B8;
-    font-size: 20px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    margin: 0 10px 14px;
+    color: var(--aqua);
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    margin: 0 10px 25px;
 }
 
-
-/* SIDEBAR LINKS */
+/* Sidebar links */
 
 .side-link {
-    color: #E6F0EA;
+    color: rgba(255, 255, 255, 0.78);
 
-    padding: 13px 12px;
-    border-radius: 9px;
-    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
 
-    display: block;
-    background: transparent;
-    border: 0;
-
-    text-align: left;
     width: 100%;
+    padding: 12px 14px;
 
-    font-size: 17px;
-    text-decoration: none;
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
 
-    transition: background 0.3s, color 0.3s;
+    font-size: 14px;
+    font-weight: 500;
+
+    background: transparent;
+    border: 1px solid transparent;
+
+    transition: background 0.15s,
+                color 0.15s,
+                border-color 0.15s;
 }
 
+.side-link:hover {
+    background: rgba(255, 255, 255, 0.09);
+    color: var(--white);
+}
 
-/* SIDEBAR ACTIVE + HOVER */
-
-.side-link:hover,
 .side-link.active {
-    background: rgba(255, 255, 255, 0.15);
-    color: white;
+    background: var(--yellow);
+    color: var(--navy);
+
+    font-weight: 700;
+}
+
+.side-link.active:hover {
+    background: #EAC06F;
+    color: var(--navy);
+}
+
+.side-link.logout {
+    margin-top: 12px;
 }
 
 
-/* LOGOUT */
-
-.logout {
-    margin-top: 16px;
-}
-
-
-/* =========================================
-   CONTENT AREA
-========================================= */
+/* =====================================================
+   7. CONTENT AREA
+===================================================== */
 
 .content-area {
     flex: 1;
     min-width: 0;
-
-    display: flex;
-    flex-direction: column;
-
-    background: var(--background);
 }
 
 
-/* =========================================
-   TOP SIDEBAR - GRAY
-========================================= */
+/* =====================================================
+   8. TOP NAVIGATION
+===================================================== */
 
 .top-sidebar {
-    width: 100%;
-    height: 70px;
-    min-height: 70px;
-
-    background: var(--top-gray);
-
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    padding: 0 30px;
+    padding: 20px 35px;
 
+    background: var(--white);
     border-bottom: 1px solid var(--border);
 }
 
-
-/* TOP LOGO */
-
 .top-sidebar-logo h2 {
-    margin: 0;
+    color: var(--navy);
+
     font-size: 22px;
-    color: var(--green);
-    letter-spacing: 2px;
+    font-weight: 800;
+    letter-spacing: 1px;
 }
-
-
-/* TOP LINKS CONTAINER */
 
 .top-sidebar-links {
     display: flex;
@@ -499,610 +477,532 @@ h2 {
     gap: 25px;
 }
 
-
-/* TOP LINKS */
-
 .top-sidebar-links a {
-    text-decoration: none;
-    color: var(--dark-green);
+    color: var(--muted);
+
     font-size: 14px;
-    font-weight: 600;
-    transition: 0.3s;
+    font-weight: 500;
+
+    transition: color 0.15s;
 }
 
 .top-sidebar-links a:hover {
-    color: var(--muted-green);
+    color: var(--green);
 }
 
 
-/* =========================================
-   MAIN CONTENT
-========================================= */
+/* =====================================================
+   9. MAIN CONTENT
+===================================================== */
 
 .main-content {
-    flex: 1;
-    min-width: 0;
-    padding: 30px 40px;
+    padding: 35px;
 }
 
 
-/* =========================================
-   TOPBAR
-========================================= */
+/* =====================================================
+   10. TOPBAR
+===================================================== */
 
 .topbar {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: flex-end;
 
-    padding-bottom: 26px;
-    margin-bottom: 10px;
-
-    border-bottom: 1px solid var(--border);
+    margin-bottom: 30px;
 }
-
-
-/* USER PILL */
 
 .user-pill {
-    background: var(--light-green);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 7px 14px;
+
+    background: var(--mint);
     color: var(--green);
 
-    border-radius: 30px;
-    padding: 9px 16px;
+    border: 1px solid rgba(45, 86, 82, 0.15);
+    border-radius: 999px;
 
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 600;
 }
 
 
-/* =========================================
-   PAGE HEADING
-========================================= */
+/* =====================================================
+   11. PAGE HEADING
+===================================================== */
 
 .page-heading {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
 
     gap: 20px;
-
-    padding: 34px 0 28px;
+    margin-bottom: 35px;
 }
 
-
-/* =========================================
-   BUTTONS
-========================================= */
-
-.primary-btn,
-.secondary-btn {
-    border: 0;
-    border-radius: 9px;
-
-    padding: 13px 18px;
-
-    font-weight: bold;
-    font-size: 13px;
-
-    transition: background 0.3s;
-}
-
-
-/* ORANGE PRIMARY BUTTON */
-
-.primary-btn {
-    background: var(--orange);
-    color: white;
-}
-
-.primary-btn:hover {
-    background: var(--orange-hover);
-}
-
-
-/* SECONDARY BUTTON */
-
-.secondary-btn {
-    background: var(--light-green);
+.eyebrow {
     color: var(--green);
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 8px;
 }
 
-.secondary-btn:hover {
-    background: #D2E7DC;
+.page-heading h1 {
+    color: var(--navy);
+
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+
+    margin-bottom: 10px;
 }
 
 
-/* =========================================
-   SECTIONS
-========================================= */
+/* =====================================================
+   12. SECTION BLOCKS
+===================================================== */
 
 .section-block {
-    margin: 12px 0 34px;
+    background: var(--white);
+
+    padding: 24px;
+    margin-bottom: 24px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-card);
 }
 
+.section-block h2 {
+    color: var(--navy);
 
-/* SECTION TITLE */
+    font-size: 19px;
+    font-weight: 700;
+
+    margin-bottom: 18px;
+}
 
 .section-title {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 17px;
+
+    margin-bottom: 20px;
+}
+
+.section-title h2 {
+    margin-bottom: 0;
 }
 
 
-/* =========================================
-   TRIP GRID
-========================================= */
+/* =====================================================
+   13. TRIP GRID
+===================================================== */
 
 .trip-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-    gap: 17px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
 }
 
 
-/* TRIP / REQUEST / PAYMENT / FORM CARDS */
-
-.trip-card,
-.request-card,
-.payment-card,
-.form-panel {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px;
-}
-
-
-/* CARD TITLES */
-
-.trip-card h3,
-.request-card h3 {
-    color: var(--dark-green);
-    margin-bottom: 12px;
-}
-
-
-/* TRIP DETAILS */
-
-.trip-meta {
-    display: grid;
-    gap: 9px;
-
-    color: var(--muted);
-    font-size: 13px;
-
-    margin: 14px 0;
-}
-
-
-/* AMOUNT */
-
-.amount {
-    color: var(--green);
-    font-size: 21px;
-    font-weight: 800;
-}
-
-
-/* =========================================
-   REQUESTS
-========================================= */
+/* =====================================================
+   14. STACK
+===================================================== */
 
 .stack {
-    display: grid;
-    gap: 13px;
-}
-
-
-/* REQUEST TOP */
-
-.request-top {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
+    flex-direction: column;
+    gap: 15px;
 }
 
 
-/* STATUS */
-
-.status {
-    display: inline-block;
-
-    border-radius: 30px;
-    padding: 6px 10px;
-
-    font-size: 11px;
-    font-weight: bold;
-
-    background: #F2EBD6;
-    color: #80631C;
-}
-
-
-/* SUCCESS */
-
-.status.success {
-    background: #E1F2E8;
-    color: #286344;
-}
-
-
-/* DANGER */
-
-.status.danger {
-    background: #F9E5E3;
-    color: #9A3F37;
-}
-
-
-/* =========================================
-   EMPTY STATE
-========================================= */
-
-.empty-state {
-    background: white;
-
-    border: 1px dashed #B9CEC1;
-    border-radius: 13px;
-
-    padding: 25px;
-
-    color: var(--muted);
-    text-align: center;
-}
-
-
-/* =========================================
-   FORMS
-========================================= */
-
-.form-panel {
-    margin-bottom: 28px;
-}
-
-
-/* HIDDEN */
-
-.hidden {
-    display: none !important;
-}
-
-
-/* FORM GRID */
+/* =====================================================
+   15. FORMS
+===================================================== */
 
 .form-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
 }
-
-
-/* LABELS */
 
 .form-grid label {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 8px;
 
-    color: var(--dark-green);
-    font-size: 13px;
-    font-weight: bold;
+    color: var(--navy);
+
+    font-size: 14px;
+    font-weight: 600;
 }
-
-
-/* INPUTS + TEXTAREA */
 
 .form-grid input,
-.form-grid textarea,
-.payment-input {
+.form-grid textarea {
     width: 100%;
 
-    padding: 12px;
+    padding: 12px 14px;
 
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    background: var(--white);
+    color: var(--navy);
+
+    border: 1px solid rgba(12, 44, 71, 0.22);
+    border-radius: var(--radius-sm);
 
     outline: none;
-    background: #FBFDFC;
 
-    color: var(--text);
+    font-size: 14px;
+
+    transition: border-color 0.15s,
+                box-shadow 0.15s;
 }
 
-
-/* FOCUS */
+.form-grid input::placeholder,
+.form-grid textarea::placeholder {
+    color: #8999A5;
+}
 
 .form-grid input:focus,
 .form-grid textarea:focus {
-    border-color: var(--mint);
+    border-color: var(--green);
+
+    box-shadow: 0 0 0 3px rgba(151, 211, 205, 0.3);
 }
 
+.form-grid textarea {
+    min-height: 120px;
+    resize: vertical;
+}
 
-/* FULL WIDTH */
-
-.full {
+.form-grid .full {
     grid-column: 1 / -1;
 }
 
 
-/* FORM ACTIONS */
+/* =====================================================
+   16. BUTTONS
+===================================================== */
+
+.primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 18px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+
+    background: var(--yellow);
+    color: var(--navy);
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+
+    transition: background 0.15s,
+                border-color 0.15s,
+                color 0.15s;
+}
+
+.primary-btn:hover {
+    background: #D39A3F;
+    color: var(--navy);
+}
+
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 18px;
+
+    background: var(--white);
+    color: var(--navy);
+
+    border: 1px solid rgba(12, 44, 71, 0.22);
+    border-radius: var(--radius-sm);
+
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+
+    transition: background 0.15s,
+                border-color 0.15s;
+}
+
+.secondary-btn:hover {
+    background: var(--mint);
+}
+
+.icon-btn {
+    display: inline-grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    background: var(--white);
+    color: var(--navy);
+
+    font-size: 22px;
+
+    transition: background 0.15s;
+}
+
+.icon-btn:hover {
+    background: var(--mint);
+}
+
+
+/* =====================================================
+   17. FORM PANEL
+===================================================== */
+
+.form-panel {
+    background: var(--white);
+
+    padding: 24px;
+    margin-bottom: 24px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-card);
+}
 
 .form-actions {
     display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
 }
 
 
-/* =========================================
-   ICON BUTTON
-========================================= */
+/* =====================================================
+   18. MESSAGES
+===================================================== */
 
-.icon-btn {
-    border: 0;
+#workerInfoMessage {
+    margin-top: 15px;
 
-    background: var(--light-green);
     color: var(--green);
-
-    border-radius: 8px;
-
-    width: 32px;
-    height: 32px;
-
-    font-size: 22px;
+    font-size: 14px;
 }
 
 
-/* =========================================
-   PAYMENT CARD
-========================================= */
+/* =====================================================
+   19. TABLETS
+===================================================== */
 
-.payment-card {
-    max-width: 720px;
-}
-
-
-/* PAYMENT INFO */
-
-.payment-info {
-    background: var(--light-green);
-    padding: 17px;
-    border-radius: 10px;
-    margin: 15px 0;
-}
-
-.payment-info p {
-    color: var(--muted);
-    font-size: 12px;
-    margin-bottom: 5px;
-}
-
-.payment-info strong {
-    color: var(--dark-green);
-    overflow-wrap: anywhere;
-}
-
-
-/* NOTICE */
-
-.notice {
-    background: #FFF8E7;
-    border: 1px solid #F0E2B8;
-    color: #755C1C;
-
-    border-radius: 9px;
-    padding: 13px;
-
-    font-size: 12px;
-    line-height: 1.6;
-
-    margin: 15px 0;
-}
-
-
-/* PAYMENT ACTIONS */
-
-.payment-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 18px;
-}
-
-
-/* INLINE BUTTON */
-
-.inline-btn {
-    display: inline-block;
-    margin-top: 12px;
-}
-
-
-/* WORKER INFO */
-
-#workerInfoForm {
-    margin-top: 20px;
-}
-
-
-/* =========================================
-   RESPONSIVE - TABLET
-========================================= */
-
-@media (max-width: 800px) {
+@media (max-width: 900px) {
 
     .sidebar {
-        width: 205px;
-        min-width: 205px;
+        width: 210px;
+        min-width: 210px;
+        padding: 30px 15px;
     }
 
     .main-content {
-        padding: 24px 18px;
+        padding: 25px;
     }
 
-    .top-sidebar {
-        padding: 0 18px;
+    .trip-grid {
+        grid-template-columns: 1fr;
     }
 
-    .top-sidebar-links {
-        gap: 15px;
+    .page-heading h1 {
+        font-size: 27px;
     }
 
     .role-card {
-        padding: 35px 25px;
+        max-width: 750px;
+        padding: 45px 30px;
     }
 
-    .role-options {
-        gap: 15px;
-    }
-
-    .role-option {
-        padding: 22px 15px;
-    }
 }
 
 
-/* =========================================
-   RESPONSIVE - MOBILE
-========================================= */
+/* =====================================================
+   20. MOBILE
+===================================================== */
 
 @media (max-width: 620px) {
 
-    /* DASHBOARD */
+    /* Dashboard */
 
     .dashboard {
-        display: block;
-    }
-
-
-    /* LEFT SIDEBAR */
-
-    .sidebar {
-        width: 100%;
-        min-width: 0;
-        min-height: auto;
-        padding: 15px;
-    }
-
-
-    /* SIDEBAR BRAND */
-
-    .brand-sidebar {
-        margin: 0 8px 14px;
-    }
-
-
-    /* SIDEBAR LINKS */
-
-    .side-link {
-        display: inline-block;
-        width: auto;
-        padding: 9px;
-        font-size: 12px;
-    }
-
-
-    /* TOP SIDEBAR */
-
-    .top-sidebar {
-        height: auto;
-        min-height: 60px;
-
-        flex-wrap: wrap;
-        gap: 12px;
-
-        padding: 15px;
-    }
-
-
-    /* TOP LINKS */
-
-    .top-sidebar-links {
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-
-
-    /* MAIN CONTENT */
-
-    .main-content {
-        padding: 20px 15px;
-    }
-
-
-    /* ROLE PAGE */
-
-    .role-page {
-        padding: 25px 15px;
-    }
-
-    .role-page > .brand {
-        font-size: 25px;
-        margin-bottom: 20px;
-    }
-
-    .role-card {
-        padding: 28px 18px;
-        border-radius: 18px;
-    }
-
-    .role-card h1 {
-        font-size: 26px;
-    }
-
-
-    /* ROLE OPTIONS */
-
-    .role-options {
-        grid-template-columns: 1fr;
-        gap: 18px;
-        margin-top: 28px;
-    }
-
-    .role-option {
-        min-height: 240px;
-    }
-
-
-    /* PAGE HEADING */
-
-    .page-heading {
-        align-items: flex-start;
         flex-direction: column;
     }
 
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+        min-height: auto;
 
-    /* FORM GRID */
+        padding: 20px 15px;
+    }
+
+    .brand-sidebar {
+        margin: 0 8px 20px;
+        font-size: 23px;
+    }
+
+    .side-label {
+        margin: 0 8px 12px;
+
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .side-link {
+        display: inline-flex;
+        width: auto;
+
+        padding: 10px 13px;
+        margin: 3px;
+
+        font-size: 13px;
+    }
+
+    .side-link.logout {
+        margin-top: 5px;
+    }
+
+    .top-sidebar {
+        padding: 15px 20px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .top-sidebar-logo h2 {
+        font-size: 19px;
+    }
+
+    .top-sidebar-links {
+        gap: 15px;
+    }
+
+    .top-sidebar-links a {
+        font-size: 13px;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .page-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .page-heading h1 {
+        font-size: 24px;
+    }
+
+    .section-block {
+        padding: 18px;
+    }
 
     .form-grid {
         grid-template-columns: 1fr;
     }
 
-
-    /* FULL RESET */
-
-    .full {
+    .form-grid .full {
         grid-column: auto;
     }
 
-
-    /* FORM ACTIONS */
-
     .form-actions {
         flex-direction: column;
+        align-items: stretch;
     }
 
     .form-actions button {
         width: 100%;
     }
 
+    /* Home page */
 
-    /* FOOTER */
+    .role-page {
+        padding: 30px 18px;
+    }
 
-    .footer-note {
-        margin-top: 20px;
+    .role-page .brand {
+        font-size: 25px;
+        margin-bottom: 25px;
+    }
+
+    .role-card {
+        padding: 35px 20px;
+        border-radius: 18px;
+    }
+
+    .role-card h1 {
+        font-size: 28px;
+    }
+
+    .role-card .muted {
+        font-size: 14px;
+    }
+
+    .role-options {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 30px;
+    }
+
+    .role-option {
+        min-height: 195px;
+        padding: 25px 18px;
+    }
+
+}
+
+
+/* =====================================================
+   21. SMALL MOBILE
+===================================================== */
+
+@media (max-width: 360px) {
+
+    .role-card {
+        padding: 28px 15px;
+    }
+
+    .role-card h1 {
+        font-size: 25px;
+    }
+
+    .role-option strong {
+        font-size: 19px;
+    }
+
+}
+
+
+/* =====================================================
+   22. ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
     }
 
 }
