@@ -6,6 +6,14 @@ const UNIPEDIA_DATA = {
     block: "Block B",
     room: "Room 204"
   },
+
+  // Admin accounts (front-end demo only; replaced by the database later)
+  admins: [
+    { name: "Unipedia Team", email: "admin@ensia.edu.dz", password: "admin12345" }
+  ],
+  // Where a successful admin sign-in goes. Change this ONE line once the admin dashboard exists.
+  adminDashboardUrl: "../adminDashboard/adminDashboard.html",
+
   fixitReports: [
     {
       id: "FX-101",
