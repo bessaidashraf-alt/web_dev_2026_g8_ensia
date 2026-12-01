@@ -11,7 +11,7 @@
     <a href="../../hoome/abdullah-Dashboard/abdullah-dashboard.html">Unipedia</a>
     <nav aria-label="Main navigation">
       <ul>
-        <li><a href="../../fixit/student-reports.html">Fix It</a></li>
+        <li><a href="../../malak-pages-11-30/fixit-entry">Fix It</a></li>
         <li><a href="../../money request/Index.html">Money Request</a></li>
         <li><a href="browse-skills.html" aria-current="page">Skills Exchange</a></li>
         <li><a href="../../hoome/signup/signup.html">Sign out</a></li>
@@ -40,7 +40,7 @@
           <th scope="col">Actions</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody id="my-skills-list"></tbody>
         <tr>
           <th scope="row">Python for beginners</th>
           <td>Teach</td>
@@ -71,7 +71,7 @@
     </table>
 
     <!-- Empty state -->
-    <section aria-label="No listings yet">
+    <section id="no-my-skills" aria-label="No listings yet" hidden></section>
       <h2>You have no listings yet</h2>
       <p>Publish a skill you can teach or want to learn so others can find you.</p>
       <a href="listing-form.html">Create your first listing</a>
@@ -81,6 +81,7 @@
     <p>Unipedia records requests and sessions. Share only what you are comfortable sharing, and meet in public places.</p>
 
   </footer>
+  <script src="../js/data.js"></script>
   <script src="../js/skills-exchange.js"></script>
 </body>
 </html>

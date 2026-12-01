@@ -11,7 +11,7 @@
     <a href="../../hoome/abdullah-Dashboard/abdullah-dashboard.html">Unipedia</a>
     <nav aria-label="Main navigation">
       <ul>
-        <li><a href="../../fixit/student-reports.html">Fix It</a></li>
+        <li><a href="../../malak-pages-11-30/fixit-entry">Fix It</a></li>
         <li><a href="../../money request/Index.html">Money Request</a></li>
         <li><a href="browse-skills.html" aria-current="page">Skills Exchange</a></li>
         <li><a href="../../hoome/signup/signup.html">Sign out</a></li>
@@ -56,9 +56,9 @@
       <a href="browse-skills.html">Clear filters</a>
     </form>
 
-    <p>Showing 3 active listings</p>
+    <p id="listings-count">Showing listings</p>
 
-    <section aria-label="Skill listings">
+    <section id="skill-listings" aria-label="Skill listings"></section>
       <article>
         <h2><a href="skill-profile.html">Python for beginners</a></h2>
         <p><strong>Teach</strong> · Technology · Beginner</p>
@@ -83,7 +83,7 @@
     </section>
 
     <!-- Empty state (shown when no listing matches) -->
-    <section aria-label="No results">
+    <section id="no-results" aria-label="No results" hidden></section>
       <h2>No listings match your search</h2>
       <p>Try different words or clear the filters, or publish your own listing.</p>
       <a href="listing-form.html">Create a listing</a>
@@ -97,6 +97,7 @@
     <p>Unipedia records requests and sessions. Share only what you are comfortable sharing, and meet in public places.</p>
 
   </footer>
+  <script src="../js/data.js"></script>
   <script src="../js/skills-exchange.js"></script>
 </body>
 </html>
