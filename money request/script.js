@@ -42,6 +42,7 @@ function isValidDate(date) {
 // Safe HTML output
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, function(char) {
+
         const entities = {
             "&": "&amp;",
             "<": "&lt;",
@@ -102,6 +103,72 @@ if (document.body.dataset.page === "worker") {
     let receivedRequests = document.getElementById("receivedRequests");
 
 
+    // =========================================
+    // WORKER INFORMATION VALIDATION
+    // =========================================
+
+    let workerInfoForm = document.getElementById("workerInfoForm");
+
+    workerInfoForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let residenceInput = document.getElementById("workerResidence");
+        let phoneInput = document.getElementById("workerPhone");
+        let workerIdInput = document.getElementById("workerId");
+
+        let message = document.getElementById("workerInfoMessage");
+
+        let residence = residenceInput.value.trim();
+        let phone = phoneInput.value.trim();
+        let workerId = workerIdInput.value.trim();
+
+        message.textContent = "";
+
+        // RESIDENCE VALIDATION
+
+        if (isEmpty(residence)) {
+            alert("Please enter your residence.");
+            residenceInput.focus();
+            return;
+        }
+
+        if (residence.length < 2 || residence.length > 100) {
+            alert("Residence must contain between 2 and 100 characters.");
+            residenceInput.focus();
+            return;
+        }
+
+        // PHONE NUMBER VALIDATION
+
+        if (!/^[0-9]{10}$/.test(phone)) {
+            alert("Phone number must contain exactly 10 digits.");
+            phoneInput.focus();
+            return;
+        }
+
+        // WORKER ID VALIDATION
+
+        if (isEmpty(workerId)) {
+            alert("Please enter your Worker ID.");
+            workerIdInput.focus();
+            return;
+        }
+
+        if (!/^[A-Za-z0-9]{3,20}$/.test(workerId)) {
+            alert("Worker ID must contain 3 to 20 letters or numbers only.");
+            workerIdInput.focus();
+            return;
+        }
+
+        // SUCCESS MESSAGE
+
+        message.textContent = "Worker information saved successfully!";
+        message.style.color = "green";
+
+    });
+
+
     // OPEN FORM
 
     openTripForm.addEventListener("click", function() {
@@ -114,7 +181,6 @@ if (document.body.dataset.page === "worker") {
     closeTripForm.addEventListener("click", function() {
         tripFormPanel.classList.add("hidden");
     });
-
 
     cancelTripForm.addEventListener("click", function() {
         tripFormPanel.classList.add("hidden");
@@ -140,6 +206,7 @@ if (document.body.dataset.page === "worker") {
         let amountValue = amountInput.value;
         let notes = notesInput.value.trim();
 
+
         // LOCATION VALIDATION
 
         if (isEmpty(location)) {
@@ -153,6 +220,7 @@ if (document.body.dataset.page === "worker") {
             locationInput.focus();
             return;
         }
+
 
         // DATE VALIDATION
 
@@ -168,6 +236,7 @@ if (document.body.dataset.page === "worker") {
             return;
         }
 
+
         // TIME VALIDATION
 
         if (!time) {
@@ -175,6 +244,7 @@ if (document.body.dataset.page === "worker") {
             timeInput.focus();
             return;
         }
+
 
         // AMOUNT VALIDATION
 
@@ -192,6 +262,7 @@ if (document.body.dataset.page === "worker") {
             return;
         }
 
+
         // NOTES VALIDATION
 
         if (notes.length > 500) {
@@ -199,6 +270,7 @@ if (document.body.dataset.page === "worker") {
             notesInput.focus();
             return;
         }
+
 
         // CREATE TRIP
 
@@ -426,7 +498,6 @@ if (document.body.dataset.page === "worker") {
 }
 
 
-
 /* =========================================
    STUDENT PAGE
 ========================================= */
@@ -435,6 +506,16 @@ if (document.body.dataset.page === "student") {
 
     let availableTrips = document.getElementById("availableTrips");
     let studentRequests = document.getElementById("studentRequests");
+
+    // REQUEST TRIP FORM ELEMENTS
+
+    let requestTripPanel = document.getElementById("requestTripPanel");
+    let studentRequestForm = document.getElementById("studentRequestForm");
+    let requestedAmountInput = document.getElementById("requestedAmount");
+    let requestTripMessage = document.getElementById("requestTripMessage");
+    let cancelRequestTrip = document.getElementById("cancelRequestTrip");
+
+    let selectedTripId = null;
 
 
     // DISPLAY AVAILABLE TRIPS
@@ -486,7 +567,7 @@ if (document.body.dataset.page === "student") {
     }
 
 
-    // STUDENT REQUESTS TRIP WITH VALIDATION
+    // STUDENT OPENS REQUEST FORM
 
     window.studentRequestTrip = function(tripId) {
 
@@ -504,6 +585,7 @@ if (document.body.dataset.page === "student") {
             return;
         }
 
+
         // PREVENT DUPLICATE REQUESTS
 
         let existingRequest = requests.find(function(req) {
@@ -515,47 +597,95 @@ if (document.body.dataset.page === "student") {
             return;
         }
 
-        // GET AMOUNT
 
-        let amountInput = prompt("How much money do you need?");
+        // SAVE SELECTED TRIP
 
-        // CANCEL VALIDATION
+        selectedTripId = tripId;
 
-        if (amountInput === null) {
+
+        // RESET FORM
+
+        studentRequestForm.reset();
+        requestTripMessage.textContent = "";
+
+
+        // SHOW FORM
+
+        requestTripPanel.classList.remove("hidden");
+
+        requestedAmountInput.focus();
+
+    };
+
+
+    // SUBMIT STUDENT REQUEST FORM
+
+    studentRequestForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let trip = trips.find(function(t) {
+            return t.id === selectedTripId;
+        });
+
+        if (!trip) {
+            alert("Trip not found.");
             return;
         }
 
-        // EMPTY VALIDATION
-
-        if (isEmpty(amountInput)) {
-            alert("Amount cannot be empty.");
+        if (trip.status !== "available") {
+            alert("This trip is no longer available.");
             return;
         }
 
-        // NUMBER VALIDATION
 
-        if (!isValidAmount(amountInput)) {
+        // AMOUNT VALIDATION
+
+        let amountValue = requestedAmountInput.value.trim();
+
+        if (isEmpty(amountValue)) {
+            alert("Please enter the requested amount.");
+            requestedAmountInput.focus();
+            return;
+        }
+
+        if (!isValidAmount(amountValue)) {
             alert("Please enter a valid positive amount.");
+            requestedAmountInput.focus();
             return;
         }
 
-        let amount = Number(amountInput);
-
-        // WHOLE NUMBER VALIDATION
+        let amount = Number(amountValue);
 
         if (!Number.isSafeInteger(amount)) {
             alert("Amount must be a whole number.");
+            requestedAmountInput.focus();
             return;
         }
+
 
         // MAXIMUM AMOUNT VALIDATION
 
         if (amount > trip.amount) {
             alert("Amount cannot exceed " + trip.amount + " DA.");
+            requestedAmountInput.focus();
             return;
         }
 
-        // CREATE REQUEST
+
+        // PREVENT DUPLICATE REQUESTS
+
+        let existingRequest = requests.find(function(req) {
+            return req.tripId === selectedTripId;
+        });
+
+        if (existingRequest) {
+            alert("You have already requested this trip.");
+            return;
+        }
+
+
+        // CREATE NEW REQUEST
 
         let newRequest = {
             id: requests.length + 1,
@@ -569,12 +699,39 @@ if (document.body.dataset.page === "student") {
 
         trip.status = "requested";
 
+
+        // RESET AND HIDE FORM
+
+        studentRequestForm.reset();
+
+        requestTripPanel.classList.add("hidden");
+
+        selectedTripId = null;
+
+
+        // UPDATE DISPLAY
+
         displayAvailableTrips();
         displayStudentRequests();
 
-        alert("Request sent! (Demo)");
+        alert("Request sent successfully! (Demo)");
 
-    };
+    });
+
+
+    // CANCEL REQUEST FORM
+
+    cancelRequestTrip.addEventListener("click", function() {
+
+        studentRequestForm.reset();
+
+        requestTripPanel.classList.add("hidden");
+
+        selectedTripId = null;
+
+        requestTripMessage.textContent = "";
+
+    });
 
 
     // DISPLAY STUDENT REQUESTS
@@ -768,4 +925,3 @@ document.querySelectorAll("[data-logout]").forEach(function(button) {
     });
 
 });
-

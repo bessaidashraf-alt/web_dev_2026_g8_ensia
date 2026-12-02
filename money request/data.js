@@ -16,6 +16,19 @@ let trips = [
         ccp: "DEMO-CCP-001",
         status: "available"
 }
+,  
+{
+    id: 4,
+    worker: "Test Worker",
+    from: "Algiers",
+    to: "Boumerdes",
+    date: "2026-12-10",
+    time: "09:00",
+    amount: 2000,
+    notes: "Test trip",
+    status: "available"
+}
+
 ];
 
 let requests = [
@@ -26,4 +39,5 @@ let requests = [
         amount: 2000,
         status: "requested"
 }
+
 ];
