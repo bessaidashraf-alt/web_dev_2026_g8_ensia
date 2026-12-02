@@ -2,11 +2,62 @@
    UNIPEDIA - FRONT END DEMO
    No Backend
    No LocalStorage
+   With Validation
 ========================================= */
 
-// =========================================
-// HOME PAGE
-// =========================================
+
+/* =========================================
+   GLOBAL VALIDATION FUNCTIONS
+========================================= */
+
+// Check empty text
+function isEmpty(value) {
+    return !value || value.trim() === "";
+}
+
+// Check positive number
+function isValidAmount(value) {
+    return (
+        value !== "" &&
+        Number.isFinite(Number(value)) &&
+        Number(value) > 0
+    );
+}
+
+// Check future or current date
+function isValidDate(date) {
+    if (!date) return false;
+
+    const selectedDate = new Date(date + "T00:00:00");
+    const today = new Date();
+
+    today.setHours(0, 0, 0, 0);
+
+    return (
+        !Number.isNaN(selectedDate.getTime()) &&
+        selectedDate >= today
+    );
+}
+
+// Safe HTML output
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(char) {
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+
+        return entities[char];
+    });
+}
+
+
+/* =========================================
+   HOME PAGE
+========================================= */
 
 if (document.body.dataset.page === "home") {
 
@@ -21,9 +72,11 @@ if (document.body.dataset.page === "home") {
             if (role === "worker") {
                 window.location.href = "worker.html";
             }
-
-            if (role === "student") {
+            else if (role === "student") {
                 window.location.href = "student.html";
+            }
+            else {
+                alert("Invalid user role.");
             }
 
         });
@@ -33,9 +86,9 @@ if (document.body.dataset.page === "home") {
 }
 
 
-// =========================================
-// WORKER PAGE
-// =========================================
+/* =========================================
+   WORKER PAGE
+========================================= */
 
 if (document.body.dataset.page === "worker") {
 
@@ -62,23 +115,92 @@ if (document.body.dataset.page === "worker") {
         tripFormPanel.classList.add("hidden");
     });
 
+
     cancelTripForm.addEventListener("click", function() {
         tripFormPanel.classList.add("hidden");
         tripForm.reset();
     });
 
 
-    // CREATE TRIP
+    // CREATE TRIP WITH VALIDATION
 
     tripForm.addEventListener("submit", function(event) {
 
         event.preventDefault();
 
-        let location = document.getElementById("tripLocation").value;
-        let date = document.getElementById("tripDate").value;
-        let time = document.getElementById("tripTime").value;
-        let amount = Number(document.getElementById("tripAmount").value);
-        let notes = document.getElementById("tripNotes").value;
+        let locationInput = document.getElementById("tripLocation");
+        let dateInput = document.getElementById("tripDate");
+        let timeInput = document.getElementById("tripTime");
+        let amountInput = document.getElementById("tripAmount");
+        let notesInput = document.getElementById("tripNotes");
+
+        let location = locationInput.value.trim();
+        let date = dateInput.value;
+        let time = timeInput.value;
+        let amountValue = amountInput.value;
+        let notes = notesInput.value.trim();
+
+        // LOCATION VALIDATION
+
+        if (isEmpty(location)) {
+            alert("Please enter a location.");
+            locationInput.focus();
+            return;
+        }
+
+        if (location.length < 2 || location.length > 100) {
+            alert("Location must contain between 2 and 100 characters.");
+            locationInput.focus();
+            return;
+        }
+
+        // DATE VALIDATION
+
+        if (!date) {
+            alert("Please select a date.");
+            dateInput.focus();
+            return;
+        }
+
+        if (!isValidDate(date)) {
+            alert("Please select today or a future date.");
+            dateInput.focus();
+            return;
+        }
+
+        // TIME VALIDATION
+
+        if (!time) {
+            alert("Please select a time.");
+            timeInput.focus();
+            return;
+        }
+
+        // AMOUNT VALIDATION
+
+        if (!isValidAmount(amountValue)) {
+            alert("Please enter a valid positive amount.");
+            amountInput.focus();
+            return;
+        }
+
+        let amount = Number(amountValue);
+
+        if (!Number.isSafeInteger(amount)) {
+            alert("Amount must be a whole number.");
+            amountInput.focus();
+            return;
+        }
+
+        // NOTES VALIDATION
+
+        if (notes.length > 500) {
+            alert("Notes cannot exceed 500 characters.");
+            notesInput.focus();
+            return;
+        }
+
+        // CREATE TRIP
 
         let newTrip = {
             id: trips.length + 1,
@@ -111,11 +233,13 @@ if (document.body.dataset.page === "worker") {
         workerTrips.innerHTML = "";
 
         if (trips.length === 0) {
+
             workerTrips.innerHTML = `
                 <div class="empty-state">
                     No trips yet.
                 </div>
             `;
+
             return;
         }
 
@@ -124,14 +248,14 @@ if (document.body.dataset.page === "worker") {
             workerTrips.innerHTML += `
                 <div class="trip-card">
 
-                    <h3>${trip.location}</h3>
+                    <h3>${escapeHTML(trip.location)}</h3>
 
                     <div class="trip-meta">
-                        <p>Date: ${trip.date}</p>
-                        <p>Time: ${trip.time}</p>
+                        <p>Date: ${escapeHTML(trip.date)}</p>
+                        <p>Time: ${escapeHTML(trip.time)}</p>
                         <p>Maximum amount: ${trip.amount} DA</p>
-                        <p>Notes: ${trip.notes || "No notes"}</p>
-                        <p>Status: ${trip.status}</p>
+                        <p>Notes: ${escapeHTML(trip.notes || "No notes")}</p>
+                        <p>Status: ${escapeHTML(trip.status)}</p>
                     </div>
 
                 </div>
@@ -149,11 +273,13 @@ if (document.body.dataset.page === "worker") {
         receivedRequests.innerHTML = "";
 
         if (requests.length === 0) {
+
             receivedRequests.innerHTML = `
                 <div class="empty-state">
                     No requests received.
                 </div>
             `;
+
             return;
         }
 
@@ -169,14 +295,14 @@ if (document.body.dataset.page === "worker") {
                 <div class="request-card">
 
                     <div class="request-top">
-                        <h3>${req.student}</h3>
-                        <span class="status">${req.status}</span>
+                        <h3>${escapeHTML(req.student)}</h3>
+                        <span class="status">${escapeHTML(req.status)}</span>
                     </div>
 
                     <div class="trip-meta">
-                        <p>Location: ${trip.location}</p>
+                        <p>Location: ${escapeHTML(trip.location)}</p>
                         <p>Requested amount: ${req.amount} DA</p>
-                        <p>Meeting time: ${trip.time}</p>
+                        <p>Meeting time: ${escapeHTML(trip.time)}</p>
                     </div>
 
                     ${
@@ -195,7 +321,7 @@ if (document.body.dataset.page === "worker") {
                         ? `
                             <div class="payment-info">
                                 <p>Student request accepted.</p>
-                                <strong>Demo CCP: ${trip.ccp}</strong>
+                                <strong>Demo CCP: ${escapeHTML(trip.ccp)}</strong>
                             </div>
 
                             <button class="primary-btn"
@@ -246,7 +372,15 @@ if (document.body.dataset.page === "worker") {
             return r.id === requestId;
         });
 
-        if (!req) return;
+        if (!req) {
+            alert("Request not found.");
+            return;
+        }
+
+        if (req.status !== "requested") {
+            alert("This request cannot be accepted.");
+            return;
+        }
 
         req.status = "accepted";
 
@@ -265,7 +399,15 @@ if (document.body.dataset.page === "worker") {
             return r.id === requestId;
         });
 
-        if (!req) return;
+        if (!req) {
+            alert("Request not found.");
+            return;
+        }
+
+        if (req.status !== "transferPending") {
+            alert("The student must confirm the transfer first.");
+            return;
+        }
 
         req.status = "paymentReceived";
 
@@ -284,9 +426,10 @@ if (document.body.dataset.page === "worker") {
 }
 
 
-// =========================================
-// STUDENT PAGE
-// =========================================
+
+/* =========================================
+   STUDENT PAGE
+========================================= */
 
 if (document.body.dataset.page === "student") {
 
@@ -300,21 +443,34 @@ if (document.body.dataset.page === "student") {
 
         availableTrips.innerHTML = "";
 
-        trips.forEach(function(trip) {
+        let foundTrips = trips.filter(function(trip) {
+            return trip.status === "available";
+        });
 
-            if (trip.status !== "available") return;
+        if (foundTrips.length === 0) {
+
+            availableTrips.innerHTML = `
+                <div class="empty-state">
+                    No available trips.
+                </div>
+            `;
+
+            return;
+        }
+
+        foundTrips.forEach(function(trip) {
 
             availableTrips.innerHTML += `
                 <div class="trip-card">
 
-                    <h3>${trip.location}</h3>
+                    <h3>${escapeHTML(trip.location)}</h3>
 
                     <div class="trip-meta">
-                        <p>Worker: ${trip.worker}</p>
-                        <p>Date: ${trip.date}</p>
-                        <p>Time: ${trip.time}</p>
+                        <p>Worker: ${escapeHTML(trip.worker)}</p>
+                        <p>Date: ${escapeHTML(trip.date)}</p>
+                        <p>Time: ${escapeHTML(trip.time)}</p>
                         <p>Maximum amount: ${trip.amount} DA</p>
-                        <p>Notes: ${trip.notes || "No notes"}</p>
+                        <p>Notes: ${escapeHTML(trip.notes || "No notes")}</p>
                     </div>
 
                     <button class="primary-btn"
@@ -330,7 +486,7 @@ if (document.body.dataset.page === "student") {
     }
 
 
-    // STUDENT REQUESTS TRIP
+    // STUDENT REQUESTS TRIP WITH VALIDATION
 
     window.studentRequestTrip = function(tripId) {
 
@@ -338,20 +494,68 @@ if (document.body.dataset.page === "student") {
             return t.id === tripId;
         });
 
-        if (!trip) return;
-
-        let amount = Number(
-            prompt("How much money do you need?")
-        );
-
-        if (
-            !amount ||
-            amount <= 0 ||
-            amount > trip.amount
-        ) {
-            alert("Please enter a valid amount.");
+        if (!trip) {
+            alert("Trip not found.");
             return;
         }
+
+        if (trip.status !== "available") {
+            alert("This trip is no longer available.");
+            return;
+        }
+
+        // PREVENT DUPLICATE REQUESTS
+
+        let existingRequest = requests.find(function(req) {
+            return req.tripId === tripId;
+        });
+
+        if (existingRequest) {
+            alert("You have already requested this trip.");
+            return;
+        }
+
+        // GET AMOUNT
+
+        let amountInput = prompt("How much money do you need?");
+
+        // CANCEL VALIDATION
+
+        if (amountInput === null) {
+            return;
+        }
+
+        // EMPTY VALIDATION
+
+        if (isEmpty(amountInput)) {
+            alert("Amount cannot be empty.");
+            return;
+        }
+
+        // NUMBER VALIDATION
+
+        if (!isValidAmount(amountInput)) {
+            alert("Please enter a valid positive amount.");
+            return;
+        }
+
+        let amount = Number(amountInput);
+
+        // WHOLE NUMBER VALIDATION
+
+        if (!Number.isSafeInteger(amount)) {
+            alert("Amount must be a whole number.");
+            return;
+        }
+
+        // MAXIMUM AMOUNT VALIDATION
+
+        if (amount > trip.amount) {
+            alert("Amount cannot exceed " + trip.amount + " DA.");
+            return;
+        }
+
+        // CREATE REQUEST
 
         let newRequest = {
             id: requests.length + 1,
@@ -380,11 +584,13 @@ if (document.body.dataset.page === "student") {
         studentRequests.innerHTML = "";
 
         if (requests.length === 0) {
+
             studentRequests.innerHTML = `
                 <div class="empty-state">
                     You have no requests.
                 </div>
             `;
+
             return;
         }
 
@@ -400,13 +606,13 @@ if (document.body.dataset.page === "student") {
                 <div class="request-card">
 
                     <div class="request-top">
-                        <h3>${trip.location}</h3>
-                        <span class="status">${req.status}</span>
+                        <h3>${escapeHTML(trip.location)}</h3>
+                        <span class="status">${escapeHTML(req.status)}</span>
                     </div>
 
                     <div class="trip-meta">
                         <p>Requested amount: ${req.amount} DA</p>
-                        <p>Meeting time: ${trip.time}</p>
+                        <p>Meeting time: ${escapeHTML(trip.time)}</p>
                     </div>
 
                     ${
@@ -424,8 +630,8 @@ if (document.body.dataset.page === "student") {
                         ? `
                             <div class="payment-info">
                                 <p>Request accepted!</p>
-                                <p>Worker: ${trip.worker}</p>
-                                <strong>Demo CCP: ${trip.ccp}</strong>
+                                <p>Worker: ${escapeHTML(trip.worker)}</p>
+                                <strong>Demo CCP: ${escapeHTML(trip.ccp)}</strong>
                             </div>
 
                             <div class="notice">
@@ -445,7 +651,7 @@ if (document.body.dataset.page === "student") {
                         ? `
                             <div class="payment-info">
                                 <strong>Worker confirmed receipt.</strong>
-                                <p>Meeting time: ${trip.time}</p>
+                                <p>Meeting time: ${escapeHTML(trip.time)}</p>
                             </div>
 
                             <button class="primary-btn"
@@ -497,7 +703,15 @@ if (document.body.dataset.page === "student") {
             return r.id === requestId;
         });
 
-        if (!req || req.status !== "accepted") return;
+        if (!req) {
+            alert("Request not found.");
+            return;
+        }
+
+        if (req.status !== "accepted") {
+            alert("Invalid request status.");
+            return;
+        }
 
         req.status = "transferPending";
 
@@ -516,7 +730,15 @@ if (document.body.dataset.page === "student") {
             return r.id === requestId;
         });
 
-        if (!req || req.status !== "paymentReceived") return;
+        if (!req) {
+            alert("Request not found.");
+            return;
+        }
+
+        if (req.status !== "paymentReceived") {
+            alert("Payment has not been confirmed by the worker.");
+            return;
+        }
 
         req.status = "completed";
 
@@ -535,9 +757,9 @@ if (document.body.dataset.page === "student") {
 }
 
 
-// =========================================
-// LOGOUT
-// =========================================
+/* =========================================
+   LOGOUT
+========================================= */
 
 document.querySelectorAll("[data-logout]").forEach(function(button) {
 
